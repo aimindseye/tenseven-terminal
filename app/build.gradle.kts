@@ -228,8 +228,33 @@ kotlin {
     }
 }
 
+// Robolectric normally downloads its Android jar from Maven Central while the tests run, from many test classes at
+// once; on CI that fails with IOExceptions (rate limiting). Resolve it through Gradle instead, which retries and
+// caches, and run Robolectric offline against that copy. Keep the SDK in step with robolectric.properties and the
+// "-iN" suffix in step with the Robolectric version (PREINSTRUMENTED_VERSION in its DefaultSdkProvider).
+val robolectricAndroidAll by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+dependencies {
+    robolectricAndroidAll("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
+}
+val syncRobolectricJars by tasks.registering(Sync::class) {
+    from(robolectricAndroidAll)
+    into(layout.buildDirectory.dir("robolectric-jars"))
+}
+
 tasks.withType<Test>().configureEach {
     jvmArgs("--add-opens", "java.base/java.lang=ALL-UNNAMED")
+    dependsOn(syncRobolectricJars)
+    systemProperty("robolectric.offline", "true")
+    systemProperty(
+        "robolectric.dependency.dir",
+        layout.buildDirectory
+            .dir("robolectric-jars")
+            .get()
+            .asFile.absolutePath,
+    )
 }
 
 // Generate filtered export schema from Room schema
