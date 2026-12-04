@@ -29,6 +29,8 @@ import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.connectbot.HiltComponentActivity
 import org.connectbot.ui.theme.ConnectBotTheme
+import org.connectbot.util.TerminalTypefaceResult
+import org.connectbot.util.rememberTerminalTypefaceResultFromStoredValue
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -105,6 +107,16 @@ class TenSevenUiTest {
         compose.onNodeWithText("Clear command history").performClick()
         compose.onNodeWithText("0 commands saved on this phone").assertIsDisplayed()
         assertEquals(0, store.count())
+    }
+
+    @Test
+    fun unsetFontResolvesToTheBundledFont() {
+        var result: TerminalTypefaceResult? = null
+        compose.setContent { result = rememberTerminalTypefaceResultFromStoredValue(null) }
+        compose.waitUntil(timeoutMillis = 5_000) { result?.isLoading == false }
+        assertEquals(false, result?.loadFailed)
+        assertEquals("MesloLGS NF (Nerd Font)", result?.requestedFontName)
+        assertTrue(result?.typeface != android.graphics.Typeface.MONOSPACE)
     }
 
     @Test

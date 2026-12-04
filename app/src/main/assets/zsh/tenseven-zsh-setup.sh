@@ -4,10 +4,13 @@
 # and keeps a large shared shell history. Safe to run again. Run it as your normal user.
 set -euo pipefail
 
-need() { command -v "$1" >/dev/null 2>&1; }
+need() {
+  local cmd="$1"
+  command -v "$cmd" >/dev/null 2>&1
+}
 
 if ! need zsh || ! need git; then
-  if [ "$(uname)" = "Darwin" ]; then
+  if [[ "$(uname)" == "Darwin" ]]; then
     need git || xcode-select --install || true
   elif need apt-get; then
     sudo apt-get update && sudo apt-get install -y zsh git
@@ -23,8 +26,12 @@ ZSH_DIR="${ZSH:-$HOME/.oh-my-zsh}"
 CUSTOM="${ZSH_CUSTOM:-$ZSH_DIR/custom}"
 
 clone() { # clone URL DIR, or update it if it is already there
-  if [ -d "$2/.git" ]; then git -C "$2" pull --ff-only --quiet || true
-  else git clone --depth=1 --quiet "$1" "$2"; fi
+  local url="$1" dir="$2"
+  if [[ -d "$dir/.git" ]]; then
+    git -C "$dir" pull --ff-only --quiet || true
+  else
+    git clone --depth=1 --quiet "$url" "$dir"
+  fi
 }
 
 clone https://github.com/ohmyzsh/ohmyzsh.git "$ZSH_DIR"
@@ -33,7 +40,7 @@ clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$CUSTOM/plugins/
 clone https://github.com/romkatv/powerlevel10k.git "$CUSTOM/themes/powerlevel10k"
 
 ZSHRC="$HOME/.zshrc"
-if [ -f "$ZSHRC" ] && ! grep -q "TenSeven Terminal zsh setup" "$ZSHRC"; then
+if [[ -f "$ZSHRC" ]] && ! grep -q "TenSeven Terminal zsh setup" "$ZSHRC"; then
   cp "$ZSHRC" "$ZSHRC.before-tenseven.$(date +%Y%m%d%H%M%S)"
 fi
 if ! grep -q "TenSeven Terminal zsh setup" "$ZSHRC" 2>/dev/null; then
@@ -63,7 +70,7 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 RC
 fi
 
-if [ "${SHELL##*/}" != "zsh" ]; then
+if [[ "${SHELL##*/}" != "zsh" ]]; then
   echo "Making zsh your login shell (you may be asked for your password)."
   chsh -s "$(command -v zsh)" || echo "chsh failed; run: chsh -s $(command -v zsh)" >&2
 fi
