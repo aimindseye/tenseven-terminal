@@ -44,7 +44,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Android SDK 36
+      - name: Android SDK
         run: |
           set -euo pipefail
           sdkmanager="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
@@ -54,6 +54,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
         with:
           cache-read-only: true
+      # Gradle plugins come through the Gradle Plugin Portal, which forwards some to Maven Central; Central answers
+      # 429 to busy runners. Resolve the build's plugins up front with a retry, so a rate limit costs a wait, not a run.
+      - name: Resolve Gradle plugins
+        run: for i in 1 2 3 4; do ./gradlew --no-daemon --console=plain help && exit 0; sleep $((i * 30)); done; exit 1
       - name: Initialize CodeQL
         uses: github/codeql-action/init@0d579ffd059c29b07949a3cce3983f0780820c98 # v4
         with:
