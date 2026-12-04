@@ -1,11 +1,13 @@
 # TenSeven Terminal
 
-[![Android CI](https://github.com/aimindseye/tenseven-terminal/actions/workflows/android.yml/badge.svg)](https://github.com/aimindseye/tenseven-terminal/actions/workflows/android.yml)
+[![Android](https://github.com/aimindseye/tenseven-terminal/actions/workflows/android.yml/badge.svg)](https://github.com/aimindseye/tenseven-terminal/actions/workflows/android.yml)
+[![Checks](https://github.com/aimindseye/tenseven-terminal/actions/workflows/checks.yml/badge.svg)](https://github.com/aimindseye/tenseven-terminal/actions/workflows/checks.yml)
 [![CodeQL](https://github.com/aimindseye/tenseven-terminal/actions/workflows/codeql.yml/badge.svg)](https://github.com/aimindseye/tenseven-terminal/actions/workflows/codeql.yml)
-[![Latest release](https://img.shields.io/github/v/release/aimindseye/tenseven-terminal?include_prereleases)](https://github.com/aimindseye/tenseven-terminal/releases)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
-![Device: Unihertz Titan 2](https://img.shields.io/badge/device-Unihertz%20Titan%202-444)
+[![Security](https://github.com/aimindseye/tenseven-terminal/actions/workflows/security.yml/badge.svg)](https://github.com/aimindseye/tenseven-terminal/actions/workflows/security.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=aimindseye_tenseven-terminal&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=aimindseye_tenseven-terminal)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Platform: Android 7+](https://img.shields.io/badge/Platform-Android_7+-167C80.svg)](#status)
+[![Device: Unihertz Titan 2](https://img.shields.io/badge/Device-Unihertz_Titan_2-555.svg)](#status)
 
 An SSH terminal for the Unihertz Titan 2 and other phones with a physical keyboard. It is a fork of
 [ConnectBot](https://github.com/connectbot/connectbot) 1.10.9 (Apache 2.0), ported from Sable Terminal in SableOS, and
@@ -71,10 +73,27 @@ release, checks the signature, package name, version and that it is not debuggab
 MAJOR*10000 + MINOR*100 + PATCH. Use the same key for every release: Android refuses to update an app signed with a
 different one.
 
-## Security
+## Quality and CI
 
-See [SECURITY.md](SECURITY.md). CI runs unit tests, lint and CodeQL; Dependabot and dependency review watch the
-dependencies.
+| Workflow | What it checks |
+| --- | --- |
+| Android | Unit tests, debug and release builds, Android Lint, detekt, ktlint, Kover coverage, and that the release APK is not debuggable and asks only for the expected permissions |
+| Checks | `tests/run.sh`: shellcheck, XML, no tracked keys or `local.properties`, backups stay off |
+| CodeQL | GitHub code scanning for Kotlin and Java (security-and-quality queries), weekly and on code changes |
+| Security | Gitleaks over the whole history and a MobSF source scan, weekly and on every change |
+| Dependency review | Blocks a pull request that adds a dependency with a known high or critical vulnerability |
+| SonarCloud | Quality gate with Kover coverage and Lint, once `SONAR_TOKEN` is set |
+
+Dependabot opens weekly updates for Gradle and GitHub Actions. Every action is pinned to a commit. detekt uses
+SableOS's configuration unchanged. Findings already in the ConnectBot code are in `config/detekt-baseline.xml` and
+`app/lint-baseline.xml`, and new code may not add to them. Run the same gates locally:
+
+```sh
+bash tests/run.sh
+./gradlew :app:testOssDebugUnitTest :app:lintOssDebug :app:detekt :app:ktlintCheck -Ptenseven.strictQuality=true
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 

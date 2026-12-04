@@ -35,9 +35,11 @@ class TenSevenTerminalKeysTest {
 
     private fun event(action: Int, code: Int, repeat: Int = 0) = KeyEvent(0L, 0L, action, code, repeat)
 
-    private fun press(code: Int): Pair<Boolean, Boolean> =
-        TenSevenTerminalKeys.handle(event(KeyEvent.ACTION_DOWN, code), keys) to
-            TenSevenTerminalKeys.handle(event(KeyEvent.ACTION_UP, code), keys)
+    private fun press(code: Int): Pair<Boolean, Boolean> {
+        val down = TenSevenTerminalKeys.handle(event(KeyEvent.ACTION_DOWN, code), keys)
+        val up = TenSevenTerminalKeys.handle(event(KeyEvent.ACTION_UP, code), keys)
+        return down to up
+    }
 
     @Test
     fun menuIsAStickyCtrl() {

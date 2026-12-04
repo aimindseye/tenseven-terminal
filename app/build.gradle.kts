@@ -6,7 +6,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.easylauncher)
-    alias(libs.plugins.spotless)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.kover)
 }
@@ -20,8 +19,7 @@ val keystoreProperties = Properties().apply {
     if (file.isFile) file.inputStream().use { load(it) }
 }
 
-fun signingValue(property: String, variable: String): String? =
-    (keystoreProperties.getProperty(property) ?: System.getenv(variable))?.takeIf { it.isNotBlank() }
+fun signingValue(property: String, variable: String): String? = (keystoreProperties.getProperty(property) ?: System.getenv(variable))?.takeIf { it.isNotBlank() }
 
 val releaseStoreFile = signingValue("storeFile", "TENSEVEN_KEYSTORE")
 val releaseStorePassword = signingValue("storePassword", "TENSEVEN_KEYSTORE_PASSWORD")
@@ -129,7 +127,6 @@ android {
             // Downloadable fonts need Google Play Services, which this build does not use
             buildConfigField("Boolean", "HAS_DOWNLOADABLE_FONTS", "false")
         }
-
     }
 
     testOptions {
@@ -154,7 +151,9 @@ android {
     }
 
     lint {
-        abortOnError = false
+        // Strict with -Ptenseven.strictQuality=true (CI). Issues already in the ConnectBot code are in lint-baseline.xml.
+        abortOnError = providers.gradleProperty("tenseven.strictQuality").map(String::toBoolean).getOrElse(false)
+        baseline = file("lint-baseline.xml")
         lintConfig = file("lint.xml")
         checkTestSources = false
     }

@@ -65,12 +65,14 @@ object TenSevenTerminalKeys {
             }
         when (action) {
             TenSevenTerminalKey.Ctrl -> keys?.metaPress(TerminalKeyListener.CTRL_ON, true)
+
             TenSevenTerminalKey.Esc -> {
                 escapePending = true
                 // Esc alone: drop the Ctrl that asked for it, locked or not.
                 while (keys?.isCtrlActive() == true) keys.metaPress(TerminalKeyListener.CTRL_ON, true)
                 keys?.sendEscape()
             }
+
             TenSevenTerminalKey.Swallow, TenSevenTerminalKey.None -> Unit
         }
         if (event.keyCode == KEYCODE_BACK && !down) escapePending = false

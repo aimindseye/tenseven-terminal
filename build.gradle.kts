@@ -1,6 +1,7 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
-import com.diffplug.spotless.extra.wtp.EclipseWtpFormatterStep
+import io.gitlab.arturbosch.detekt.Detekt
+import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
 
 buildscript {
     val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
@@ -20,7 +21,8 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt.android) apply false
-    alias(libs.plugins.spotless)
+    alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.ktlint) apply false
 }
 
 subprojects {
@@ -34,57 +36,56 @@ subprojects {
 
 allprojects {
     repositories {
-        mavenLocal()
         google()
         mavenCentral()
     }
 }
 
-spotless {
-    ratchetFrom = "origin/main"
+// When true, detekt, ktlint and Android Lint fail the build. The findings are written to build/reports either way.
+val strictQuality = providers.gradleProperty("tenseven.strictQuality").map(String::toBoolean).orElse(false)
 
-    java {
-        target("app/src/main/java/org/connectbot/**/*.java")
-        importOrder()
-        removeUnusedImports()
-        googleJavaFormat()
-        licenseHeaderFile("spotless/license-header.txt")
+// Read here: the version catalog accessor is not available inside the project block.
+val ktlintEngineVersion = libs.versions.ktlint.engine.get()
+
+// The gates cover the app. termlib/ is a vendored copy of ConnectBot's termlib and keeps upstream's style, so that
+// later upstream changes can be merged in; its TenSeven changes are small and marked "TenSeven:".
+project(":app") {
+    pluginManager.apply("io.gitlab.arturbosch.detekt")
+    pluginManager.apply("org.jlleitschuh.gradle.ktlint")
+
+    extensions.configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
+        buildUponDefaultConfig = true
+        config.setFrom(
+            rootProject.file("config/detekt.yml"),
+            rootProject.file("config/detekt-tenseven.yml"),
+        )
+        // Findings in the ConnectBot code this app is forked from. New code may not add to it; shrink it as that
+        // code is touched. Regenerate only to remove entries: ./gradlew :app:detektBaseline
+        baseline = rootProject.file("config/detekt-baseline.xml")
+        ignoreFailures = !strictQuality.get()
+        parallel = true
     }
 
-    kotlin {
-        target("app/src/**/*.kt")
-        ktlint("1.8.0")
-            .customRuleSets(listOf("io.nlopez.compose.rules:ktlint:0.5.9"))
-        licenseHeaderFile("spotless/license-header.txt")
+    extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {
+        version.set(ktlintEngineVersion)
+        android.set(true)
+        ignoreFailures.set(!strictQuality.get())
+        outputToConsole.set(true)
+        reporters {
+            reporter(ReporterType.CHECKSTYLE)
+            reporter(ReporterType.SARIF)
+        }
     }
 
-    kotlinGradle {
-        target("**/*.gradle.kts")
-        ktlint("1.8.0")
-    }
+    // Jetpack Compose rules, as ConnectBot's own ktlint setup used.
+    dependencies.add("ktlintRuleset", "io.nlopez.compose.rules:ktlint:0.5.9")
 
-    format("xml") {
-        target("**/*.xml")
-        targetExclude("**/.idea/**/*.xml", "**/build/**/*.xml")
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-
-    yaml {
-        target(".github/**/*.yml", ".github/**/*.yaml")
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-
-    format("toml") {
-        target("**/*.toml")
-        trimTrailingWhitespace()
-        endWithNewline()
-    }
-
-    format("misc") {
-        target(listOf("**/*.md", "**/.gitignore", "**/.gitattributes", "**/.editorconfig"))
-        trimTrailingWhitespace()
-        endWithNewline()
+    tasks.withType<Detekt>().configureEach {
+        reports {
+            xml.required.set(true)
+            html.required.set(true)
+            sarif.required.set(true)
+            txt.required.set(false)
+        }
     }
 }

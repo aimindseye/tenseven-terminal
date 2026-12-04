@@ -570,13 +570,13 @@ fun ConsoleScreen(
                     org.connectbot.tenseven.TenSevenTerminalKeys.handle(keyEvent.nativeKeyEvent, currentBridge?.keyHandler)
                 ) ||
                 handleConsoleShortcut(
-                keyEvent = keyEvent,
-                volumeKeysChangeFontSize = volumeKeysChangeFontSize,
-                copySelection = { selectionController?.copySelection() },
-                pasteClipboardContents = { pasteClipboardContents() },
-                increaseFontSize = { currentBridge?.increaseFontSize() },
-                decreaseFontSize = { currentBridge?.decreaseFontSize() },
-            )
+                    keyEvent = keyEvent,
+                    volumeKeysChangeFontSize = volumeKeysChangeFontSize,
+                    copySelection = { selectionController?.copySelection() },
+                    pasteClipboardContents = { pasteClipboardContents() },
+                    increaseFontSize = { currentBridge?.increaseFontSize() },
+                    decreaseFontSize = { currentBridge?.decreaseFontSize() },
+                )
         }
 
         // Terminal content with keyboard overlay

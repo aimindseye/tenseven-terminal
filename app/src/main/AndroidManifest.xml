@@ -41,7 +41,8 @@
 	<application
 		android:name=".ConnectBotApplication"
 		android:allowBackup="false"
-		android:backupAgent=".service.BackupAgent"
+		android:dataExtractionRules="@xml/data_extraction_rules"
+		android:fullBackupContent="@xml/backup_rules"
 		android:description="@string/app_desc"
 		android:enableOnBackInvokedCallback="true"
 		android:icon="@mipmap/ic_tenseven_terminal"

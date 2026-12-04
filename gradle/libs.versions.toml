@@ -2,7 +2,6 @@
 androidGradlePlugin = "9.2.1"
 
 kotlin = "2.3.21"
-spotless = "8.6.0"
 easylauncher = "6.4.1"
 pythonUv = "0.4.12"
 appVersioning = "1.6.0"
@@ -43,7 +42,10 @@ mockito = "5.23.0"
 mockitoKotlin = "6.3.0"
 assertj = "3.27.7"
 robolectric = "4.16.1"
-kover = "0.9.8"
+kover = "0.9.11"
+detekt = "1.23.8"
+ktlint-gradle = "14.2.0"
+ktlint-engine = "1.8.0"
 
 media3CommonKtx = "1.10.1"
 navigationTesting = "2.9.8"
@@ -118,7 +120,8 @@ ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-gradle" }
 easylauncher = { id = "com.starter.easylauncher", version.ref = "easylauncher" }
 python-uv = { id = "com.pswidersk.python-uv-plugin", version.ref = "pythonUv" }
 app-versioning = { id = "io.github.reactivecircus.app-versioning", version.ref = "appVersioning"}
