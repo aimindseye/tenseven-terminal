@@ -22,7 +22,6 @@ navigationCompose = "2.9.8"
 activityCompose = "1.13.0"
 
 sshlib = "2.2.48"
-termlib = "0.1.0"
 conscrypt = "2.5.3"
 conscryptOpenJdk = "2.5.2"
 coroutines = "1.11.0"
@@ -54,7 +53,6 @@ core = "1.19.0"
 
 [libraries]
 sshlib = { module = "org.connectbot:sshlib", version.ref = "sshlib" }
-termlib = { module = "org.connectbot:termlib", version.ref = "termlib" }
 conscrypt-android = { module = "org.conscrypt:conscrypt-android", version.ref = "conscrypt" }
 
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
@@ -83,6 +81,9 @@ conscrypt-openjdk-uber = { module = "org.conscrypt:conscrypt-openjdk-uber", vers
 
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+androidx-compose-runtime = { module = "androidx.compose.runtime:runtime" }
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-compose-ui-test = { module = "androidx.compose.ui:ui-test" }
@@ -115,6 +116,7 @@ ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 easylauncher = { id = "com.starter.easylauncher", version.ref = "easylauncher" }

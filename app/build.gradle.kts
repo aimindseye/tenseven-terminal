@@ -333,7 +333,7 @@ tasks
 
 dependencies {
     implementation(libs.sshlib)
-    implementation(libs.termlib)
+    implementation(project(":termlib"))
     implementation(libs.androidx.media3.common.ktx)
     implementation(libs.androidx.navigation.testing)
     implementation(libs.androidx.ui)
