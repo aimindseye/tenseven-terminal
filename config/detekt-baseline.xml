@@ -1,0 +1,1141 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:ConsoleScreen.kt$!keyboardScrollInProgress &amp;&amp; !anyModalActive &amp;&amp; (!keyboardAlwaysVisible || titleBarHide)</ID>
+    <ID>ComplexCondition:ResizeDialog.kt$width != null &amp;&amp; width &gt; 0 &amp;&amp; height != null &amp;&amp; height &gt; 0</ID>
+    <ID>ComplexCondition:SettingsScreen.kt$showAddDialog &amp;&amp; !validationInProgress &amp;&amp; validationError == null &amp;&amp; newFontName.isNotBlank()</ID>
+    <ID>ComplexCondition:SettingsScreen.kt$showNameDialog &amp;&amp; !importInProgress &amp;&amp; importError == null &amp;&amp; fontDisplayName.isNotBlank()</ID>
+    <ID>CyclomaticComplexMethod:ConsoleScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun ConsoleScreen( onNavigateBack: () -&gt; Unit, onNavigateToPortForwards: (Long) -&gt; Unit, modifier: Modifier = Modifier, onNavigateToSettings: () -&gt; Unit = {}, viewModel: ConsoleViewModel = hiltViewModel(), )</ID>
+    <ID>CyclomaticComplexMethod:ConsoleScreen.kt$internal fun handleConsoleShortcut( keyEvent: KeyEvent, volumeKeysChangeFontSize: Boolean, copySelection: () -&gt; Unit, pasteClipboardContents: () -&gt; Unit, increaseFontSize: () -&gt; Unit, decreaseFontSize: () -&gt; Unit, ): Boolean</ID>
+    <ID>CyclomaticComplexMethod:DatabaseMigrator.kt$DatabaseMigrator$private fun transformToRoomEntities(legacy: LegacyData): TransformedData</ID>
+    <ID>CyclomaticComplexMethod:DatabaseMigrator.kt$DatabaseMigrator$private suspend fun writeToRoomDatabase(data: TransformedData)</ID>
+    <ID>CyclomaticComplexMethod:GeneratePubkeyScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun GeneratePubkeyScreenContent( uiState: GeneratePubkeyUiState, onNavigateBack: () -&gt; Unit, onNicknameChange: (String) -&gt; Unit, onKeyTypeChange: (KeyType) -&gt; Unit, onBitsChange: (Int) -&gt; Unit, onPassword1Change: (String) -&gt; Unit, onPassword2Change: (String) -&gt; Unit, onUnlockAtStartupChange: (Boolean) -&gt; Unit, onConfirmUseChange: (Boolean) -&gt; Unit, onUseBiometricChange: (Boolean) -&gt; Unit, onGenerateKey: () -&gt; Unit, onGatherEntropy: (ByteArray?) -&gt; Unit, onCancelGeneration: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>CyclomaticComplexMethod:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HostEditorScreenContent( hostId: Long, uiState: HostEditorUiState, onNavigateBack: () -&gt; Unit, onQuickConnectChange: (String) -&gt; Unit, onNicknameChange: (String, Boolean) -&gt; Unit, onProtocolChange: (String) -&gt; Unit, onUsernameChange: (String) -&gt; Unit, onHostnameChange: (String) -&gt; Unit, onPortChange: (String) -&gt; Unit, onColorChange: (String) -&gt; Unit, onPubkeyChange: (Long) -&gt; Unit, onProfileChange: (Long?) -&gt; Unit, onUseAuthAgentChange: (String) -&gt; Unit, onCompressionChange: (Boolean) -&gt; Unit, onWantSessionChange: (Boolean) -&gt; Unit, onStayConnectedChange: (Boolean) -&gt; Unit, onQuickDisconnectChange: (Boolean) -&gt; Unit, onPostLoginChange: (String) -&gt; Unit, onJumpHostChange: (Long?) -&gt; Unit, onIpVersionChange: (String) -&gt; Unit, onPasswordChange: (String) -&gt; Unit, onClearPassword: () -&gt; Unit, onSaveHost: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>CyclomaticComplexMethod:HostEditorViewModel.kt$HostEditorViewModel$fun saveHost(useExpandedMode: Boolean)</ID>
+    <ID>CyclomaticComplexMethod:HostListScreen.kt$@Composable private fun HostListItem( host: Host, connectionState: ConnectionState, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onPortForwards: () -&gt; Unit, onDuplicate: () -&gt; Unit, onForgetHostKeys: () -&gt; Unit, onDisconnect: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier, makingShortcut: Boolean = false, )</ID>
+    <ID>CyclomaticComplexMethod:HostListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HostListScreen( onNavigateToConsole: (Host) -&gt; Unit, onNavigateToEditHost: (Host?) -&gt; Unit, onNavigateToSettings: () -&gt; Unit, onNavigateToPubkeys: () -&gt; Unit, onNavigateToPortForwards: (Host) -&gt; Unit, onNavigateToProfiles: () -&gt; Unit, onNavigateToHelp: () -&gt; Unit, modifier: Modifier = Modifier, onNavigateToSettingsHighlightConnPersist: () -&gt; Unit = {}, makingShortcut: Boolean = false, onSelectShortcut: (Host, String?, IconStyle) -&gt; Unit = { _, _, _ -&gt; }, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, viewModel: HostListViewModel = hiltViewModel(), )</ID>
+    <ID>CyclomaticComplexMethod:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader$private fun cursorToHost(cursor: Cursor): LegacyHost</ID>
+    <ID>CyclomaticComplexMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>CyclomaticComplexMethod:PaletteEditorViewModel.kt$PaletteEditorUiState$override fun equals(other: Any?): Boolean</ID>
+    <ID>CyclomaticComplexMethod:PortForwardEditorDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PortForwardEditorDialog( onDismiss: () -&gt; Unit, onSave: (nickname: String, type: String, sourcePort: String, sourceAddr: String, destination: String) -&gt; Unit, initialNickname: String = "", initialType: String = HostConstants.PORTFORWARD_LOCAL, initialSourcePort: String = "", initialSourceAddr: String? = "localhost", initialDestination: String = "", isEditing: Boolean = false, )</ID>
+    <ID>CyclomaticComplexMethod:Pubkey.kt$Pubkey$override fun equals(other: Any?): Boolean</ID>
+    <ID>CyclomaticComplexMethod:PubkeyListScreen.kt$@Composable private fun PubkeyListItem( pubkey: Pubkey, isLoaded: Boolean, onDelete: () -&gt; Unit, onToggleLoad: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPublicKey: () -&gt; Unit, onCopyPrivateKeyOpenSSH: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyPem: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyEncrypt: ((Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPublicKey: () -&gt; Unit, onExportPrivateKeyOpenSSH: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyPem: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyEncrypt: ((Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onEdit: () -&gt; Unit, onClick: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>CyclomaticComplexMethod:PubkeyListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PubkeyListScreen( onNavigateBack: () -&gt; Unit, onNavigateToGenerate: () -&gt; Unit, onNavigateToEdit: (Pubkey) -&gt; Unit, modifier: Modifier = Modifier, viewModel: PubkeyListViewModel = hiltViewModel(), )</ID>
+    <ID>CyclomaticComplexMethod:Relay.kt$Relay$suspend fun start()</ID>
+    <ID>CyclomaticComplexMethod:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticate()</ID>
+    <ID>CyclomaticComplexMethod:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticateJumpHost(jc: Connection, jumpHost: Host): Boolean</ID>
+    <ID>CyclomaticComplexMethod:SSH.kt$SSH$override fun connect()</ID>
+    <ID>CyclomaticComplexMethod:SSH.kt$SSH$private fun getOrUnlockKey(pubkey: Pubkey): KeyPair?</ID>
+    <ID>CyclomaticComplexMethod:SSH.kt$SSH.HostKeyVerifier$@Throws(IOException::class) override fun verifyServerHostKey( hostname: String, port: Int, serverHostKeyAlgorithm: String, serverHostKey: ByteArray, ): Boolean</ID>
+    <ID>CyclomaticComplexMethod:SchemaBasedExporter.kt$SchemaBasedExporter$private fun jsonToContentValues( row: JSONObject, entitySchema: EntitySchema, excludeId: Boolean, ): ContentValues</ID>
+    <ID>CyclomaticComplexMethod:SchemaBasedExporter.kt$SchemaBasedExporter$private fun updateSelfReferences( db: androidx.sqlite.db.SupportSQLiteDatabase, tableName: String, entitySchema: EntitySchema, idMapping: Map&lt;Long, Long&gt;, originalRows: JSONArray, )</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreenContent( uiState: SettingsUiState, onNavigateBack: () -&gt; Unit, onAuthOnLaunchChange: (Boolean) -&gt; Unit, onMemkeysChange: (Boolean) -&gt; Unit, onConnPersistChange: (Boolean) -&gt; Unit, onWifilockChange: (Boolean) -&gt; Unit, onBackupkeysChange: (Boolean) -&gt; Unit, onScrollbackChange: (String) -&gt; Unit, onAddCustomTerminalType: (String) -&gt; Unit, onRemoveCustomTerminalType: (String) -&gt; Unit, onFontFamilyChange: (String) -&gt; Unit, onAddCustomFont: (String) -&gt; Unit, onRemoveCustomFont: (String) -&gt; Unit, onClearFontError: () -&gt; Unit, onImportLocalFont: (Uri, String) -&gt; Unit, onDeleteLocalFont: (String) -&gt; Unit, onClearImportError: () -&gt; Unit, onDefaultProfileChange: (Long) -&gt; Unit, onLanguageChange: (String) -&gt; Unit, onThemeModeChange: (ThemeMode) -&gt; Unit, onRotationChange: (String) -&gt; Unit, onFullscreenChange: (Boolean) -&gt; Unit, onTitleBarHideChange: (Boolean) -&gt; Unit, onPgUpDnGestureChange: (Boolean) -&gt; Unit, onVolumeFontChange: (Boolean) -&gt; Unit, onKeepAliveChange: (Boolean) -&gt; Unit, onAlwaysVisibleChange: (Boolean) -&gt; Unit, onShiftFkeysChange: (Boolean) -&gt; Unit, onCtrlFkeysChange: (Boolean) -&gt; Unit, onStickyModifiersChange: (String) -&gt; Unit, onKeyModeChange: (String) -&gt; Unit, onCameraChange: (String) -&gt; Unit, onBumpyArrowsChange: (Boolean) -&gt; Unit, onBellChange: (Boolean) -&gt; Unit, onBellVolumeChange: (Float) -&gt; Unit, onBellVibrateChange: (Boolean) -&gt; Unit, onBellNotificationChange: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, highlightItem: String? = null, )</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun LocalFontPreference( localFonts: List&lt;Pair&lt;String, String&gt;&gt;, importInProgress: Boolean, importError: String?, onImportFont: (Uri, String) -&gt; Unit, onDeleteFont: (String) -&gt; Unit, onClearError: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>EmptyFunctionBlock:Telnet.kt$Telnet.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:Telnet.kt$Telnet.&lt;no name provided&gt;${}</ID>
+    <ID>ForbiddenComment:ConsoleScreen.kt$// TODO: Get selected text from TerminalEmulator when selection is implemented</ID>
+    <ID>ForbiddenComment:HostRepository.kt$HostRepository$// TODO: Add a proper DAO query for this</ID>
+    <ID>ForbiddenComment:MainActivity.kt$MainActivity$// TODO: Move back to ComponentActivity when https://issuetracker.google.com/issues/178855209 is fixed.</ID>
+    <ID>FunctionNaming:AppStateScreensTest.kt$AppStateScreensTest$@Test fun authenticationScreen_withoutFragmentActivityContext_showsRetryButton()</ID>
+    <ID>FunctionNaming:AppStateScreensTest.kt$AppStateScreensTest$@Test fun loadingScreen_displaysLoadingMessage()</ID>
+    <ID>FunctionNaming:AppStateScreensTest.kt$AppStateScreensTest$@Test fun migrationScreen_checking_displaysCheckingState()</ID>
+    <ID>FunctionNaming:AppStateScreensTest.kt$AppStateScreensTest$@Test fun migrationScreen_completed_displaysNoMigrationContent()</ID>
+    <ID>FunctionNaming:AppStateScreensTest.kt$AppStateScreensTest$@Test fun migrationScreen_failed_displaysErrorDebugLogAndRetries()</ID>
+    <ID>FunctionNaming:AppStateScreensTest.kt$AppStateScreensTest$@Test fun migrationScreen_inProgress_displaysStatsAndWarnings()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun clearPendingConnectionUri_ClearsStateFlow()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun disconnectFlow_FullCycle_WhenReady()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun executePendingDisconnectAll_NotReady_ReturnsFalse()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun executePendingDisconnectAll_ReadyAndPending_ExecutesDisconnectAndEmitsFinishEvent()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun executePendingDisconnectAll_ReadyButNotPending_ReturnsFalse()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun hostListSnackbarShown_FalseByDefault()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun markHostListSnackbarShown_SetsFlag()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun onNotificationPermissionResult_Denied_NoPendingUri_ReturnsNull()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun onNotificationPermissionResult_Denied_SetsNotificationPermissionDeniedFlag()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun onNotificationPermissionResult_Denied_WithPendingUri_ReturnsPendingUriAndClearsIt()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun onNotificationPermissionResult_Granted_ClearsNotificationPermissionDeniedFlag()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun onNotificationPermissionResult_Granted_NoPendingUri_ReturnsNull()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun onNotificationPermissionResult_Granted_WithPendingUri_ReturnsPendingUriAndClearsIt()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun setPendingConnectionUri_UpdatesStateFlow()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun setPendingDisconnectAll_UpdatesStateFlow()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun shouldShowNotificationWarning_ConnPersistFalse_ReturnsTrue()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun shouldShowNotificationWarning_ConnPersistTrueAndPermissionGranted_ReturnsFalse()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun shouldShowNotificationWarning_PermissionDenied_ReturnsTrue()</ID>
+    <ID>FunctionNaming:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$@Test fun shouldShowNotificationWarning_PermissionNeverRequested_ReturnsFalse()</ID>
+    <ID>FunctionNaming:AppViewModelThemeTest.kt$AppViewModelThemeTest$@Test fun themeMode_defaultsToSystem_whenNoPreferenceSaved()</ID>
+    <ID>FunctionNaming:AppViewModelThemeTest.kt$AppViewModelThemeTest$@Test fun themeMode_doesNotUpdate_whenUnrelatedPreferenceChanges()</ID>
+    <ID>FunctionNaming:AppViewModelThemeTest.kt$AppViewModelThemeTest$@Test fun themeMode_initializesFromPreference_whenDarkSaved()</ID>
+    <ID>FunctionNaming:AppViewModelThemeTest.kt$AppViewModelThemeTest$@Test fun themeMode_updatesStateFlow_whenPreferenceChanges()</ID>
+    <ID>FunctionNaming:AuthBannerQueueTest.kt$AuthBannerQueueTest$@Test fun dismissFrom_removesOnlyMatchingSource()</ID>
+    <ID>FunctionNaming:AuthBannerQueueTest.kt$AuthBannerQueueTest$@Test fun dismiss_removesBannerById()</ID>
+    <ID>FunctionNaming:AuthBannerQueueTest.kt$AuthBannerQueueTest$@Test fun enqueue_withDuplicateSourceAndMessage_keepsFirstBanner()</ID>
+    <ID>FunctionNaming:AuthBannerQueueTest.kt$AuthBannerQueueTest$@Test fun enqueue_withEmptyUrls_ignoresBanner()</ID>
+    <ID>FunctionNaming:AuthBannerQueueTest.kt$AuthBannerQueueTest$@Test fun enqueue_withMoreThanMaxBanners_keepsNewestBanners()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun buildFilteredDatabase_WithBackupKeys_FiltersCorrectly()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun buildFilteredDatabase_WithoutBackupKeys_ExcludesAllKeys()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_AllBackupable_ReturnsAll()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_AllNonBackupable_ReturnsEmpty()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_EmptyList_ReturnsEmpty()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_KeystoreKeys_AlwaysFiltered()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_LargeDataset_FiltersCorrectly()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_MixedBackupSettings_FiltersCorrectly()</ID>
+    <ID>FunctionNaming:BackupFilterTest.kt$BackupFilterTest$@Test fun filterBackupablePubkeys_PreservesKeyData()</ID>
+    <ID>FunctionNaming:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$@Test fun deleteColorScheme_CascadesToColorPalette()</ID>
+    <ID>FunctionNaming:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$@Test fun nameExists_ExcludesOnlySpecifiedId()</ID>
+    <ID>FunctionNaming:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$@Test fun nameExists_ExcludesSchemeId()</ID>
+    <ID>FunctionNaming:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$@Test fun nameExists_IsCaseInsensitive()</ID>
+    <ID>FunctionNaming:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$@Test fun nameExists_ReturnsFalseWhenNameDoesNotExist()</ID>
+    <ID>FunctionNaming:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$@Test fun nameExists_ReturnsTrueWhenNameExists()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun export_AllColors_CreatesCompleteMap()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_HandlesOptionalDescription()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_HandlesOptionalVersion()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_HexWithoutHash_Accepted()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_IndexOutOfRange_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_InvalidColorIndex_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_InvalidHexColor_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_NegativeIndex_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_ParsesValidJson()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_ThreeDigitHex_Expands()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromJson_WrongLengthHex_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun fromPalette_CreatesValidJson()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun import_PartialColors_OnlyAffectsSpecifiedIndices()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun roundTrip_PreservesColors()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun roundTrip_PreservesMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun roundTrip_SolarizedDark()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun toJson_PrettyFormat_HasIndentation()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun toJson_ProducesValidJsonString()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun toPalette_ConvertsToIntArray()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test fun toPalette_ThreeDigitHex_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test(expected = JSONException::class) fun fromJson_InvalidJson_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test(expected = JSONException::class) fun fromJson_MissingColors_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemeJsonTest.kt$ColorSchemeJsonTest$@Test(expected = JSONException::class) fun fromJson_MissingName_ThrowsException()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun builtInSchemes_Contains8Schemes()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun builtInSchemes_ContainsAllSchemes()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun colors_Returns16Colors()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun dracula_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun gruvboxDark_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun monokai_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun nord_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun presetScheme_ColorsAreArgb()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun presetScheme_ValidDefaultIndices()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun solarizedDark_And_SolarizedLight_DifferentDefaults()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun solarizedDark_And_SolarizedLight_ShareSameColors()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun solarizedDark_HasCorrectColors()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun solarizedDark_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun solarizedLight_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemePresetsTest.kt$ColorSchemePresetsTest$@Test fun tomorrowNight_HasCorrectMetadata()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun createCustomScheme_MultipleSchemes_IncrementingIds()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun createCustomScheme_ValidData_Success()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun deleteCustomScheme_BuiltInScheme_NoOp()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun deleteCustomScheme_Exists_Success()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun duplicateScheme_FromDefault_Success()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun duplicateScheme_FromPreset_CopiesColors()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun getAllSchemes_Initial_ContainsBuiltInSchemes()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun getSchemeColors_Default_Returns16Colors()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun getSchemeColors_Preset_Returns16Colors()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun getSchemeDefaults_Default_ReturnsCorrectValues()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun getSchemeDefaults_SolarizedDark_ReturnsCorrectValues()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun renameScheme_BuiltInScheme_Fails()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun renameScheme_CustomScheme_Success()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun resetSchemeToDefaults_Success()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun schemeNameExists_CaseInsensitive_ReturnsTrue()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun schemeNameExists_CustomScheme_ReturnsTrue()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun schemeNameExists_ExistingBuiltIn_ReturnsTrue()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun schemeNameExists_ExistingPreset_ReturnsTrue()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun schemeNameExists_NonExistent_ReturnsFalse()</ID>
+    <ID>FunctionNaming:ColorSchemeRepositoryTest.kt$ColorSchemeRepositoryTest$@Test fun schemeNameExists_WithExclusion_IgnoresExcluded()</ID>
+    <ID>FunctionNaming:ColorsScreenTest.kt$ColorsScreenTest$@Test fun colorsScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:ColorsScreenTest.kt$ColorsScreenTest$@Test fun colorsScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:ColorsScreenTest.kt$ColorsScreenTest$@Test fun colorsScreen_hasImportButton()</ID>
+    <ID>FunctionNaming:ColorsScreenTest.kt$ColorsScreenTest$@Test fun colorsScreen_hasNewSchemeButton()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun authBannerDialogContent_withMultipleUrls()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun authBannerDialogContent_withNoUrls()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun authBannerDialogContent_withUrlNotMatching()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun authBannerDialog_displaysSourceMessageAndDismisses()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun disconnectAllDialog_invokesConfirmAndDismiss()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun fontDownloadProgressDialog_displaysProgressText()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun portForwardEditorDialog_acceptsTypedForwardValues()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun portForwardEditorDialog_disablesSaveForInvalidPortAndDestination()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun portForwardEditorDialog_savesDefaultLocalForwardValues()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun portForwardEditorDialog_savesRemoteSpecificAddress()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun sourceAddressOption_mapsSshValues()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun urlScanDialog_clickingUrlInvokesCallbackAndDismisses()</ID>
+    <ID>FunctionNaming:ComponentDialogsTest.kt$ComponentDialogsTest$@Test fun urlScanDialog_displaysEmptyStateAndDismisses()</ID>
+    <ID>FunctionNaming:ConnectivityMonitorTest.kt$ConnectivityMonitorTest$@Test fun `onLost should notify terminalManager with IPs`()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test @Ignore("rotation is disabled until stability is addressed") fun consoleScreen_restoresOriginalOrientation_onNavigateBack()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test @Ignore("rotation is disabled until stability is addressed") fun consoleScreen_setsLandscapeOrientation_whenPreferenceSet()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test @Ignore("rotation is disabled until stability is addressed") fun consoleScreen_setsPortraitOrientation_whenDefaultPreferenceAndNoHardwareKeyboard()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test @Ignore("rotation is disabled until stability is addressed") fun consoleScreen_setsPortraitOrientation_whenPreferenceSet()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test @Ignore("rotation is disabled until stability is addressed") fun consoleScreen_setsSensorOrientation_whenAutoPreferenceSet()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_backButtonNavigatesUp()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_displaysBackButton()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_displaysPasteButton()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_displaysTextInputButton()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_displaysTopAppBarByDefault()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_doesNotKeepScreenAwake_whenDisconnected()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_doesNotKeepScreenAwake_whenPreferenceDisabled()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_hidesTopAppBar_whenPreferenceSet()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_keepsScreenAwake_whenPreferenceEnabledAndConnectionActive()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_noNotificationWarningSnackbar_whenConnPersistEnabledAndPermissionGranted()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_notificationWarningSettingsAction_navigatesToSettings()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_showsNotificationWarningSnackbar_whenConnPersistDisabled()</ID>
+    <ID>FunctionNaming:ConsoleScreenTest.kt$ConsoleScreenTest$@Test fun consoleScreen_showsNotificationWarningSnackbar_whenPermissionDeniedOnDevice()</ID>
+    <ID>FunctionNaming:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest$@Test fun handleConsoleShortcut_ignoresIncompleteModifiersAndUnrelatedKeys()</ID>
+    <ID>FunctionNaming:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest$@Test fun handleConsoleShortcut_ignoresKeyUpEvents()</ID>
+    <ID>FunctionNaming:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest$@Test fun handleConsoleShortcut_ignoresVolumeKeysWhenPreferenceDisabled()</ID>
+    <ID>FunctionNaming:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest$@Test fun handleConsoleShortcut_invokesCtrlShiftActions()</ID>
+    <ID>FunctionNaming:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest$@Test fun handleConsoleShortcut_invokesEnabledVolumeKeyActions()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun initialState_IsLoading()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun loadBridges_WithExistingBridges_LoadsSuccessfully()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun loadBridges_WithMultipleBridges_LoadsAll()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun loadBridges_WithNoBridges_StopsLoading()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun onDisconnected_AdjustsCurrentBridgeIndex_WhenCurrentBridgeRemoved()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun onDisconnected_LastBridge_KeepsIndexAtZero()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun onDisconnected_RemovesBridge()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun progressState_ClearsWhenHidden()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun progressState_ClearsWhenNull()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun progressState_OnlyShowsForCurrentBridge()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun progressState_ShowsCorrectStateTypes()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun progressState_UpdatesWhenBridgeEmitsProgress()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun refreshMenuState_IncrementsRevision()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun refreshMenuState_MultipleRefreshes_IncrementsEachTime()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun selectBridge_InvalidIndex_DoesNotUpdate()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun selectBridge_NegativeIndex_DoesNotUpdate()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun selectBridge_ValidIndex_UpdatesCurrentBridge()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun shouldShowNotificationWarning_ConnPersistFalse_ReturnsTrue()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun shouldShowNotificationWarning_ConnPersistTrueAndPermissionGranted_ReturnsFalse()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun shouldShowNotificationWarning_PermissionDenied_ReturnsTrue()</ID>
+    <ID>FunctionNaming:ConsoleViewModelTest.kt$ConsoleViewModelTest$@Test fun shouldShowNotificationWarning_PermissionNeverRequested_ReturnsFalse()</ID>
+    <ID>FunctionNaming:ContactScreenTest.kt$ContactScreenTest$@Test fun contactScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:ContactScreenTest.kt$ContactScreenTest$@Test fun contactScreen_displaysWebsiteLink()</ID>
+    <ID>FunctionNaming:ContactScreenTest.kt$ContactScreenTest$@Test fun contactScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `foreign key constraint violation rolls back transaction`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `large batch insert rolls back completely on failure`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `multiple successful inserts in transaction commit together`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `nested transaction-like operations maintain atomicity`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `partial migration data is rolled back on failure`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `rollback preserves existing data when new transaction fails`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `transaction rolls back when duplicate host nickname inserted`()</ID>
+    <ID>FunctionNaming:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$@Test fun `transaction rolls back when duplicate pubkey nickname inserted`()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun authFail_bothFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun authFail_defaultFlags_showsReconnectOverlay()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun authFail_quickDisconnect_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun authFail_stayConnected_showsReconnectOverlay()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun ioError_bothFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun ioError_defaultFlags_showsReconnectOverlay()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun ioError_quickDisconnect_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun ioError_stayConnected_autoReconnects()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun networkLost_bothFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun networkLost_defaultFlags_showsReconnectOverlay()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun networkLost_quickDisconnect_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun networkLost_stayConnected_autoReconnects()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun remoteEof_bothFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun remoteEof_defaultFlags_showsReconnectOverlay()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun remoteEof_quickDisconnect_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun remoteEof_stayConnected_autoReconnects()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun unknown_bothFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun unknown_defaultFlags_showsReconnectOverlay()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun unknown_quickDisconnect_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun unknown_stayConnected_autoReconnects()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun userRequested_bothFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun userRequested_defaultFlags_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun userRequested_quickDisconnect_closesImmediately()</ID>
+    <ID>FunctionNaming:DisconnectPolicyTest.kt$DisconnectPolicyTest$@Test fun userRequested_stayConnected_closesImmediately()</ID>
+    <ID>FunctionNaming:EulaScreenTest.kt$EulaScreenTest$@Test fun eulaScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:EulaScreenTest.kt$EulaScreenTest$@Test fun eulaScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:GeneratePubkeyScreenTest.kt$GeneratePubkeyScreenTest$@Test fun generatePubkeyScreen_displaysKeyTypeOptions()</ID>
+    <ID>FunctionNaming:GeneratePubkeyScreenTest.kt$GeneratePubkeyScreenTest$@Test fun generatePubkeyScreen_displaysNicknameField()</ID>
+    <ID>FunctionNaming:GeneratePubkeyScreenTest.kt$GeneratePubkeyScreenTest$@Test fun generatePubkeyScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:GeneratePubkeyScreenTest.kt$GeneratePubkeyScreenTest$@Test fun generatePubkeyScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:GeneratePubkeyViewModelTest.kt$GeneratePubkeyViewModelTest$@Test fun biometricSwitch_resetsUnlockAtStartup()</ID>
+    <ID>FunctionNaming:GeneratePubkeyViewModelTest.kt$GeneratePubkeyViewModelTest$@Test fun generateEncryptedKey_preservesUnlockAtStartup()</ID>
+    <ID>FunctionNaming:GeneratePubkeyViewModelTest.kt$GeneratePubkeyViewModelTest$@Test fun generateUnencryptedKey_preservesUnlockAtStartup()</ID>
+    <ID>FunctionNaming:HelpScreenTest.kt$HelpScreenTest$@Test fun helpScreen_contactItemNavigates()</ID>
+    <ID>FunctionNaming:HelpScreenTest.kt$HelpScreenTest$@Test fun helpScreen_displaysAboutSection()</ID>
+    <ID>FunctionNaming:HelpScreenTest.kt$HelpScreenTest$@Test fun helpScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:HelpScreenTest.kt$HelpScreenTest$@Test fun helpScreen_eulaItemNavigates()</ID>
+    <ID>FunctionNaming:HelpScreenTest.kt$HelpScreenTest$@Test fun helpScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:HelpScreenTest.kt$HelpScreenTest$@Test fun helpScreen_hintsItemNavigates()</ID>
+    <ID>FunctionNaming:HintsScreenTest.kt$HintsScreenTest$@Test fun hintsScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:HintsScreenTest.kt$HintsScreenTest$@Test fun hintsScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:HostConfigJsonTest.kt$HostConfigJsonTest$@Test fun importFromJson_ignoresNewerVersionAndUnknownFields()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_localProtocol_hidesUserHostPortFields()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_localProtocol_saveButtonEnabled()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_newHost_callsNavigateBackOnSave()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_newHost_displaysAddTitle()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_newHost_saveButtonDisabledByDefault()</ID>
+    <ID>FunctionNaming:HostEditorScreenTest.kt$HostEditorScreenTest$@Test fun hostEditorScreen_newHost_saveButtonEnabledAfterInput()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testIsNicknameMatching_blankPort_isMatching()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testLoadExistingHost_matchingNickname_initializesQuickConnectToNickname()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testLoadExistingHost_matchingNickname_isNicknameMatchingIsTrue()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testLoadExistingHost_populatesFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testLocalProtocol_doesNotSyncNicknameOrQuickConnect()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testNewHost_initializesWithDefaultState()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testSaveHost_blankPort_usesDefaultPort()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testSaveHost_customNickname_doesNotSync()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testSaveHost_persistsUpdatedValues()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateHostFields_doesNotSyncNickname_whenNicknameWasCustom()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateHostFields_syncsNickname_whenNicknameWasMatching()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateNickname_whenExpanded_doesNotSyncFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateNickname_withFriendlyName_doesNotOverwriteFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateNickname_withIPv6AndPort_syncsFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateNickname_withIPv6_syncsFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateNickname_withValidQuickConnect_syncsFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateQuickConnect_withIPv6AndPort_syncsFields()</ID>
+    <ID>FunctionNaming:HostEditorViewModelTest.kt$HostEditorViewModelTest$@Test fun testUpdateQuickConnect_withIPv6_syncsFields()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreenContent_disconnectDisabledWhenHostNotConnected()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreenContent_emptyStateAddButtonNavigatesToEditor()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreenContent_hostMenuInvokesActionsAndDialogs()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreenContent_hostRowsShowStateAndNavigate()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreenContent_makingShortcutSelectsHost()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreenContent_topMenuInvokesActionsAndDisconnectAll()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_addButtonCallsCallback()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_hasAddButton()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_menuOpensOnClick()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_noSnackbar_whenShouldNotShowWarning()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_showsSnackbar_whenShouldShowWarning()</ID>
+    <ID>FunctionNaming:HostListScreenTest.kt$HostListScreenTest$@Test fun hostListScreen_snackbarSettingsAction_navigatesToSettingsHighlight()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun deleteHost_disconnectsActiveBridgeBeforeDeletingHost()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun init_loadsSortOrderFromPreferences_whenSortedByColorFalse()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun init_loadsSortOrderFromPreferences_whenSortedByColorTrue()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun init_usesAlphabeticalSort_whenSortedByColorFalse()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun init_usesColorSort_whenSortedByColorTrue()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun toggleSortOrder_persistsPreference_whenTogglingToFalse()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun toggleSortOrder_persistsPreference_whenTogglingToTrue()</ID>
+    <ID>FunctionNaming:HostListViewModelTest.kt$HostListViewModelTest$@Test fun toggleSortOrder_switchesToColorSortedHosts()</ID>
+    <ID>FunctionNaming:HostRepositoryKnownHostTest.kt$HostRepositoryKnownHostTest$@Test fun getHostKeyAlgorithmsForHost_withMixedKeys_expandsOnlyRsaKey()</ID>
+    <ID>FunctionNaming:HostRepositoryKnownHostTest.kt$HostRepositoryKnownHostTest$@Test fun getHostKeyAlgorithmsForHost_withNoKnownHosts_returnsEmptyList()</ID>
+    <ID>FunctionNaming:HostRepositoryKnownHostTest.kt$HostRepositoryKnownHostTest$@Test fun getHostKeyAlgorithmsForHost_withRsaKey_includesSha2Variants()</ID>
+    <ID>FunctionNaming:HostRepositoryKnownHostTest.kt$HostRepositoryKnownHostTest$@Test fun removeKnownHost_withNullRsaKey_removesAllRsaAlgorithmVariants()</ID>
+    <ID>FunctionNaming:HostRepositoryKnownHostTest.kt$HostRepositoryKnownHostTest$@Test fun saveKnownHost_withTemporaryHost_doesNotThrowForeignKeyFailure()</ID>
+    <ID>FunctionNaming:Issue1839MigrationTest.kt$Issue1839MigrationTest$@Test fun migration_withCustomTerminalSettings_shouldNotCauseProfileIdConflict()</ID>
+    <ID>FunctionNaming:Issue1839MigrationTest.kt$Issue1839MigrationTest$@Test fun migration_withDefaultTerminalSettings_shouldAlsoHandleProfileIdConflict()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun deleteByHostId_DeletesAllKnownHostsForHost()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun deleteByHostId_DoesNothingWhenNoKnownHostsExist()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun deleteByHostnameAndPort_OnlyDeletesMatchingHost()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun deleteHost_CascadesToKnownHosts()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getAll_ReturnsAllKnownHosts()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getAll_ReturnsEmptyListWhenNoKnownHosts()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getByHostIdAlgoAndKey_WithDuplicateKeys_ReturnsOnlyOne()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getByHostId_ReturnsAllKeysForHost()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getByHostId_ReturnsAllKnownHostsForHost()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getByHostId_ReturnsEmptyListWhenNoKnownHosts()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun getByHostId_ReturnsEmptyWhenNotFound()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun hostKeyVerification_Scenario()</ID>
+    <ID>FunctionNaming:KnownHostDaoTest.kt$KnownHostDaoTest$@Test fun keyRotation_MultipleKeysOfSameAlgorithm()</ID>
+    <ID>FunctionNaming:LegacyDatabasePreservationTest.kt$LegacyDatabasePreservationTest$@Test fun `legacy databases are NOT renamed when migration not attempted`()</ID>
+    <ID>FunctionNaming:LegacyDatabasePreservationTest.kt$LegacyDatabasePreservationTest$@Test fun `legacy databases can be read again after failed migration`()</ID>
+    <ID>FunctionNaming:LegacyDatabasePreservationTest.kt$LegacyDatabasePreservationTest$@Test fun `partial write failure leaves legacy files intact`()</ID>
+    <ID>FunctionNaming:LegacyMigrationRaceConditionTest.kt$LegacyMigrationRaceConditionTest$@Test fun isMigrationNeeded_withLegacyDatabases_shouldReturnTrue()</ID>
+    <ID>FunctionNaming:LegacyMigrationRaceConditionTest.kt$LegacyMigrationRaceConditionTest$@Test fun roomOnCreate_insertsDefaultProfile_beforeMigrationCheck()</ID>
+    <ID>FunctionNaming:PaletteEditorScreenTest.kt$PaletteEditorScreenTest$@Test fun paletteEditorScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:PaletteEditorScreenTest.kt$PaletteEditorScreenTest$@Test fun paletteEditorScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:PaletteEditorScreenTest.kt$PaletteEditorScreenTest$@Test fun paletteEditorScreen_hasResetButton()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `clearError removes error message`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `closeColorEditor clears editing index`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `duplicateScheme calls repository and closes dialog`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `duplicateScheme sets error on repository failure`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `editColor sets editing index`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `editing workflow - open edit close`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `hideResetAllDialog clears dialog flag`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `initial state loads fg and bg color indices from repository`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `initial state loads palette for scheme`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `isBuiltIn reflects scheme from repository`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `multiple color updates are handled correctly`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `null scheme emission sets error state`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `palette contains correct number of colors`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `resetAllColors closes dialog`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `resetAllColors restores all default colors`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `resetColor restores default color`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `saveNameAndDescription calls repository for custom scheme`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `saveNameAndDescription is ignored for built-in schemes`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `scheme name is loaded correctly`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `showDuplicateDialog and hideDuplicateDialog toggle state`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `showResetAllDialog sets dialog flag`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `uiState equals method works correctly`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `uiState hashCode is consistent`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateBackgroundColor is blocked for built-in schemes`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateBackgroundColor saves to repository for custom scheme`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateColor changes color in palette`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateColor persists to database`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateDescription updates schemeDescription in state`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateForegroundColor is blocked for built-in schemes`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateForegroundColor saves to repository for custom scheme`()</ID>
+    <ID>FunctionNaming:PaletteEditorViewModelTest.kt$PaletteEditorViewModelTest$@Test fun `updateName updates schemeName in state`()</ID>
+    <ID>FunctionNaming:PortForwardListScreenTest.kt$PortForwardListScreenTest$@Test fun portForwardListScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:PortForwardListScreenTest.kt$PortForwardListScreenTest$@Test fun portForwardListScreen_emptyState_displaysMessage()</ID>
+    <ID>FunctionNaming:PortForwardListScreenTest.kt$PortForwardListScreenTest$@Test fun portForwardListScreen_hasAddButton()</ID>
+    <ID>FunctionNaming:PortForwardListScreenTest.kt$PortForwardListScreenTest$@Test fun portForwardListScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun addPortForward_WithActiveConnection_AddsToTransport()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun addPortForward_WithDynamic5Type_SkipsDestinationValidation()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun addPortForward_WithoutActiveConnection_DoesNotAddToTransport()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun addPortForward_WithoutConnection_SavesToRepository()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun deletePortForward_WithActiveConnection_RemovesFromTransport()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun deletePortForward_WithoutConnection_DeletesFromRepository()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun disablePortForward_WithActiveConnection_DisablesAndRefreshes()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun enablePortForward_WithActiveConnection_EnablesAndRefreshes()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun enablePortForward_WithoutConnection_SetsError()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun initialState_LoadsSuccessfully()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun loadPortForwards_WithActiveConnection_SyncsEnabledState()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun loadPortForwards_WithNoConnection_LoadsSuccessfully()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun parseDestination_WithInvalidPort_SetsError()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun parseDestination_WithOnlyHost_SetsError()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun parseDestination_WithValidHostAndPort()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun updatePortForward_WithActiveConnection_UpdatesTransport()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun updatePortForward_WithDynamic5Type_SkipsDestinationValidation()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun updatePortForward_WithoutConnection_SavesToRepository()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun validatePort_WithInvalidSourcePort_SetsError()</ID>
+    <ID>FunctionNaming:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$@Test fun validatePort_WithOutOfRangePort_SetsError()</ID>
+    <ID>FunctionNaming:ProfileConflictUnitTest.kt$ProfileConflictUnitTest$@Test fun `isMigrationNeeded check includes profiles table`()</ID>
+    <ID>FunctionNaming:ProfileConflictUnitTest.kt$ProfileConflictUnitTest$@Test fun `issue 1806 - migration is skipped when Room has profile but no hosts or pubkeys`()</ID>
+    <ID>FunctionNaming:ProfileConflictUnitTest.kt$ProfileConflictUnitTest$@Test fun `migration should be skipped when default profile already exists`()</ID>
+    <ID>FunctionNaming:ProfileEditorScreenTest.kt$ProfileEditorScreenTest$@Test fun profileEditorScreen_displaysNameField()</ID>
+    <ID>FunctionNaming:ProfileEditorScreenTest.kt$ProfileEditorScreenTest$@Test fun profileEditorScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:ProfileEditorScreenTest.kt$ProfileEditorScreenTest$@Test fun profileEditorScreen_hasSaveButton()</ID>
+    <ID>FunctionNaming:ProfileEditorScreenTest.kt$ProfileEditorScreenTest$@Test fun profileEditorScreen_newProfile_displaysTitle()</ID>
+    <ID>FunctionNaming:ProfileEditorViewModelTest.kt$ProfileEditorViewModelTest$@Test fun allEncodings_containsAllCommonEncodings()</ID>
+    <ID>FunctionNaming:ProfileEditorViewModelTest.kt$ProfileEditorViewModelTest$@Test fun allEncodings_containsCP437()</ID>
+    <ID>FunctionNaming:ProfileEditorViewModelTest.kt$ProfileEditorViewModelTest$@Test fun allEncodings_isSortedAlphabetically()</ID>
+    <ID>FunctionNaming:ProfileEditorViewModelTest.kt$ProfileEditorViewModelTest$@Test fun commonEncodings_hasExpectedFiveEntriesInOrder()</ID>
+    <ID>FunctionNaming:ProfileListScreenTest.kt$ProfileListScreenTest$@Test fun profileListScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:ProfileListScreenTest.kt$ProfileListScreenTest$@Test fun profileListScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:ProfileListScreenTest.kt$ProfileListScreenTest$@Test fun profileListScreen_hasColorsButton()</ID>
+    <ID>FunctionNaming:ProfileListScreenTest.kt$ProfileListScreenTest$@Test fun profileListScreen_hasCreateButton()</ID>
+    <ID>FunctionNaming:PubkeyEditorScreenTest.kt$PubkeyEditorScreenTest$@Test fun pubkeyEditorScreen_displaysNicknameField()</ID>
+    <ID>FunctionNaming:PubkeyEditorScreenTest.kt$PubkeyEditorScreenTest$@Test fun pubkeyEditorScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:PubkeyEditorScreenTest.kt$PubkeyEditorScreenTest$@Test fun pubkeyEditorScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:PubkeyEditorViewModelTest.kt$PubkeyEditorViewModelTest$@Test fun save_encryptedKey_preservesUnlockAtStartup()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `copy preserves all fields`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `copy with changes modifies only specified fields`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `default values are set correctly`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `equals compares ByteArray fields correctly`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `equals returns false when ByteArray contents differ`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `exportable type without keystore alias`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `keystore type with alias`()</ID>
+    <ID>FunctionNaming:PubkeyEntityTest.kt$PubkeyEntityTest$@Test fun `null privateKey is supported`()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreenContent_deleteConfirmationInvokesDelete()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreenContent_displaysKeyStatesAndUnlocksWithPassword()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreenContent_fabMenuInvokesAllAddActions()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreenContent_importedAndBiometricKeysUseSpecialMenuStates()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreenContent_loadingStateDisplaysProgress()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreenContent_menuActionsInvokeCallbacks()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreen_emptyState_displaysMessage()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreen_fabNavigatesToGenerate()</ID>
+    <ID>FunctionNaming:PubkeyListScreenTest.kt$PubkeyListScreenTest$@Test fun pubkeyListScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun cancelImportNickname_ClearsPendingNicknameConfirmation()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun cancelImport_ClearsPendingImport()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun clearError_ClearsErrorState()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithEncryptFalse_SavesUnencryptedKey()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithEncryptTrueReusingSamePassword_SavesEncryptedKey()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithEncryptTrue_SavesEncryptedKey()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithUnencryptedKeyAndReEncrypt_SavesEncrypted()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithUnencryptedKey_SavesSuccessfully()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithWrongDecryptPassword_SetsError()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun completeImportWithPassword_WithoutPendingImport_DoesNothing()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun confirmImportNickname_SavesKeyWithConfirmedNickname()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun confirmImportNickname_WithNoPendingConfirmation_DoesNothing()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun importKeyFromText_WithEncryptedPemKey_SetsPendingImport()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun importKeyFromText_WithInvalidText_SetsError()</ID>
+    <ID>FunctionNaming:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$@Test fun importKeyFromText_WithUnencryptedPemKey_SetsPendingNicknameConfirmation()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePrivate_ed25519StoredType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePrivate_legacyOpenSshEd25519Type_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePrivate_lowercaseEd25519StoredType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePrivate_lowercaseLegacyEdDsaType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePrivate_uppercaseLegacyEdDsaType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePublic_ed25519StoredType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePublic_lowercaseEd25519StoredType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePublic_lowercaseLegacyEdDsaType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodePublic_uppercaseLegacyEdDsaType_returnsSshlibKey()</ID>
+    <ID>FunctionNaming:PubkeyUtilsTest.kt$PubkeyUtilsTest$@Test fun decodedEd25519Key_canBeEncodedAsOpenSshAndPem()</ID>
+    <ID>FunctionNaming:RelayTest.kt$RelayTest$@Test fun advanceAfterRead_invalidNegativeCount_reportsIoFailure()</ID>
+    <ID>FunctionNaming:RelayTest.kt$RelayTest$@Test fun advanceAfterRead_remoteEof_reportsEndOfInput()</ID>
+    <ID>FunctionNaming:RelayTest.kt$RelayTest$@Test fun advanceAfterRead_tooManyBytesRead_reportsIoFailure()</ID>
+    <ID>FunctionNaming:RelayTest.kt$RelayTest$@Test fun advanceAfterRead_validRead_advancesPosition()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun extractRgbComponents_FromBlack()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun extractRgbComponents_FromColor()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun extractRgbComponents_FromRed()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun extractRgbComponents_FromWhite()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun formatHex_AllFs()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun formatHex_AllZeros()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun formatHex_LeadingZeros()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun formatHex_SixDigits()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_EmptyString_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_FiveDigits_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_FourDigits_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_InvalidCharacters_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_OneDigit_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SevenDigits_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_Black_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_Blue_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_Green_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_MixedCase_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_Red_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_SolarizedBase03_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_SolarizedBase0_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_Uppercase_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SixDigits_White_ParsesCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_SpecialCharacters_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_AllSame_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_Blue_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_Green_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_Mixed_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_Red_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_Uppercase_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_ThreeDigits_Zeros_ExpandsCorrectly()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_TwoDigits_ReturnsNull()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun parseHexColor_WithHashPrefix_ShouldBeStrippedByCaller()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun reconstructColor_FromMaxValues()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun reconstructColor_FromMinValues()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun reconstructColor_FromRgbComponents()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun roundTrip_RgbToHexToRgb()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun roundTrip_SixDigitHex()</ID>
+    <ID>FunctionNaming:RgbColorPickerTest.kt$RgbColorPickerTest$@Test fun roundTrip_ThreeDigitHex()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun authenticateJumpHost_whenNoneAuthThrows_dismissesAuthBanner()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun authenticate_whenNoneAuthFails_dismissesAuthBannerBeforeContinuing()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun authenticate_whenNoneAuthSucceeds_dismissesAuthBanner()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun authenticate_whenNoneAuthThrows_dismissesAuthBannerBeforeContinuing()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun handleAuthBanner_blankBanner_isIgnored()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun handleAuthBanner_outputsSourceAndBanner()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun handleAuthBanner_withUrl_enqueuesAuthBanner()</ID>
+    <ID>FunctionNaming:SSHAuthBannerTest.kt$SSHAuthBannerTest$@Test fun handleAuthBanner_withoutUrl_doesNotEnqueueAuthBanner()</ID>
+    <ID>FunctionNaming:SSHTest.kt$SSHTest$@Test fun getKeyType_returnsDisplayName()</ID>
+    <ID>FunctionNaming:SchemaBasedExporterTest.kt$SchemaBasedExporterTest$@Test fun exportToJson_usesSchemaFieldsAndSkipsExcludedColumns()</ID>
+    <ID>FunctionNaming:SchemaBasedExporterTest.kt$SchemaBasedExporterTest$@Test fun importFromJson_skipsExistingRowsAndRemapsChildrenToExistingIds()</ID>
+    <ID>FunctionNaming:SchemaBasedExporterTest.kt$SchemaBasedExporterTest$@Test fun importFromJson_updatesSelfReferencingHostIds()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreenContent_clickingMemkeysRowCallsCallback()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreenContent_customTerminalTypeCanBeAddedAndRemoved()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreenContent_defaultProfileDialogReturnsSelectedProfile()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreenContent_scrollbackDialogConfirmsUpdatedValue()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreenContent_whenCanAuthenticate_displaysSecurityPreference()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreen_displaysConnPersistPreference()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreen_displaysTitle()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreen_hasBackButton()</ID>
+    <ID>FunctionNaming:SettingsScreenTest.kt$SettingsScreenTest$@Test fun settingsScreen_withHighlightConnPersist_scrollsToAndDisplaysConnPersist()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun installedLanguages_reflectsManagerOnInit()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun languageDownloadStates_isEmptyInitially()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_emptyTag_selectsImmediately()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_notInstalled_onFailure_setsFailed()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_notInstalled_onSuccess_selectsAndClearsDownloadState()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_onFailure_stateIsFailedAndLanguageUnchanged()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_onSuccess_installedLanguagesUpdatedBeforeRefresh()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_onSuccess_updatesInstalledLanguages()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_whenInstalled_selectsImmediately()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_whileDownloading_secondRequest_isIgnored()</ID>
+    <ID>FunctionNaming:SettingsViewModelLanguagePackTest.kt$SettingsViewModelLanguagePackTest$@Test fun requestLanguage_whileDownloading_stateIsDownloading()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun denialState_PersistsAcrossViewModelRecreation()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun onNotificationPermissionResult_Denied_KeepsConnPersistOffAndSetsDenialState()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun onNotificationPermissionResult_Granted_EnablesConnPersistAndClearsDenialState()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun permissionFlow_DeniedThenGranted_ClearsDenialState()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun permissionFlow_DeniedThenRetried_ShowsDialog()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun permissionFlow_GrantedOnFirstAttempt_EnablesConnPersist()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun updateConnPersist_AlreadyOn_UpdatesPreference()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun updateConnPersist_TurningOff_UpdatesPreference()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun updateConnPersist_TurningOn_AfterDenied_ShowsPermissionDeniedDialog()</ID>
+    <ID>FunctionNaming:SettingsViewModelPermissionTest.kt$SettingsViewModelPermissionTest$@Test fun updateConnPersist_TurningOn_FirstTime_RequestsPermissionAndOptimisticallyUpdates()</ID>
+    <ID>FunctionNaming:SettingsViewModelThemeTest.kt$SettingsViewModelThemeTest$@Test fun themeMode_defaultsToSystem()</ID>
+    <ID>FunctionNaming:SettingsViewModelThemeTest.kt$SettingsViewModelThemeTest$@Test fun themeMode_loadsFromPreferences_whenDarkSaved()</ID>
+    <ID>FunctionNaming:SettingsViewModelThemeTest.kt$SettingsViewModelThemeTest$@Test fun updateThemeMode_updatesUiState()</ID>
+    <ID>FunctionNaming:SettingsViewModelThemeTest.kt$SettingsViewModelThemeTest$@Test fun updateThemeMode_writesStringToPreferences()</ID>
+    <ID>FunctionNaming:SshKeyTypeTest.kt$SshKeyTypeTest$@Test fun ed25519_hasNoGenericKeyFactoryAlgorithm()</ID>
+    <ID>FunctionNaming:SshKeyTypeTest.kt$SshKeyTypeTest$@Test fun fromJavaAlgorithm_mapsProviderAlgorithms()</ID>
+    <ID>FunctionNaming:SshKeyTypeTest.kt$SshKeyTypeTest$@Test fun fromOpenSshType_isCaseSensitive()</ID>
+    <ID>FunctionNaming:SshKeyTypeTest.kt$SshKeyTypeTest$@Test fun fromStoredType_mapsCanonicalTypes()</ID>
+    <ID>FunctionNaming:SshKeyTypeTest.kt$SshKeyTypeTest$@Test fun fromStoredType_mapsLegacyOpenSshTypes()</ID>
+    <ID>FunctionNaming:SshKeyTypeTest.kt$SshKeyTypeTest$@Test fun unknownType_returnsNull()</ID>
+    <ID>FunctionNaming:StartupKeyLoaderTest.kt$StartupKeyLoaderTest$@Test fun encryptedKey_requestsPassphrasePrompt_withoutInvokingConverter()</ID>
+    <ID>FunctionNaming:StartupKeyLoaderTest.kt$StartupKeyLoaderTest$@Test fun unencryptedKey_conversionReturningNull_reportsFailure()</ID>
+    <ID>FunctionNaming:StartupKeyLoaderTest.kt$StartupKeyLoaderTest$@Test fun unencryptedKey_conversionThrowing_reportsFailure()</ID>
+    <ID>FunctionNaming:StartupKeyLoaderTest.kt$StartupKeyLoaderTest$@Test fun unencryptedKey_loadsImmediately()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `ALL ctrl first press goes to TRANSIENT even if not forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `ALT alt first press goes to TRANSIENT even if not forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `ALT ctrl first press does nothing if not forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `NONE ctrl clearTransients removes TRANSIENT but not LOCKED`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `NONE ctrl first press does nothing if not forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `NONE ctrl first press goes to TRANSIENT if forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `NONE ctrl second press goes to LOCKED if forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `NONE ctrl third press goes to OFF if forced`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `sendPressedKey clears TRANSIENT ctrl`()</ID>
+    <ID>FunctionNaming:TerminalKeyListenerTest.kt$TerminalKeyListenerTest$@Test fun `sendPressedKey preserves LOCKED ctrl`()</ID>
+    <ID>FunctionNaming:TerminalKeyboardContentTest.kt$TerminalKeyboardContentTest$@Test fun terminalKeyboardContent_arrowAndFunctionKeysInvokeKeyCallback()</ID>
+    <ID>FunctionNaming:TerminalKeyboardContentTest.kt$TerminalKeyboardContentTest$@Test fun terminalKeyboardContent_displaysCoreKeysAndInvokesCallbacks()</ID>
+    <ID>FunctionNaming:TerminalKeyboardContentTest.kt$TerminalKeyboardContentTest$@Test fun terminalKeyboardContent_imeVisibleInvokesHideKeyboard()</ID>
+    <ID>FunctionNaming:TerminalKeyboardContentTest.kt$TerminalKeyboardContentTest$@Test fun terminalKeyboardContent_reportsHorizontalScrollInteractions()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun extractUrls_WithMultipleUrls_ReturnsAllUrls()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun extractUrls_WithTailscaleBanner_ReturnsHttpsUrl()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun extractUrls_WithTrailingPunctuation_TrimsPunctuation()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun extractUrls_WithUnsupportedSchemes_IgnoresSchemes()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_EmptyInput_ReturnsEmptyString()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_WithHttpScheme_StaysSame()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_WithHttpsScheme_StaysSame()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_WithJavascript_StaysSame()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_WithMailtoScheme_StaysSame()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_WithTelScheme_StaysSame()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun normalizeUrl_WithoutScheme_AddsHttps()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun openUrl_ReturnsFailure_ForUnsupportedSchemes()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun openUrl_ReturnsFailure_WhenActivityNotFound()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun openUrl_ReturnsFailure_WhenGenericExceptionOccurs()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun openUrl_ReturnsSuccess_ForEmptyUrl()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun openUrl_StartsActivityWithCorrectIntent()</ID>
+    <ID>FunctionNaming:UrlUtilsTest.kt$UrlUtilsTest$@Test fun openUrl_WithFullUrl_StartsActivityWithCorrectIntent()</ID>
+    <ID>ImplicitDefaultLocale:ColorSchemeJson.kt$ColorSchemeJson.Companion$String.format("#%06X", color and 0xFFFFFF)</ID>
+    <ID>ImplicitDefaultLocale:RgbColorPickerDialog.kt$String.format("%06X", currentColor and 0xFFFFFF)</ID>
+    <ID>ImplicitDefaultLocale:RgbColorPickerDialog.kt$String.format("%06X", initialColor and 0xFFFFFF)</ID>
+    <ID>ImplicitDefaultLocale:RgbColorPickerTest.kt$RgbColorPickerTest$String.format("%06X", color and 0xFFFFFF)</ID>
+    <ID>ImplicitDefaultLocale:RgbColorPickerTest.kt$RgbColorPickerTest$String.format("%06X", parsed and 0xFFFFFF)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Bad password for key '%s'. Authentication failed.", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Biometric authentication failed for key '%s'.", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Biometric key '%s' has been invalidated. Please generate a new key.", keyNickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Could not disable %s; it appears to be not enabled or have no handler", portForward.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Failed to add biometric key '%s' to cache.", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Failed to decode private key '%s'. Authentication failed.", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Failed to load biometric key '%s': %s", pubkey.nickname, e.message)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Failed to load key '%s' from Keystore.", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Found unlocked key '%s' already in-memory", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Keystore alias missing for key '%s'. Authentication failed.", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Unlocked biometric key '%s'", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("Unlocked key '%s'", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH$String.format("attempt to forward unknown type %s", portForward.type)</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH.Companion$String.format( "%s@%s:%s", context.getString(R.string.format_username), context.getString(R.string.format_hostname), context.getString(R.string.format_port), )</ID>
+    <ID>ImplicitDefaultLocale:SSH.kt$SSH.HostKeyVerifier$String.format( "@ %s @", manager?.res?.getString(R.string.host_verification_failure_warning_header), )</ID>
+    <ID>ImplicitDefaultLocale:Telnet.kt$Telnet$String.format("%s", hostname)</ID>
+    <ID>ImplicitDefaultLocale:Telnet.kt$Telnet$String.format("%s:%d", hostname, port)</ID>
+    <ID>ImplicitDefaultLocale:Telnet.kt$Telnet.Companion$String.format( "%s:%s", context.getString(R.string.format_hostname), context.getString(R.string.format_port), )</ID>
+    <ID>ImplicitDefaultLocale:TerminalManager.kt$TerminalManager$String.format("Added key '%s' to in-memory cache", pubkey.nickname)</ID>
+    <ID>ImplicitDefaultLocale:TerminalManager.kt$TerminalManager$String.format("Removed key '%s' from in-memory cache", nickname)</ID>
+    <ID>InstanceOfCheckForException:SSH.kt$SSH$e is KeyPermanentlyInvalidatedException</ID>
+    <ID>InstanceOfCheckForException:SSH.kt$SSH$e is UserNotAuthenticatedException</ID>
+    <ID>InstanceOfCheckForException:TerminalManager.kt$TerminalManager$e is KeyPermanentlyInvalidatedException</ID>
+    <ID>InstanceOfCheckForException:TerminalManager.kt$TerminalManager$e is UserNotAuthenticatedException</ID>
+    <ID>LargeClass:PubkeyListViewModel.kt$PubkeyListViewModel : ViewModel</ID>
+    <ID>LargeClass:SSH.kt$SSH : AbsTransportConnectionMonitorInteractiveCallbackAuthAgentCallback</ID>
+    <ID>LargeClass:TerminalManager.kt$TerminalManager : ServiceBridgeDisconnectedListenerOnSharedPreferenceChangeListenerProviderLoaderListener</ID>
+    <ID>LongMethod:AuthenticationScreen.kt$@Composable fun AuthenticationScreen( onAuthenticationSuccess: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:BackupFilterTest.kt$BackupFilterTest$@Test fun buildFilteredDatabase_WithBackupKeys_FiltersCorrectly()</ID>
+    <ID>LongMethod:ColorPickerDialog.kt$@Composable fun ColorPickerDialog( title: String, selectedColorIndex: Int, onSelectColor: (Int) -&gt; Unit, onDismiss: () -&gt; Unit, palette: IntArray = ColorSchemePresets.default.colors, )</ID>
+    <ID>LongMethod:ColorsScreen.kt$@Composable private fun NewSchemeDialog( availableSchemes: List&lt;ColorScheme&gt;, error: String?, onConfirm: (name: String, description: String, baseSchemeId: Long) -&gt; Unit, onDismiss: () -&gt; Unit, preselectedSchemeId: Long? = null, suggestedName: String? = null, )</ID>
+    <ID>LongMethod:ColorsScreen.kt$@Composable private fun SchemeItem( scheme: ColorScheme, onClick: () -&gt; Unit, onExport: () -&gt; Unit, onDelete: () -&gt; Unit, onDuplicate: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:ColorsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ColorsScreen( onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier, onNavigateToPaletteEditor: (Long) -&gt; Unit = {}, viewModel: ColorSchemeManagerViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:ColorsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ColorsScreenContent( uiState: SchemeManagerUiState, onNavigateBack: () -&gt; Unit, onNavigateToPaletteEditor: (Long) -&gt; Unit, onExportScheme: (Long) -&gt; Unit, onImportScheme: () -&gt; Unit, onShowNewSchemeDialog: () -&gt; Unit, onClearError: () -&gt; Unit, onSelectScheme: (Long) -&gt; Unit, onShowDeleteDialog: () -&gt; Unit, onCreateNewScheme: (String, String, Long) -&gt; Unit, onHideNewSchemeDialog: () -&gt; Unit, onDeleteScheme: (Long) -&gt; Unit, onHideDeleteDialog: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:ConnectBotDatabase.kt$ConnectBotDatabase.Companion.&lt;no name provided&gt;$override fun migrate(db: SupportSQLiteDatabase)</ID>
+    <ID>LongMethod:ConsoleScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun ConsoleScreen( onNavigateBack: () -&gt; Unit, onNavigateToPortForwards: (Long) -&gt; Unit, modifier: Modifier = Modifier, onNavigateToSettings: () -&gt; Unit = {}, viewModel: ConsoleViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:ContactScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ContactScreen( onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:DatabaseMigrator.kt$DatabaseMigrator$private fun transformToRoomEntities(legacy: LegacyData): TransformedData</ID>
+    <ID>LongMethod:DatabaseMigrator.kt$DatabaseMigrator$private suspend fun writeToRoomDatabase(data: TransformedData)</ID>
+    <ID>LongMethod:DatabaseMigrator.kt$DatabaseMigrator$suspend fun migrate(): MigrationResult</ID>
+    <ID>LongMethod:FloatingTextInputDialog.kt$@Composable fun FloatingTextInputDialog( bridge: TerminalBridge, initialText: String = "", onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:GeneratePubkeyScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun GeneratePubkeyScreenContent( uiState: GeneratePubkeyUiState, onNavigateBack: () -&gt; Unit, onNicknameChange: (String) -&gt; Unit, onKeyTypeChange: (KeyType) -&gt; Unit, onBitsChange: (Int) -&gt; Unit, onPassword1Change: (String) -&gt; Unit, onPassword2Change: (String) -&gt; Unit, onUnlockAtStartupChange: (Boolean) -&gt; Unit, onConfirmUseChange: (Boolean) -&gt; Unit, onUseBiometricChange: (Boolean) -&gt; Unit, onGenerateKey: () -&gt; Unit, onGatherEntropy: (ByteArray?) -&gt; Unit, onCancelGeneration: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:HelpScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HelpScreen( onNavigateBack: () -&gt; Unit, onNavigateToHints: () -&gt; Unit, onNavigateToEula: () -&gt; Unit, onNavigateToContact: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:HostConfigJsonTest.kt$HostConfigJsonTest$@Test fun importFromJson_ignoresNewerVersionAndUnknownFields()</ID>
+    <ID>LongMethod:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HostEditorScreenContent( hostId: Long, uiState: HostEditorUiState, onNavigateBack: () -&gt; Unit, onQuickConnectChange: (String) -&gt; Unit, onNicknameChange: (String, Boolean) -&gt; Unit, onProtocolChange: (String) -&gt; Unit, onUsernameChange: (String) -&gt; Unit, onHostnameChange: (String) -&gt; Unit, onPortChange: (String) -&gt; Unit, onColorChange: (String) -&gt; Unit, onPubkeyChange: (Long) -&gt; Unit, onProfileChange: (Long?) -&gt; Unit, onUseAuthAgentChange: (String) -&gt; Unit, onCompressionChange: (Boolean) -&gt; Unit, onWantSessionChange: (Boolean) -&gt; Unit, onStayConnectedChange: (Boolean) -&gt; Unit, onQuickDisconnectChange: (Boolean) -&gt; Unit, onPostLoginChange: (String) -&gt; Unit, onJumpHostChange: (Long?) -&gt; Unit, onIpVersionChange: (String) -&gt; Unit, onPasswordChange: (String) -&gt; Unit, onClearPassword: () -&gt; Unit, onSaveHost: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ColorSchemeSelector( colorSchemeId: Long, availableSchemes: List&lt;ColorScheme&gt;, onColorSchemeSelect: (Long) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>LongMethod:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun FontFamilySelector( fontFamily: String?, customFonts: List&lt;String&gt;, localFonts: List&lt;Pair&lt;String, String&gt;&gt;, onFontFamilySelect: (String?) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>LongMethod:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun JumpHostSelector( jumpHostId: Long?, availableJumpHosts: List&lt;Host&gt;, onJumpHostSelect: (Long?) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ProfileSelector( profileId: Long?, availableProfiles: List&lt;Profile&gt;, onProfileSelect: (Long?) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:HostListScreen.kt$@Composable private fun HostListItem( host: Host, connectionState: ConnectionState, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onPortForwards: () -&gt; Unit, onDuplicate: () -&gt; Unit, onForgetHostKeys: () -&gt; Unit, onDisconnect: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier, makingShortcut: Boolean = false, )</ID>
+    <ID>LongMethod:HostListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HostListScreen( onNavigateToConsole: (Host) -&gt; Unit, onNavigateToEditHost: (Host?) -&gt; Unit, onNavigateToSettings: () -&gt; Unit, onNavigateToPubkeys: () -&gt; Unit, onNavigateToPortForwards: (Host) -&gt; Unit, onNavigateToProfiles: () -&gt; Unit, onNavigateToHelp: () -&gt; Unit, modifier: Modifier = Modifier, onNavigateToSettingsHighlightConnPersist: () -&gt; Unit = {}, makingShortcut: Boolean = false, onSelectShortcut: (Host, String?, IconStyle) -&gt; Unit = { _, _, _ -&gt; }, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, viewModel: HostListViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:HostListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun HostListScreenContent( uiState: HostListUiState, onNavigateToConsole: (Host) -&gt; Unit, onNavigateToEditHost: (Host?) -&gt; Unit, onNavigateToSettings: () -&gt; Unit, onNavigateToPubkeys: () -&gt; Unit, onNavigateToPortForwards: (Host) -&gt; Unit, onNavigateToProfiles: () -&gt; Unit, onNavigateToHelp: () -&gt; Unit, onToggleSortOrder: () -&gt; Unit, onDeleteHost: (Host) -&gt; Unit, onDuplicateHost: (Host) -&gt; Unit, onForgetHostKeys: (Host) -&gt; Unit, onDisconnectHost: (Host) -&gt; Unit, onDisconnectAll: () -&gt; Unit, modifier: Modifier = Modifier, makingShortcut: Boolean = false, onSelectShortcut: (Host) -&gt; Unit = {}, onNavigateToSettingsHighlightConnPersist: () -&gt; Unit = {}, onExportHosts: () -&gt; Unit = {}, onImportHosts: () -&gt; Unit = {}, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:InlinePrompt.kt$@Composable private fun StringPromptContent( instructions: String?, hint: String?, isPassword: Boolean, onSubmit: (String) -&gt; Unit, onCancel: () -&gt; Unit, )</ID>
+    <ID>LongMethod:InlinePrompt.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun HostKeyFingerprintPromptContent( prompt: PromptRequest.HostKeyFingerprintPrompt, onAccept: () -&gt; Unit, onReject: () -&gt; Unit, )</ID>
+    <ID>LongMethod:LegacyMigrationRaceConditionTest.kt$LegacyMigrationRaceConditionTest$private fun createLegacyHostsDatabase()</ID>
+    <ID>LongMethod:MainActivity.kt$MainActivity$override fun onCreate(savedInstanceState: Bundle?)</ID>
+    <ID>LongMethod:MigrationScreen.kt$@Composable private fun MigrationFailedContent( error: String, debugLog: List&lt;String&gt;, onRetry: () -&gt; Unit, )</ID>
+    <ID>LongMethod:MigrationScreen.kt$@Composable private fun MigrationInProgressContent(state: MigrationState)</ID>
+    <ID>LongMethod:NavGraph.kt$@Composable fun ConnectBotNavHost( navController: NavHostController, onNavigateToConsole: (Host) -&gt; Unit, modifier: Modifier = Modifier, startDestination: String = NavDestinations.HOST_LIST, makingShortcut: Boolean = false, onSelectShortcut: (Host, String?, IconStyle) -&gt; Unit = { _, _, _ -&gt; }, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, )</ID>
+    <ID>LongMethod:PaletteEditorScreen.kt$@Composable private fun TerminalPreview( foregroundColorIndex: Int, backgroundColorIndex: Int, palette: IntArray, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PaletteEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PaletteEditorScreenContent( onNavigateBack: () -&gt; Unit, onClearError: () -&gt; Unit, onShowResetAllDialog: () -&gt; Unit, onHideResetAllDialog: () -&gt; Unit, onEditColor: (Int) -&gt; Unit, onUpdateColor: (Int, Int) -&gt; Unit, onResetAllColors: () -&gt; Unit, onCloseColorEditor: () -&gt; Unit, onUpdateForegroundColor: (Int) -&gt; Unit, onUpdateBackgroundColor: (Int) -&gt; Unit, onUpdateName: (String) -&gt; Unit, onUpdateDescription: (String) -&gt; Unit, onSaveNameAndDescription: () -&gt; Unit, onShowDuplicateDialog: () -&gt; Unit, onHideDuplicateDialog: () -&gt; Unit, onDuplicateScheme: (String) -&gt; Unit, uiState: PaletteEditorUiState, snackbarHostState: SnackbarHostState, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PortForwardEditorDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PortForwardEditorDialog( onDismiss: () -&gt; Unit, onSave: (nickname: String, type: String, sourcePort: String, sourceAddr: String, destination: String) -&gt; Unit, initialNickname: String = "", initialType: String = HostConstants.PORTFORWARD_LOCAL, initialSourcePort: String = "", initialSourceAddr: String? = "localhost", initialDestination: String = "", isEditing: Boolean = false, )</ID>
+    <ID>LongMethod:PortForwardListScreen.kt$@Composable private fun PortForwardListItem( portForward: PortForward, isEnabled: Boolean, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, onEnable: () -&gt; Unit, onDisable: () -&gt; Unit, hasLiveConnection: Boolean, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PortForwardListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PortForwardListScreenContent( uiState: PortForwardListUiState, onNavigateBack: () -&gt; Unit, onDeletePortForward: (PortForward) -&gt; Unit, onAddPortForward: (String, String, String, String, String) -&gt; Unit, onUpdatePortForward: (PortForward, String, String, String, String, String) -&gt; Unit, onEnablePortForward: (PortForward) -&gt; Unit, onDisablePortForward: (PortForward) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:ProfileEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProfileEditorScreen( onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier, onNavigateToColors: () -&gt; Unit = {}, viewModel: ProfileEditorViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:ProfileEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun EmulationSelector( emulation: String, customTerminalTypes: List&lt;String&gt;, onSelectEmulation: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:ProfileEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun EncodingSelector( encoding: String, commonEncodings: List&lt;String&gt;, allEncodings: List&lt;String&gt;, onSelectEncoding: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:ProfileEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun FontFamilySelector( fontFamily: String?, customFonts: List&lt;String&gt;, localFonts: List&lt;Pair&lt;String, String&gt;&gt;, onSelectFontFamily: (String?) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:ProfileListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProfileListScreen( onNavigateBack: () -&gt; Unit, onNavigateToEdit: (Profile) -&gt; Unit, modifier: Modifier = Modifier, onNavigateToColors: () -&gt; Unit = {}, viewModel: ProfileListViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:PubkeyEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PubkeyEditorScreenContent( uiState: PubkeyEditorUiState, onNavigateBack: () -&gt; Unit, onNicknameChange: (String) -&gt; Unit, onOldPasswordChange: (String) -&gt; Unit, onNewPassword1Change: (String) -&gt; Unit, onNewPassword2Change: (String) -&gt; Unit, onUnlockAtStartupChange: (Boolean) -&gt; Unit, onConfirmUseChange: (Boolean) -&gt; Unit, onSave: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PubkeyEditorViewModel.kt$PubkeyEditorViewModel$fun save()</ID>
+    <ID>LongMethod:PubkeyListScreen.kt$@Composable private fun ExportPassphraseDialog( onDismiss: () -&gt; Unit, onProvidePassphrase: (String) -&gt; Unit, )</ID>
+    <ID>LongMethod:PubkeyListScreen.kt$@Composable private fun ImportPasswordDialog( keyType: String, initialNickname: String, onDismiss: () -&gt; Unit, onImport: (nickname: String, decryptPassword: String, encrypt: Boolean, encryptPassword: String?) -&gt; Unit, )</ID>
+    <ID>LongMethod:PubkeyListScreen.kt$@Composable private fun PubkeyListItem( pubkey: Pubkey, isLoaded: Boolean, onDelete: () -&gt; Unit, onToggleLoad: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPublicKey: () -&gt; Unit, onCopyPrivateKeyOpenSSH: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyPem: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyEncrypt: ((Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPublicKey: () -&gt; Unit, onExportPrivateKeyOpenSSH: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyPem: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyEncrypt: ((Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onEdit: () -&gt; Unit, onClick: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PubkeyListScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun PubkeyListScreen( onNavigateBack: () -&gt; Unit, onNavigateToGenerate: () -&gt; Unit, onNavigateToEdit: (Pubkey) -&gt; Unit, modifier: Modifier = Modifier, viewModel: PubkeyListViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:PubkeyListScreen.kt$@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun PubkeyListScreenContent( uiState: PubkeyListUiState, snackbarHostState: SnackbarHostState, onNavigateBack: () -&gt; Unit, onNavigateToGenerate: () -&gt; Unit, onNavigateToEdit: (Pubkey) -&gt; Unit, onDeletePubkey: (Pubkey) -&gt; Unit, onToggleKeyLoad: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPublicKey: (Pubkey) -&gt; Unit, onCopyPrivateKeyOpenSSH: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyPem: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyEncrypt: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPublicKey: (Pubkey) -&gt; Unit, onExportPrivateKeyOpenSSH: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyPem: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyEncrypt: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onImportKey: () -&gt; Unit, onImportKeyFromClipboard: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:PubkeyListScreen.kt$@PreviewScreen @Composable private fun PubkeyListScreenPopulatedPreview()</ID>
+    <ID>LongMethod:PubkeyListViewModel.kt$PubkeyListViewModel$fun exportKeyToUri(uri: Uri)</ID>
+    <ID>LongMethod:ResizeDialog.kt$@Composable fun ResizeDialog( currentBridge: TerminalBridge, isForced: Boolean, onDismiss: () -&gt; Unit, onResize: (Int, Int) -&gt; Unit, onDisableForceSize: () -&gt; Unit, )</ID>
+    <ID>LongMethod:RgbColorPickerDialog.kt$@Composable fun RgbColorPickerDialog( title: String, initialColor: Int, onSelectColor: (Int) -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>LongMethod:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticate()</ID>
+    <ID>LongMethod:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticateJumpHost(jc: Connection, jumpHost: Host): Boolean</ID>
+    <ID>LongMethod:SSH.kt$SSH$override fun connect()</ID>
+    <ID>LongMethod:SSH.kt$SSH$private fun getOrUnlockKey(pubkey: Pubkey): KeyPair?</ID>
+    <ID>LongMethod:SSH.kt$SSH.HostKeyVerifier$@Throws(IOException::class) override fun verifyServerHostKey( hostname: String, port: Int, serverHostKeyAlgorithm: String, serverHostKey: ByteArray, ): Boolean</ID>
+    <ID>LongMethod:SchemaBasedExporterTest.kt$SchemaBasedExporterTest$@Test fun importFromJson_skipsExistingRowsAndRemapsChildrenToExistingIds()</ID>
+    <ID>LongMethod:SchemaBasedExporterTest.kt$SchemaBasedExporterTest$@Test fun importFromJson_updatesSelfReferencingHostIds()</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable private fun AddCustomTerminalTypePreference( customTerminalTypes: List&lt;String&gt;, onAddTerminalType: (String) -&gt; Unit, onRemoveTerminalType: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@Composable private fun ListPreferenceWithCustomDialog( title: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, customLabel: String, onDismiss: () -&gt; Unit, onConfirm: (String) -&gt; Unit, )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen( onNavigateBack: () -&gt; Unit, modifier: Modifier = Modifier, highlightItem: String? = null, viewModel: SettingsViewModel = hiltViewModel(), )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreenContent( uiState: SettingsUiState, onNavigateBack: () -&gt; Unit, onAuthOnLaunchChange: (Boolean) -&gt; Unit, onMemkeysChange: (Boolean) -&gt; Unit, onConnPersistChange: (Boolean) -&gt; Unit, onWifilockChange: (Boolean) -&gt; Unit, onBackupkeysChange: (Boolean) -&gt; Unit, onScrollbackChange: (String) -&gt; Unit, onAddCustomTerminalType: (String) -&gt; Unit, onRemoveCustomTerminalType: (String) -&gt; Unit, onFontFamilyChange: (String) -&gt; Unit, onAddCustomFont: (String) -&gt; Unit, onRemoveCustomFont: (String) -&gt; Unit, onClearFontError: () -&gt; Unit, onImportLocalFont: (Uri, String) -&gt; Unit, onDeleteLocalFont: (String) -&gt; Unit, onClearImportError: () -&gt; Unit, onDefaultProfileChange: (Long) -&gt; Unit, onLanguageChange: (String) -&gt; Unit, onThemeModeChange: (ThemeMode) -&gt; Unit, onRotationChange: (String) -&gt; Unit, onFullscreenChange: (Boolean) -&gt; Unit, onTitleBarHideChange: (Boolean) -&gt; Unit, onPgUpDnGestureChange: (Boolean) -&gt; Unit, onVolumeFontChange: (Boolean) -&gt; Unit, onKeepAliveChange: (Boolean) -&gt; Unit, onAlwaysVisibleChange: (Boolean) -&gt; Unit, onShiftFkeysChange: (Boolean) -&gt; Unit, onCtrlFkeysChange: (Boolean) -&gt; Unit, onStickyModifiersChange: (String) -&gt; Unit, onKeyModeChange: (String) -&gt; Unit, onCameraChange: (String) -&gt; Unit, onBumpyArrowsChange: (Boolean) -&gt; Unit, onBellChange: (Boolean) -&gt; Unit, onBellVolumeChange: (Float) -&gt; Unit, onBellVibrateChange: (Boolean) -&gt; Unit, onBellNotificationChange: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, highlightItem: String? = null, )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun AddCustomFontPreference( customFonts: List&lt;String&gt;, validationInProgress: Boolean, validationError: String?, onAddFont: (String) -&gt; Unit, onRemoveFont: (String) -&gt; Unit, onClearError: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun LocalFontPreference( localFonts: List&lt;Pair&lt;String, String&gt;&gt;, importInProgress: Boolean, importError: String?, onImportFont: (Uri, String) -&gt; Unit, onDeleteFont: (String) -&gt; Unit, onClearError: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongMethod:SettingsScreen.kt$@PreviewScreen @Composable private fun SettingsScreenPreview()</ID>
+    <ID>LongMethod:ShortcutCustomizationDialog.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun ShortcutCustomizationDialog( host: Host, onDismiss: () -&gt; Unit, onConfirm: (color: String?, iconStyle: IconStyle) -&gt; Unit, )</ID>
+    <ID>LongMethod:TerminalFontCompose.kt$@Composable fun rememberTerminalTypefaceResultFromStoredValue( storedValue: String?, fallback: Typeface = Typeface.MONOSPACE, ): TerminalTypefaceResult</ID>
+    <ID>LongMethod:TerminalKeyboard.kt$@Composable internal fun TerminalKeyboardContent( modifierState: ModifierState, onCtrlPress: () -&gt; Unit, onEscPress: () -&gt; Unit, onTabPress: () -&gt; Unit, onKeyPress: (Int) -&gt; Unit, onInteraction: () -&gt; Unit, onHideIme: () -&gt; Unit, onShowIme: () -&gt; Unit, onOpenTextInput: () -&gt; Unit, onScrollInProgressChange: (Boolean) -&gt; Unit, imeVisible: Boolean, playAnimation: Boolean, bumpyArrows: Boolean, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:ColorsScreen.kt$( availableSchemes: List&lt;ColorScheme&gt;, error: String?, onConfirm: (name: String, description: String, baseSchemeId: Long) -&gt; Unit, onDismiss: () -&gt; Unit, preselectedSchemeId: Long? = null, suggestedName: String? = null, )</ID>
+    <ID>LongParameterList:ColorsScreen.kt$( scheme: ColorScheme, onClick: () -&gt; Unit, onExport: () -&gt; Unit, onDelete: () -&gt; Unit, onDuplicate: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:ColorsScreen.kt$( uiState: SchemeManagerUiState, onNavigateBack: () -&gt; Unit, onNavigateToPaletteEditor: (Long) -&gt; Unit, onExportScheme: (Long) -&gt; Unit, onImportScheme: () -&gt; Unit, onShowNewSchemeDialog: () -&gt; Unit, onClearError: () -&gt; Unit, onSelectScheme: (Long) -&gt; Unit, onShowDeleteDialog: () -&gt; Unit, onCreateNewScheme: (String, String, Long) -&gt; Unit, onHideNewSchemeDialog: () -&gt; Unit, onDeleteScheme: (Long) -&gt; Unit, onHideDeleteDialog: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:ConnectBotApp.kt$( appUiState: AppUiState, navController: NavHostController, makingShortcut: Boolean, authRequired: Boolean, isAuthenticated: Boolean, themeMode: ThemeMode, onAuthenticationSuccess: () -&gt; Unit, onRetryMigration: () -&gt; Unit, onSelectShortcut: (Host, String?, IconStyle) -&gt; Unit, onNavigateToConsole: (Host) -&gt; Unit, modifier: Modifier = Modifier, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:ConsoleScreen.kt$( keyEvent: KeyEvent, volumeKeysChangeFontSize: Boolean, copySelection: () -&gt; Unit, pasteClipboardContents: () -&gt; Unit, increaseFontSize: () -&gt; Unit, decreaseFontSize: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:GeneratePubkeyScreen.kt$( uiState: GeneratePubkeyUiState, onNavigateBack: () -&gt; Unit, onNicknameChange: (String) -&gt; Unit, onKeyTypeChange: (KeyType) -&gt; Unit, onBitsChange: (Int) -&gt; Unit, onPassword1Change: (String) -&gt; Unit, onPassword2Change: (String) -&gt; Unit, onUnlockAtStartupChange: (Boolean) -&gt; Unit, onConfirmUseChange: (Boolean) -&gt; Unit, onUseBiometricChange: (Boolean) -&gt; Unit, onGenerateKey: () -&gt; Unit, onGatherEntropy: (ByteArray?) -&gt; Unit, onCancelGeneration: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:HostDaoTest.kt$HostDaoTest$( nickname: String, protocol: String = "ssh", username: String = "user", hostname: String = "example.com", port: Int = 22, hostKeyAlgo: String? = null, lastConnect: Long = 0, color: String? = "gray", useKeys: Boolean = false, useAuthAgent: String? = null, stayConnected: Boolean = false, postLogin: String? = null, pubkeyId: Long = 0, wantSession: Boolean = true, compression: Boolean = false, scrollbackLines: Int = 140, useCtrlAltAsMetaKey: Boolean = false, jumpHostId: Long? = null, profileId: Long? = 1L, )</ID>
+    <ID>LongParameterList:HostEditorScreen.kt$( fontFamily: String?, customFonts: List&lt;String&gt;, localFonts: List&lt;Pair&lt;String, String&gt;&gt;, onFontFamilySelect: (String?) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>LongParameterList:HostEditorScreen.kt$( hostId: Long, uiState: HostEditorUiState, onNavigateBack: () -&gt; Unit, onQuickConnectChange: (String) -&gt; Unit, onNicknameChange: (String, Boolean) -&gt; Unit, onProtocolChange: (String) -&gt; Unit, onUsernameChange: (String) -&gt; Unit, onHostnameChange: (String) -&gt; Unit, onPortChange: (String) -&gt; Unit, onColorChange: (String) -&gt; Unit, onPubkeyChange: (Long) -&gt; Unit, onProfileChange: (Long?) -&gt; Unit, onUseAuthAgentChange: (String) -&gt; Unit, onCompressionChange: (Boolean) -&gt; Unit, onWantSessionChange: (Boolean) -&gt; Unit, onStayConnectedChange: (Boolean) -&gt; Unit, onQuickDisconnectChange: (Boolean) -&gt; Unit, onPostLoginChange: (String) -&gt; Unit, onJumpHostChange: (Long?) -&gt; Unit, onIpVersionChange: (String) -&gt; Unit, onPasswordChange: (String) -&gt; Unit, onClearPassword: () -&gt; Unit, onSaveHost: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:HostListScreen.kt$( host: Host, connectionState: ConnectionState, onClick: () -&gt; Unit, onEdit: () -&gt; Unit, onPortForwards: () -&gt; Unit, onDuplicate: () -&gt; Unit, onForgetHostKeys: () -&gt; Unit, onDisconnect: () -&gt; Unit, onDelete: () -&gt; Unit, modifier: Modifier = Modifier, makingShortcut: Boolean = false, )</ID>
+    <ID>LongParameterList:HostListScreen.kt$( onNavigateToConsole: (Host) -&gt; Unit, onNavigateToEditHost: (Host?) -&gt; Unit, onNavigateToSettings: () -&gt; Unit, onNavigateToPubkeys: () -&gt; Unit, onNavigateToPortForwards: (Host) -&gt; Unit, onNavigateToProfiles: () -&gt; Unit, onNavigateToHelp: () -&gt; Unit, modifier: Modifier = Modifier, onNavigateToSettingsHighlightConnPersist: () -&gt; Unit = {}, makingShortcut: Boolean = false, onSelectShortcut: (Host, String?, IconStyle) -&gt; Unit = { _, _, _ -&gt; }, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, viewModel: HostListViewModel = hiltViewModel(), )</ID>
+    <ID>LongParameterList:HostListScreen.kt$( uiState: HostListUiState, onNavigateToConsole: (Host) -&gt; Unit, onNavigateToEditHost: (Host?) -&gt; Unit, onNavigateToSettings: () -&gt; Unit, onNavigateToPubkeys: () -&gt; Unit, onNavigateToPortForwards: (Host) -&gt; Unit, onNavigateToProfiles: () -&gt; Unit, onNavigateToHelp: () -&gt; Unit, onToggleSortOrder: () -&gt; Unit, onDeleteHost: (Host) -&gt; Unit, onDuplicateHost: (Host) -&gt; Unit, onForgetHostKeys: (Host) -&gt; Unit, onDisconnectHost: (Host) -&gt; Unit, onDisconnectAll: () -&gt; Unit, modifier: Modifier = Modifier, makingShortcut: Boolean = false, onSelectShortcut: (Host) -&gt; Unit = {}, onNavigateToSettingsHighlightConnPersist: () -&gt; Unit = {}, onExportHosts: () -&gt; Unit = {}, onImportHosts: () -&gt; Unit = {}, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:HostListScreenTest.kt$HostListScreenTest$( uiState: HostListUiState = HostListUiState(), makingShortcut: Boolean = false, onNavigateToConsole: (Host) -&gt; Unit = {}, onSelectShortcut: (Host) -&gt; Unit = {}, onNavigateToEditHost: (Host?) -&gt; Unit = {}, onNavigateToSettings: () -&gt; Unit = {}, onNavigateToPubkeys: () -&gt; Unit = {}, onNavigateToPortForwards: (Host) -&gt; Unit = {}, onNavigateToProfiles: () -&gt; Unit = {}, onNavigateToHelp: () -&gt; Unit = {}, onToggleSortOrder: () -&gt; Unit = {}, onDeleteHost: (Host) -&gt; Unit = {}, onDuplicateHost: (Host) -&gt; Unit = {}, onForgetHostKeys: (Host) -&gt; Unit = {}, onDisconnectHost: (Host) -&gt; Unit = {}, onDisconnectAll: () -&gt; Unit = {}, onExportHosts: () -&gt; Unit = {}, onImportHosts: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:NavGraph.kt$( navController: NavHostController, onNavigateToConsole: (Host) -&gt; Unit, modifier: Modifier = Modifier, startDestination: String = NavDestinations.HOST_LIST, makingShortcut: Boolean = false, onSelectShortcut: (Host, String?, IconStyle) -&gt; Unit = { _, _, _ -&gt; }, shouldShowNotificationWarning: () -&gt; Boolean = { false }, onNotificationSnackbarFinish: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:PaletteEditorScreen.kt$( foregroundColorIndex: Int, backgroundColorIndex: Int, palette: IntArray, isBuiltIn: Boolean, onForegroundClick: () -&gt; Unit, onBackgroundClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PaletteEditorScreen.kt$( label: String, colorIndex: Int, palette: IntArray, enabled: Boolean, onClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PaletteEditorScreen.kt$( onNavigateBack: () -&gt; Unit, onClearError: () -&gt; Unit, onShowResetAllDialog: () -&gt; Unit, onHideResetAllDialog: () -&gt; Unit, onEditColor: (Int) -&gt; Unit, onUpdateColor: (Int, Int) -&gt; Unit, onResetAllColors: () -&gt; Unit, onCloseColorEditor: () -&gt; Unit, onUpdateForegroundColor: (Int) -&gt; Unit, onUpdateBackgroundColor: (Int) -&gt; Unit, onUpdateName: (String) -&gt; Unit, onUpdateDescription: (String) -&gt; Unit, onSaveNameAndDescription: () -&gt; Unit, onShowDuplicateDialog: () -&gt; Unit, onHideDuplicateDialog: () -&gt; Unit, onDuplicateScheme: (String) -&gt; Unit, uiState: PaletteEditorUiState, snackbarHostState: SnackbarHostState, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PaletteEditorScreen.kt$( schemeName: String, schemeDescription: String, isBuiltIn: Boolean, onUpdateName: (String) -&gt; Unit, onUpdateDescription: (String) -&gt; Unit, onSave: () -&gt; Unit, onDuplicateClick: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PaletteEditorScreen.kt$( title: String, colorIndices: IntRange, palette: IntArray, onColorClick: (Int) -&gt; Unit, modifier: Modifier = Modifier, columns: Int = 8, )</ID>
+    <ID>LongParameterList:PortForwardDaoTest.kt$PortForwardDaoTest$( hostId: Long, nickname: String, type: String = "local", sourcePort: Int = 8080, destAddr: String = "localhost", destPort: Int = 80, )</ID>
+    <ID>LongParameterList:PortForwardEditorDialog.kt$( onDismiss: () -&gt; Unit, onSave: (nickname: String, type: String, sourcePort: String, sourceAddr: String, destination: String) -&gt; Unit, initialNickname: String = "", initialType: String = HostConstants.PORTFORWARD_LOCAL, initialSourcePort: String = "", initialSourceAddr: String? = "localhost", initialDestination: String = "", isEditing: Boolean = false, )</ID>
+    <ID>LongParameterList:PortForwardListScreen.kt$( portForward: PortForward, isEnabled: Boolean, onEdit: () -&gt; Unit, onDelete: () -&gt; Unit, onEnable: () -&gt; Unit, onDisable: () -&gt; Unit, hasLiveConnection: Boolean, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PortForwardListScreen.kt$( uiState: PortForwardListUiState, onNavigateBack: () -&gt; Unit, onDeletePortForward: (PortForward) -&gt; Unit, onAddPortForward: (String, String, String, String, String) -&gt; Unit, onUpdatePortForward: (PortForward, String, String, String, String, String) -&gt; Unit, onEnablePortForward: (PortForward) -&gt; Unit, onDisablePortForward: (PortForward) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PortForwardListViewModel.kt$PortForwardListViewModel$( portForward: PortForward, nickname: String, type: String, sourcePort: String, sourceAddr: String, destination: String, )</ID>
+    <ID>LongParameterList:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$( id: Long = 1L, nickname: String = "test-forward", type: String = "local", sourcePort: Int = 8080, destAddr: String = "localhost", destPort: Int = 80, )</ID>
+    <ID>LongParameterList:ProfileDaoTest.kt$ProfileDaoTest$( name: String, iconColor: String? = null, colorSchemeId: Long = -1L, fontFamily: String? = null, fontSize: Int = 10, delKey: String = "del", encoding: String = "UTF-8", emulation: String = "xterm-256color", )</ID>
+    <ID>LongParameterList:ProfileEditorScreen.kt$( enabled: Boolean, rows: Int, columns: Int, onEnabledChange: (Boolean) -&gt; Unit, onRowsChange: (Int) -&gt; Unit, onColumnsChange: (Int) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PromptManager.kt$PromptManager$( hostname: String, keyType: String, keySize: Int, serverHostKey: ByteArray, randomArt: String, bubblebabble: String, sha256: String, md5: String, )</ID>
+    <ID>LongParameterList:PubkeyDaoTest.kt$PubkeyDaoTest$( nickname: String, type: String = "ssh-rsa", privateKey: ByteArray? = byteArrayOf(1, 2, 3), publicKey: ByteArray = byteArrayOf(4, 5, 6), encrypted: Boolean = false, startup: Boolean = false, confirmation: Boolean = false, createdDate: Long = System.currentTimeMillis(), storageType: KeyStorageType = KeyStorageType.EXPORTABLE, allowBackup: Boolean = true, keystoreAlias: String? = null, )</ID>
+    <ID>LongParameterList:PubkeyEditorScreen.kt$( uiState: PubkeyEditorUiState, onNavigateBack: () -&gt; Unit, onNicknameChange: (String) -&gt; Unit, onOldPasswordChange: (String) -&gt; Unit, onNewPassword1Change: (String) -&gt; Unit, onNewPassword2Change: (String) -&gt; Unit, onUnlockAtStartupChange: (Boolean) -&gt; Unit, onConfirmUseChange: (Boolean) -&gt; Unit, onSave: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PubkeyListScreen.kt$( pubkey: Pubkey, isLoaded: Boolean, onDelete: () -&gt; Unit, onToggleLoad: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPublicKey: () -&gt; Unit, onCopyPrivateKeyOpenSSH: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyPem: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyEncrypt: ((Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPublicKey: () -&gt; Unit, onExportPrivateKeyOpenSSH: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyPem: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyEncrypt: ((Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onEdit: () -&gt; Unit, onClick: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PubkeyListScreen.kt$( uiState: PubkeyListUiState, snackbarHostState: SnackbarHostState, onNavigateBack: () -&gt; Unit, onNavigateToGenerate: () -&gt; Unit, onNavigateToEdit: (Pubkey) -&gt; Unit, onDeletePubkey: (Pubkey) -&gt; Unit, onToggleKeyLoad: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPublicKey: (Pubkey) -&gt; Unit, onCopyPrivateKeyOpenSSH: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyPem: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onCopyPrivateKeyEncrypt: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPublicKey: (Pubkey) -&gt; Unit, onExportPrivateKeyOpenSSH: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyPem: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onExportPrivateKeyEncrypt: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit, onImportKey: () -&gt; Unit, onImportKeyFromClipboard: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:PubkeyListScreenTest.kt$PubkeyListScreenTest$( uiState: PubkeyListUiState = PubkeyListUiState(), onNavigateBack: () -&gt; Unit = {}, onNavigateToGenerate: () -&gt; Unit = {}, onNavigateToEdit: (Pubkey) -&gt; Unit = {}, onDeletePubkey: (Pubkey) -&gt; Unit = {}, onToggleKeyLoad: (Pubkey, (Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit = { _, _ -&gt; }, onCopyPublicKey: (Pubkey) -&gt; Unit = {}, onExportPublicKey: (Pubkey) -&gt; Unit = {}, onImportKey: () -&gt; Unit = {}, onImportKeyFromClipboard: () -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:SchemaBasedExporterTest.kt$SchemaBasedExporterTest$( nickname: String, hostname: String, hostKeyAlgo: String? = null, lastConnect: Long = 0, postLogin: String? = null, profileId: Long? = 1L, ipVersion: String = "IPV4_AND_IPV6", )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( customFonts: List&lt;String&gt;, validationInProgress: Boolean, validationError: String?, onAddFont: (String) -&gt; Unit, onRemoveFont: (String) -&gt; Unit, onClearError: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( localFonts: List&lt;Pair&lt;String, String&gt;&gt;, importInProgress: Boolean, importError: String?, onImportFont: (Uri, String) -&gt; Unit, onDeleteFont: (String) -&gt; Unit, onClearError: () -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( title: String, summary: String, checked: Boolean, onCheckedChange: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, highlightColor: Color = Color.Transparent, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( title: String, summary: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, downloadStates: Map&lt;String, LanguageDownloadState&gt;, installedLanguages: Set&lt;String&gt;, onEntryClick: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( title: String, summary: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( title: String, summary: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier, customLabel: String = "Custom...", )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( title: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, customLabel: String, onDismiss: () -&gt; Unit, onConfirm: (String) -&gt; Unit, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( title: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, downloadStates: Map&lt;String, LanguageDownloadState&gt;, installedLanguages: Set&lt;String&gt;, onDismiss: () -&gt; Unit, onEntryClick: (String) -&gt; Unit, )</ID>
+    <ID>LongParameterList:SettingsScreen.kt$( uiState: SettingsUiState, onNavigateBack: () -&gt; Unit, onAuthOnLaunchChange: (Boolean) -&gt; Unit, onMemkeysChange: (Boolean) -&gt; Unit, onConnPersistChange: (Boolean) -&gt; Unit, onWifilockChange: (Boolean) -&gt; Unit, onBackupkeysChange: (Boolean) -&gt; Unit, onScrollbackChange: (String) -&gt; Unit, onAddCustomTerminalType: (String) -&gt; Unit, onRemoveCustomTerminalType: (String) -&gt; Unit, onFontFamilyChange: (String) -&gt; Unit, onAddCustomFont: (String) -&gt; Unit, onRemoveCustomFont: (String) -&gt; Unit, onClearFontError: () -&gt; Unit, onImportLocalFont: (Uri, String) -&gt; Unit, onDeleteLocalFont: (String) -&gt; Unit, onClearImportError: () -&gt; Unit, onDefaultProfileChange: (Long) -&gt; Unit, onLanguageChange: (String) -&gt; Unit, onThemeModeChange: (ThemeMode) -&gt; Unit, onRotationChange: (String) -&gt; Unit, onFullscreenChange: (Boolean) -&gt; Unit, onTitleBarHideChange: (Boolean) -&gt; Unit, onPgUpDnGestureChange: (Boolean) -&gt; Unit, onVolumeFontChange: (Boolean) -&gt; Unit, onKeepAliveChange: (Boolean) -&gt; Unit, onAlwaysVisibleChange: (Boolean) -&gt; Unit, onShiftFkeysChange: (Boolean) -&gt; Unit, onCtrlFkeysChange: (Boolean) -&gt; Unit, onStickyModifiersChange: (String) -&gt; Unit, onKeyModeChange: (String) -&gt; Unit, onCameraChange: (String) -&gt; Unit, onBumpyArrowsChange: (Boolean) -&gt; Unit, onBellChange: (Boolean) -&gt; Unit, onBellVolumeChange: (Float) -&gt; Unit, onBellVibrateChange: (Boolean) -&gt; Unit, onBellNotificationChange: (Boolean) -&gt; Unit, modifier: Modifier = Modifier, highlightItem: String? = null, )</ID>
+    <ID>LongParameterList:SettingsScreenTest.kt$SettingsScreenTest$( uiState: SettingsUiState = SettingsUiState(), onAuthOnLaunchChange: (Boolean) -&gt; Unit = {}, onMemkeysChange: (Boolean) -&gt; Unit = {}, onConnPersistChange: (Boolean) -&gt; Unit = {}, onWifilockChange: (Boolean) -&gt; Unit = {}, onBackupkeysChange: (Boolean) -&gt; Unit = {}, onScrollbackChange: (String) -&gt; Unit = {}, onAddCustomTerminalType: (String) -&gt; Unit = {}, onRemoveCustomTerminalType: (String) -&gt; Unit = {}, onDefaultProfileChange: (Long) -&gt; Unit = {}, )</ID>
+    <ID>LongParameterList:TerminalBridgePrompts.kt$( hostname: String, keyType: String, keySize: Int, serverHostKey: ByteArray, randomArt: String, bubblebabble: String, sha256: String, md5: String, )</ID>
+    <ID>LongParameterList:TerminalKeyboard.kt$( bridge: TerminalBridge, onInteraction: () -&gt; Unit, modifier: Modifier = Modifier, onHideIme: () -&gt; Unit = {}, onShowIme: () -&gt; Unit = {}, onOpenTextInput: () -&gt; Unit = {}, onScrollInProgressChange: (Boolean) -&gt; Unit = {}, imeVisible: Boolean = false, playAnimation: Boolean = false, )</ID>
+    <ID>LongParameterList:TerminalKeyboard.kt$( contentDescription: String?, modifier: Modifier = Modifier, text: String? = null, icon: ImageVector? = null, onClick: (() -&gt; Unit)? = null, backgroundColor: Color = MaterialTheme.colorScheme.surface.copy(alpha = UI_OPACITY), tint: Color = MaterialTheme.colorScheme.onSurface, )</ID>
+    <ID>LongParameterList:TerminalKeyboard.kt$( modifierState: ModifierState, onCtrlPress: () -&gt; Unit, onEscPress: () -&gt; Unit, onTabPress: () -&gt; Unit, onKeyPress: (Int) -&gt; Unit, onInteraction: () -&gt; Unit, onHideIme: () -&gt; Unit, onShowIme: () -&gt; Unit, onOpenTextInput: () -&gt; Unit, onScrollInProgressChange: (Boolean) -&gt; Unit, imeVisible: Boolean, playAnimation: Boolean, bumpyArrows: Boolean, modifier: Modifier = Modifier, )</ID>
+    <ID>LongParameterList:TerminalKeyboardContentTest.kt$TerminalKeyboardContentTest$( modifierState: ModifierState = ModifierState( ctrlState = ModifierLevel.OFF, altState = ModifierLevel.OFF, shiftState = ModifierLevel.OFF, ), onCtrlPress: () -&gt; Unit = {}, onEscPress: () -&gt; Unit = {}, onTabPress: () -&gt; Unit = {}, onKeyPress: (Int) -&gt; Unit = {}, onInteraction: () -&gt; Unit = {}, onHideIme: () -&gt; Unit = {}, onShowIme: () -&gt; Unit = {}, onOpenTextInput: () -&gt; Unit = {}, onScrollInProgressChange: (Boolean) -&gt; Unit = {}, imeVisible: Boolean = false, bumpyArrows: Boolean = false, )</ID>
+    <ID>LoopWithTooManyJumpStatements:Relay.kt$Relay$while</ID>
+    <ID>LoopWithTooManyJumpStatements:SchemaBasedExporter.kt$SchemaBasedExporter$for</ID>
+    <ID>MagicNumber:BiometricKeyManager.kt$BiometricKeyManagerImpl$256</ID>
+    <ID>MagicNumber:BiometricKeyManager.kt$BiometricKeyManagerImpl$384</ID>
+    <ID>MagicNumber:BiometricKeyManager.kt$BiometricKeyManagerImpl$521</ID>
+    <ID>MagicNumber:ColorPickerDialog.kt$16</ID>
+    <ID>MagicNumber:ColorPickerDialog.kt$8</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson$0xFF</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson$16</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson$24</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson$3</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson$6</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson.Companion$0xFFFFFF</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson.Companion$15</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson.Companion$16</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson.Companion$3</ID>
+    <ID>MagicNumber:ColorSchemeJson.kt$ColorSchemeJson.Companion$6</ID>
+    <ID>MagicNumber:ColorSchemeRepository.kt$ColorSchemeRepository$15</ID>
+    <ID>MagicNumber:ColorsScreen.kt$5</ID>
+    <ID>MagicNumber:ConnectionNotifier.kt$ConnectionNotifier$1000</ID>
+    <ID>MagicNumber:ConnectionNotifier.kt$ConnectionNotifier$300</ID>
+    <ID>MagicNumber:Encryptor.kt$Encryptor$16</ID>
+    <ID>MagicNumber:EntropyGatherer.kt$DragEntropyGenerator$0x3</ID>
+    <ID>MagicNumber:EntropyGatherer.kt$DragEntropyGenerator$100</ID>
+    <ID>MagicNumber:EntropyGatherer.kt$DragEntropyGenerator$4</ID>
+    <ID>MagicNumber:EntropyGatherer.kt$DragEntropyGenerator$5</ID>
+    <ID>MagicNumber:EntropyGatherer.kt$DragEntropyGenerator$8</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$GeneratePubkeyViewModel$8</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.DSA$1024</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.EC$256</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.EC$521</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.ED25519$255</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.RSA$1024</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.RSA$16384</ID>
+    <ID>MagicNumber:GeneratePubkeyViewModel.kt$KeyType.RSA$2048</ID>
+    <ID>MagicNumber:HelpScreen.kt$0.7f</ID>
+    <ID>MagicNumber:HostEditorScreen.kt$2L</ID>
+    <ID>MagicNumber:HostListScreen.kt$3L</ID>
+    <ID>MagicNumber:PaletteEditorScreen.kt$10</ID>
+    <ID>MagicNumber:PaletteEditorScreen.kt$16</ID>
+    <ID>MagicNumber:PaletteEditorScreen.kt$3</ID>
+    <ID>MagicNumber:PaletteEditorScreen.kt$4</ID>
+    <ID>MagicNumber:PaletteEditorScreen.kt$6</ID>
+    <ID>MagicNumber:PaletteEditorScreen.kt$8</ID>
+    <ID>MagicNumber:PortForwardEditorDialog.kt$65535</ID>
+    <ID>MagicNumber:PortForwardListViewModel.kt$PortForwardListViewModel$65535</ID>
+    <ID>MagicNumber:ProfileEditorViewModel.kt$ProfileEditorViewModel$999</ID>
+    <ID>MagicNumber:PubkeyListScreen.kt$0.5f</ID>
+    <ID>MagicNumber:PubkeyListViewModel.kt$PubkeyListViewModel$32768</ID>
+    <ID>MagicNumber:PubkeyListViewModel.kt$PubkeyListViewModel$8192</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$0xFF</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$0xFFFFFF</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$16</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$24</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$3</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$6</ID>
+    <ID>MagicNumber:RgbColorPickerDialog.kt$8</ID>
+    <ID>MagicNumber:SSH.kt$SSH$1000</ID>
+    <ID>MagicNumber:SSH.kt$SSH$256</ID>
+    <ID>MagicNumber:SSH.kt$SSH.Companion$3</ID>
+    <ID>MagicNumber:SSH.kt$SSH.Companion$65535</ID>
+    <ID>MagicNumber:SecurePasswordStorage.kt$SecurePasswordStorage$256</ID>
+    <ID>MagicNumber:SettingsScreen.kt$1500</ID>
+    <ID>MagicNumber:SettingsScreen.kt$3</ID>
+    <ID>MagicNumber:SettingsScreen.kt$300</ID>
+    <ID>MagicNumber:SettingsViewModel.kt$SettingsViewModel$0.5f</ID>
+    <ID>MagicNumber:Telnet.kt$Telnet$65535</ID>
+    <ID>MagicNumber:Telnet.kt$Telnet.Companion$65535</ID>
+    <ID>MagicNumber:TerminalBridge.kt$TerminalBridge$16</ID>
+    <ID>MagicNumber:TerminalBridge.kt$TerminalBridge$60_000</ID>
+    <ID>MagicNumber:TerminalKeyboard.kt$100</ID>
+    <ID>MagicNumber:TerminalKeyboard.kt$300</ID>
+    <ID>MagicNumber:TerminalKeyboard.kt$50</ID>
+    <ID>MagicNumber:TerminalKeyboard.kt$500</ID>
+    <ID>MagicNumber:TerminalManager.kt$TerminalManager$1000</ID>
+    <ID>MagicNumber:TerminalManager.kt$TerminalManager$1000L</ID>
+    <ID>MagicNumber:TerminalManager.kt$TerminalManager$140</ID>
+    <ID>MatchingDeclarationName:HintsScreen.kt$Hint</ID>
+    <ID>MatchingDeclarationName:HostListScreen.kt$HostListTestTags</ID>
+    <ID>MatchingDeclarationName:IconColors.kt$ColorOption</ID>
+    <ID>MatchingDeclarationName:Previews.kt$PreviewScreen</ID>
+    <ID>MatchingDeclarationName:PubkeyListScreen.kt$PubkeyListTestTags</ID>
+    <ID>MatchingDeclarationName:StartupKeyLoader.kt$StartupKeyLoadOutcome</ID>
+    <ID>MaxLineLength:AppModule.kt$AppModule$fun</ID>
+    <ID>MaxLineLength:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$assertFalse("Should not show warning before permission has ever been requested", viewModel.shouldShowNotificationWarning())</ID>
+    <ID>MaxLineLength:AppViewModelPermissionTest.kt$AppViewModelPermissionTest$assertFalse("Should not show warning when connPersist is true and permission granted", viewModel.shouldShowNotificationWarning())</ID>
+    <ID>MaxLineLength:AuthBannerDialog.kt$message = "Welcome to example.com. Please visit this URL to authenticate: https://gateway.example.com/auth/892ea3hfeed for more information."</ID>
+    <ID>MaxLineLength:BackupAgent.kt$BackupAgent$val dispatchers = CoroutineDispatchers(default = Dispatchers.Default, io = Dispatchers.IO, main = Dispatchers.Main)</ID>
+    <ID>MaxLineLength:BackupAgent.kt$BackupAgent$val hostRepository = HostRepository(applicationContext, database, database.hostDao(), database.portForwardDao(), database.knownHostDao(), securePasswordStorage)</ID>
+    <ID>MaxLineLength:BackupFilter.kt$BackupFilter$Timber.d("Backing up ${allHosts.size} hosts, ${backupablePubkeys.size} pubkeys, ${allColorSchemes.size} color schemes")</ID>
+    <ID>MaxLineLength:BackupFilter.kt$BackupFilter$fun</ID>
+    <ID>MaxLineLength:BiometricModule.kt$BiometricModule$fun</ID>
+    <ID>MaxLineLength:ColorSchemeDao.kt$ColorSchemeDao$@Query("SELECT EXISTS(SELECT 1 FROM color_schemes WHERE LOWER(name) = LOWER(:name) AND (:excludeSchemeId IS NULL OR id != :excludeSchemeId))")</ID>
+    <ID>MaxLineLength:ConnectBotDatabase.kt$ConnectBotDatabase.Companion.&lt;no name provided&gt;$// Recreate hosts table without the old columns (encoding, font_size, color_scheme_id, del_key, font_family)</ID>
+    <ID>MaxLineLength:ConnectBotDatabase.kt$ConnectBotDatabase.Companion.&lt;no name provided&gt;$db.execSQL("CREATE INDEX IF NOT EXISTS `index_hosts_protocol_username_hostname_port` ON `hosts` (`protocol`, `username`, `hostname`, `port`)")</ID>
+    <ID>MaxLineLength:ConnectionNotifier.kt$ConnectionNotifier$private fun getNotificationManager(context: Context): NotificationManager</ID>
+    <ID>MaxLineLength:ConnectivityMonitorTest.kt$ConnectivityMonitorTest$val</ID>
+    <ID>MaxLineLength:ConsoleScreen.kt$*</ID>
+    <ID>MaxLineLength:ConsoleScreen.kt$TextButton</ID>
+    <ID>MaxLineLength:ConsoleScreen.kt$message = "Failed to load font '${fontResult.requestedFontName}'. Using system default."</ID>
+    <ID>MaxLineLength:ConsoleScreen.kt$org.connectbot.tenseven.TenSevenTerminalKeys.handle(keyEvent.nativeKeyEvent, currentBridge?.keyHandler)</ID>
+    <ID>MaxLineLength:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest.Companion$fun composeKeyEvent(action: Int, keyCode: Int, metaState: Int): KeyEvent</ID>
+    <ID>MaxLineLength:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest.Companion$fun keyDown(keyCode: Int, metaState: Int = 0): KeyEvent</ID>
+    <ID>MaxLineLength:ConsoleShortcutHandlerTest.kt$ConsoleShortcutHandlerTest.Companion$fun keyUp(keyCode: Int, metaState: Int = 0): KeyEvent</ID>
+    <ID>MaxLineLength:ConsoleViewModelTest.kt$ConsoleViewModelTest$assertEquals("Should show INDETERMINATE state", ProgressState.INDETERMINATE, viewModel.uiState.value.progressState)</ID>
+    <ID>MaxLineLength:ConsoleViewModelTest.kt$ConsoleViewModelTest$assertEquals("Should show progress from new current bridge", ProgressState.ERROR, viewModel.uiState.value.progressState)</ID>
+    <ID>MaxLineLength:ConsoleViewModelTest.kt$ConsoleViewModelTest$assertFalse("Should not show warning before permission has ever been requested", viewModel.shouldShowNotificationWarning())</ID>
+    <ID>MaxLineLength:ConsoleViewModelTest.kt$ConsoleViewModelTest$assertFalse("Should not show warning when connPersist is true and permission granted", viewModel.shouldShowNotificationWarning())</ID>
+    <ID>MaxLineLength:ContactScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$internal</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$logDebug("Clearing invalid pubkey reference (ID ${fixedHost.pubkeyId}) for host '${fixedHost.nickname}'")</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$logDebug("Legacy data read: ${legacyData.hosts.size} hosts, ${legacyData.pubkeys.size} pubkeys, ${legacyData.portForwards.size} port forwards, ${legacyData.knownHosts.size} known hosts, ${legacyData.colorSchemes.size} color schemes")</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$logDebug("Recovery: Synthesized ${synthesizedSchemes.size} missing color scheme(s) for orphaned palette entries")</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$logDebug("Removing invalid host reference (ID ${knownHost.hostId}) from known host for ${knownHost.hostname}:${knownHost.port}")</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$logDebug("Resetting invalid color scheme reference (ID ${fixedHost.colorSchemeId}) to default for host '${fixedHost.nickname}'")</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$logDebug("Using existing profile '${existingProfile.name}' (ID=${existingProfile.id}) instead of creating duplicate")</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val cleanedKnownHostsCount = cleanedKnownHosts.count { it.hostId == null &amp;&amp; legacy.knownHosts.find { kh -&gt; kh.id == it.id }?.hostId != null }</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val hostsWithInvalidColorSchemes = data.hosts.filter { it.colorSchemeId &gt; 0 &amp;&amp; it.colorSchemeId !in colorSchemeIds }</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${duplicateHosts.size} duplicate host nickname(s): ${duplicateHosts.keys.joinToString(", ")}. Appending suffixes to make them unique."</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${duplicatePubkeys.size} duplicate SSH key nickname(s): ${duplicatePubkeys.keys.joinToString(", ")}. Appending suffixes to make them unique."</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${hostsWithInvalidColorSchemes.size} host(s) referencing non-existent color schemes. Will use default color scheme."</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${hostsWithInvalidPubkeys.size} host(s) referencing non-existent SSH keys. References will be cleared."</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${invalidKnownHosts.size} known host(s) referencing non-existent hosts. These will have their host reference removed."</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${invalidPortForwards.size} port forward(s) referencing non-existent hosts. These will be skipped."</ID>
+    <ID>MaxLineLength:DatabaseMigrator.kt$DatabaseMigrator$val warning = "Found ${palettesWithInvalidSchemes.size} color palette(s) referencing ${orphanedSchemeIds.size} non-existent color scheme(s): ${orphanedSchemeIds.joinToString(", ")}. Will synthesize missing schemes."</ID>
+    <ID>MaxLineLength:DisconnectPolicyTest.kt$DisconnectPolicyTest$assertTrue(decide(DisconnectReason.AUTH_FAIL, quickDisconnect = true, stayConnected = true) is DisconnectAction.CloseImmediately)</ID>
+    <ID>MaxLineLength:DisconnectPolicyTest.kt$DisconnectPolicyTest$assertTrue(decide(DisconnectReason.IO_ERROR, quickDisconnect = true, stayConnected = true) is DisconnectAction.CloseImmediately)</ID>
+    <ID>MaxLineLength:DisconnectPolicyTest.kt$DisconnectPolicyTest$assertTrue(decide(DisconnectReason.NETWORK_LOST, quickDisconnect = true, stayConnected = true) is DisconnectAction.CloseImmediately)</ID>
+    <ID>MaxLineLength:DisconnectPolicyTest.kt$DisconnectPolicyTest$assertTrue(decide(DisconnectReason.REMOTE_EOF, quickDisconnect = true, stayConnected = true) is DisconnectAction.CloseImmediately)</ID>
+    <ID>MaxLineLength:DisconnectPolicyTest.kt$DisconnectPolicyTest$assertTrue(decide(DisconnectReason.UNKNOWN, quickDisconnect = true, stayConnected = true) is DisconnectAction.CloseImmediately)</ID>
+    <ID>MaxLineLength:DisconnectPolicyTest.kt$DisconnectPolicyTest$assertTrue(decide(DisconnectReason.USER_REQUESTED, quickDisconnect = true, stayConnected = true) is DisconnectAction.CloseImmediately)</ID>
+    <ID>MaxLineLength:EulaScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:FloatingTextInputDialog.kt$SpecialCharVisualTransformation.&lt;no name provided&gt;$override fun originalToTransformed(offset: Int): Int</ID>
+    <ID>MaxLineLength:FloatingTextInputDialog.kt$SpecialCharVisualTransformation.&lt;no name provided&gt;$override fun transformedToOriginal(offset: Int): Int</ID>
+    <ID>MaxLineLength:GeneratePubkeyScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:GeneratePubkeyScreen.kt$label = { Text("${stringResource(R.string.prompt_password)} ${stringResource(R.string.prompt_again)}") }</ID>
+    <ID>MaxLineLength:GeneratePubkeyViewModelTest.kt$GeneratePubkeyViewModelTest$private fun createViewModel(): GeneratePubkeyViewModel</ID>
+    <ID>MaxLineLength:HelpScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:HintsScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:HintsScreen.kt$description = "Enable 'Keep screen awake' in settings to prevent the screen from timing out during long sessions"</ID>
+    <ID>MaxLineLength:HintsScreen.kt$description = "Tap the + button on the main screen to quickly connect to a host using a URI like ssh://user@hostname:port"</ID>
+    <ID>MaxLineLength:HostEditorScreen.kt$Text(stringResource(if (hostId == -1L) R.string.hostpref_add_host else R.string.hostpref_save_host))</ID>
+    <ID>MaxLineLength:HostEditorScreen.kt$color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)</ID>
+    <ID>MaxLineLength:HostEditorScreen.kt$val allOptions = listOf(stringResource(R.string.font_use_default) to null) + presetOptions + customOptions + localOptions</ID>
+    <ID>MaxLineLength:HostEditorScreen.kt$value = availableSchemes.find { it.id == colorSchemeId }?.name ?: stringResource(R.string.colorscheme_default)</ID>
+    <ID>MaxLineLength:HostEditorViewModel.kt$HostEditorUiState$val repWithPort = if (username.isNotEmpty() &amp;&amp; protocol == "ssh") "$username@$hostname:$effectivePort" else "$hostname:$effectivePort"</ID>
+    <ID>MaxLineLength:HostEditorViewModel.kt$HostEditorViewModel$private fun getDefaultPort(protocol: String): String</ID>
+    <ID>MaxLineLength:HostEditorViewModel.kt$HostEditorViewModel$val regex = Regex("^(?:([^@]+)@)?((?:[0-9a-zA-Z._-]+)|(?:\\[[a-fA-F:0-9]+(?:%[-_.a-zA-Z0-9]+)?\\]))(?::(\\d+))?$")</ID>
+    <ID>MaxLineLength:HostListScreen.kt$Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.button_host_options))</ID>
+    <ID>MaxLineLength:HostListScreen.kt$Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.button_more_options))</ID>
+    <ID>MaxLineLength:HostListScreen.kt$val currentOnNavigateToSettingsHighlightConnPersist by rememberUpdatedState(onNavigateToSettingsHighlightConnPersist)</ID>
+    <ID>MaxLineLength:HostListScreenTest.kt$HostListScreenTest$composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.list_host_forget_keys)).performClick()</ID>
+    <ID>MaxLineLength:HostListScreenTest.kt$HostListScreenTest$composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.list_host_portforwards)).performClick()</ID>
+    <ID>MaxLineLength:HostListScreenTest.kt$HostListScreenTest$composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.list_menu_export_hosts)).performClick()</ID>
+    <ID>MaxLineLength:HostListScreenTest.kt$HostListScreenTest$composeTestRule.onNodeWithText(composeTestRule.activity.getString(R.string.list_menu_import_hosts)).performClick()</ID>
+    <ID>MaxLineLength:HostRepository.kt$HostRepository$suspend</ID>
+    <ID>MaxLineLength:KnownHostDaoTest.kt$KnownHostDaoTest$assertThat(host1KnownHosts.map { it.hostname }).containsExactlyInAnyOrder("server1.example.com", "server2.example.com")</ID>
+    <ID>MaxLineLength:KnownHostDaoTest.kt$KnownHostDaoTest$val knownHost1 = createTestKnownHost(hostId1, "example.com", 22, hostKeyAlgo = "ssh-rsa", hostKey = "rsa-key".toByteArray())</ID>
+    <ID>MaxLineLength:KnownHostDaoTest.kt$KnownHostDaoTest$val knownHost2 = createTestKnownHost(hostId1, "example.com", 22, hostKeyAlgo = "ssh-ed25519", hostKey = "ed25519-key".toByteArray())</ID>
+    <ID>MaxLineLength:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader$private fun Cursor.getStringOrNull(columnIndex: Int): String?</ID>
+    <ID>MaxLineLength:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader$useCtrlAltAsMetaKey = if (useCtrlAltAsMetaIndex &gt;= 0) cursor.getStringAsBoolean(useCtrlAltAsMetaIndex) else false</ID>
+    <ID>MaxLineLength:LocalFontProvider.kt$LocalFontProvider$fun</ID>
+    <ID>MaxLineLength:MainActivity.kt$MainActivity$this@MainActivity.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)</ID>
+    <ID>MaxLineLength:MigrationModule.kt$MigrationModule$fun</ID>
+    <ID>MaxLineLength:NavGraph.kt$private</ID>
+    <ID>MaxLineLength:PortForwardDaoTest.kt$PortForwardDaoTest$val dynamicId = portForwardDao.insert(createTestPortForward(hostId = hostId, nickname = "dynamic", type = "dynamic"))</ID>
+    <ID>MaxLineLength:PortForwardDaoTest.kt$PortForwardDaoTest$val remoteId = portForwardDao.insert(createTestPortForward(hostId = hostId, nickname = "remote", type = "remote"))</ID>
+    <ID>MaxLineLength:PortForwardEditorDialog.kt$placeholder = { Text(stringResource(R.string.portforward_source_addr_specific_placeholder)) }</ID>
+    <ID>MaxLineLength:PortForwardEditorDialog.kt$trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sourceAddressMenuExpanded) }</ID>
+    <ID>MaxLineLength:PortForwardListScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:PortForwardListViewModel.kt$PortForwardListViewModel$private fun findBridgeForHost(): TerminalBridge?</ID>
+    <ID>MaxLineLength:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$assertTrue("Should have error for out of range port", state.error?.contains("must be between 1 and 65535") == true)</ID>
+    <ID>MaxLineLength:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$val host = Host(id = hostId, nickname = "test-host", protocol = "ssh", username = "user", hostname = "example.com", port = 22)</ID>
+    <ID>MaxLineLength:PortForwardListViewModelTest.kt$PortForwardListViewModelTest$val savedPortForward = createTestPortForward(id = 100L, nickname = "new-forward", sourcePort = 9090, destAddr = "example.com", destPort = 443)</ID>
+    <ID>MaxLineLength:ProfileDao.kt$ProfileDao$@Query("SELECT EXISTS(SELECT 1 FROM profiles WHERE LOWER(name) = LOWER(:name) AND (:excludeProfileId IS NULL OR id != :excludeProfileId))")</ID>
+    <ID>MaxLineLength:ProfileEditorScreen.kt$value = availableSchemes.find { it.id == colorSchemeId }?.name ?: stringResource(R.string.colorscheme_default)</ID>
+    <ID>MaxLineLength:PubkeyEditorScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:PubkeyListScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:PubkeyListScreenTest.kt$PubkeyListScreenTest$.</ID>
+    <ID>MaxLineLength:PubkeyListViewModel.kt$PubkeyListViewModel$fun</ID>
+    <ID>MaxLineLength:PubkeyListViewModel.kt$PubkeyListViewModel$private fun convertAlgorithmName(algorithm: String): String</ID>
+    <ID>MaxLineLength:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$assertNull("pendingNicknameConfirmation should be cleared after cancel", viewModel.uiState.value.pendingNicknameConfirmation)</ID>
+    <ID>MaxLineLength:PubkeyListViewModelTest.kt$PubkeyListViewModelTest$private</ID>
+    <ID>MaxLineLength:PubkeyUtils.kt$PubkeyUtils$fun</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$Timber.d(String.format("Could not disable %s; it appears to be not enabled or have no handler", portForward.nickname))</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$bridge?.outputLine(manager?.res?.getString(R.string.terminal_enable_portfoward, portForward.getDescription()))</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$connection?.requestRemotePortForwarding(portForward.sourceAddr, portForward.sourcePort, portForward.destAddr, portForward.destPort)</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$override</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$val message = String.format("Failed to decode private key '%s'. Authentication failed.", pubkey.nickname)</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$val message = String.format("Keystore alias missing for key '%s'. Authentication failed.", pubkey.nickname)</ID>
+    <ID>MaxLineLength:SSH.kt$SSH$val promptPrefix = manager?.res?.getString(R.string.terminal_jump_prompt, jumpHost.nickname) ?: ""</ID>
+    <ID>MaxLineLength:SSH.kt$SSH.HostKeyVerifier$manager?.hostRepository?.saveKnownHostBlocking(it, hostname, port, serverHostKeyAlgorithm, serverHostKey)</ID>
+    <ID>MaxLineLength:SSH.kt$SSH.HostKeyVerifier$override</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.button_navigate_up))</ID>
+    <ID>MaxLineLength:SettingsViewModel.kt$SettingsViewModel$_uiState.update { it.copy(languageDownloadStates = it.languageDownloadStates + (languageTag to LanguageDownloadState.Downloading)) }</ID>
+    <ID>MaxLineLength:SettingsViewModel.kt$SettingsViewModel$_uiState.update { it.copy(languageDownloadStates = it.languageDownloadStates + (languageTag to LanguageDownloadState.Failed)) }</ID>
+    <ID>MaxLineLength:Telnet.kt$Telnet$override</ID>
+    <ID>MaxLineLength:TenSevenTerminalKeys.kt$TenSevenTerminalKeys$*</ID>
+    <ID>MaxLineLength:TenSevenTerminalKeysTest.kt$TenSevenTerminalKeysTest$assertEquals(TenSevenTerminalKey.Ctrl, TenSevenTerminalKeys.decide(82, down = true, repeat = 0, ctrlActive = false, escapePending = false))</ID>
+    <ID>MaxLineLength:TenSevenTerminalKeysTest.kt$TenSevenTerminalKeysTest$assertEquals(TenSevenTerminalKey.None, TenSevenTerminalKeys.decide(4, down = true, repeat = 0, ctrlActive = false, escapePending = false))</ID>
+    <ID>MaxLineLength:TenSevenTerminalKeysTest.kt$TenSevenTerminalKeysTest$assertEquals(TenSevenTerminalKey.Swallow, TenSevenTerminalKeys.decide(4, down = false, repeat = 0, ctrlActive = false, escapePending = true))</ID>
+    <ID>MaxLineLength:TenSevenTerminalKeysTest.kt$TenSevenTerminalKeysTest$assertEquals(TenSevenTerminalKey.Swallow, TenSevenTerminalKeys.decide(82, down = true, repeat = 1, ctrlActive = true, escapePending = false))</ID>
+    <ID>MaxLineLength:TerminalBridge.kt$TerminalBridge$fun enqueueAuthBanner(sourceName: String, message: String, urls: List&lt;String&gt;, languageTag: String?)</ID>
+    <ID>MaxLineLength:TerminalBridge.kt$TerminalBridge$scope.launch { _networkStatusMessages.emit(manager.res.getString(R.string.network_restored_no_previous_state)) }</ID>
+    <ID>MaxLineLength:TerminalBridge.kt$TerminalBridge.TransportOperation$SetDimensions : TransportOperation</ID>
+    <ID>MaxLineLength:TerminalBridge.kt$private</ID>
+    <ID>MaxLineLength:TerminalKeyboardContentTest.kt$TerminalKeyboardContentTest$.</ID>
+    <ID>MaxLineLength:TransportFactory.kt$TransportFactory$fun</ID>
+    <ID>MaxLineLength:UrlUtilsTest.kt$UrlUtilsTest$val intentResult = UrlUtils.openUrl(context, "intent://example.com#Intent;scheme=http;package=com.android.browser;end")</ID>
+    <ID>NestedBlockDepth:PubkeyListViewModel.kt$PubkeyListViewModel$private fun readKeyFromUri(uri: Uri): ImportResult</ID>
+    <ID>NestedBlockDepth:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticate()</ID>
+    <ID>NestedBlockDepth:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticateJumpHost(jc: Connection, jumpHost: Host): Boolean</ID>
+    <ID>NestedBlockDepth:SSH.kt$SSH$override fun connect()</ID>
+    <ID>NestedBlockDepth:SSH.kt$SSH$private fun connectToJumpHost(jumpHost: Host): Connection?</ID>
+    <ID>NestedBlockDepth:SchemaBasedExporter.kt$SchemaBasedExporter$private fun jsonToContentValues( row: JSONObject, entitySchema: EntitySchema, excludeId: Boolean, ): ContentValues</ID>
+    <ID>NestedBlockDepth:SchemaBasedExporter.kt$SchemaBasedExporter$private fun remapForeignKeys( row: JSONObject, foreignKeys: List&lt;ForeignKeySchema&gt;, idMappings: Map&lt;String, Map&lt;Long, Long&gt;&gt;, entitySchema: EntitySchema, ): JSONObject</ID>
+    <ID>ReturnCount:ConsoleScreenTest.kt$ConsoleScreenTest$private fun hasKeepScreenOn(view: View): Boolean</ID>
+    <ID>ReturnCount:DisconnectPolicy.kt$DisconnectPolicy$fun decide( reason: DisconnectReason, quickDisconnect: Boolean, stayConnected: Boolean, ): DisconnectAction</ID>
+    <ID>ReturnCount:EntropyGatherer.kt$DragEntropyGenerator$fun addDragInput(x: Float, y: Float, currentTime: Long, minTimeDeltaMillis: Long): Boolean</ID>
+    <ID>ReturnCount:HostListViewModel.kt$HostListViewModel$private fun getConnectionState(host: Host): ConnectionState</ID>
+    <ID>ReturnCount:HostRepository.kt$HostRepository$suspend fun findHost(selection: Map&lt;String, String&gt;): Host?</ID>
+    <ID>ReturnCount:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader$private fun cursorToKnownHost(cursor: Cursor, onWarning: ((String) -&gt; Unit)?): KnownHost?</ID>
+    <ID>ReturnCount:LegacyPubkeyDatabaseReader.kt$LegacyPubkeyDatabaseReader$private fun cursorToPubkey(cursor: Cursor, onWarning: ((String) -&gt; Unit)?): Pubkey?</ID>
+    <ID>ReturnCount:LocalFontProvider.kt$LocalFontProvider$fun loadFont(fileName: String): Typeface?</ID>
+    <ID>ReturnCount:PubkeyListViewModel.kt$PubkeyListViewModel$private fun parseKeyBytes(keyData: ByteArray, nickname: String): ImportResult</ID>
+    <ID>ReturnCount:PubkeyListViewModel.kt$PubkeyListViewModel$private fun readKeyFromUri(uri: Uri): ImportResult</ID>
+    <ID>ReturnCount:SSH.kt$SSH$@Throws(NoSuchAlgorithmException::class, InvalidKeySpecException::class, IOException::class) private fun tryPublicKey(pubkey: Pubkey): Boolean</ID>
+    <ID>ReturnCount:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticate()</ID>
+    <ID>ReturnCount:SSH.kt$SSH$@VisibleForTesting(otherwise = VisibleForTesting.PRIVATE) internal fun authenticateJumpHost(jc: Connection, jumpHost: Host): Boolean</ID>
+    <ID>ReturnCount:SSH.kt$SSH$override fun connect()</ID>
+    <ID>ReturnCount:SSH.kt$SSH$override fun disablePortForward(portForward: PortForward): Boolean</ID>
+    <ID>ReturnCount:SSH.kt$SSH$override fun enablePortForward(portForward: PortForward): Boolean</ID>
+    <ID>ReturnCount:SSH.kt$SSH$override fun getKeyPair(publicKey: ByteArray): KeyPair?</ID>
+    <ID>ReturnCount:SSH.kt$SSH$private fun connectToJumpHost(jumpHost: Host): Connection?</ID>
+    <ID>ReturnCount:SSH.kt$SSH$private fun getOrUnlockKey(pubkey: Pubkey): KeyPair?</ID>
+    <ID>ReturnCount:SSH.kt$SSH.HostKeyVerifier$@Throws(IOException::class) override fun verifyServerHostKey( hostname: String, port: Int, serverHostKeyAlgorithm: String, serverHostKey: ByteArray, ): Boolean</ID>
+    <ID>ReturnCount:Telnet.kt$Telnet$@Throws(IOException::class) override fun read(buffer: ByteArray, offset: Int, length: Int): Int</ID>
+    <ID>ReturnCount:TerminalBridge.kt$TerminalBridge$fun onNetworkLost(network: Network, lostIpAddresses: Set&lt;String&gt;)</ID>
+    <ID>ReturnCount:TerminalFont.kt$TerminalFont.Companion$fun fromName(name: String?): TerminalFont?</ID>
+    <ID>ReturnCount:TerminalFont.kt$TerminalFont.Companion$fun getDisplayName(storedValue: String?): String</ID>
+    <ID>ReturnCount:TerminalFont.kt$TerminalFont.Companion$fun getGoogleFontName(storedValue: String?): String</ID>
+    <ID>ReturnCount:TerminalFont.kt$TerminalFont.Companion$fun isPresetFont(storedValue: String?): Boolean</ID>
+    <ID>ReturnCount:TerminalFontProvider.kt$TerminalFontProvider$fun getTypefaceByName(googleFontName: String, fallback: Typeface = Typeface.MONOSPACE): Typeface</ID>
+    <ID>ReturnCount:TerminalManager.kt$TerminalManager$fun addBiometricKey(pubkey: Pubkey, keystoreAlias: String, publicKey: java.security.PublicKey): BiometricKeyResult</ID>
+    <ID>ReturnCount:TerminalManager.kt$TerminalManager$fun unlockPendingStartupKey(pubkey: Pubkey, password: String): Boolean</ID>
+    <ID>ReturnCount:UrlUtils.kt$UrlUtils$fun normalizeUrl(url: String): String</ID>
+    <ID>SwallowedException:ColorsScreen.kt$e: org.json.JSONException</ID>
+    <ID>SwallowedException:DatabaseMigrationRollbackTest.kt$DatabaseMigrationRollbackTest$e: Exception</ID>
+    <ID>SwallowedException:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader$e: Exception</ID>
+    <ID>SwallowedException:LegacyPubkeyDatabaseReader.kt$LegacyPubkeyDatabaseReader$e: Exception</ID>
+    <ID>SwallowedException:SSH.kt$SSH$e: Exception</ID>
+    <ID>SwallowedException:ShortcutIconGenerator.kt$ShortcutIconGenerator$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:StreamSocket.kt$StreamSocket$e: Exception</ID>
+    <ID>SwallowedException:TerminalBridgePrompts.kt$e: CancellationException</ID>
+    <ID>ThrowsCount:ColorSchemeJson.kt$ColorSchemeJson.Companion$fun fromJson(jsonString: String): ColorSchemeJson</ID>
+    <ID>ThrowsCount:DatabaseMigrator.kt$DatabaseMigrator$private suspend fun writeToRoomDatabase(data: TransformedData)</ID>
+    <ID>ThrowsCount:PubkeyUtils.kt$PubkeyUtils$@Throws(NoSuchAlgorithmException::class, InvalidKeySpecException::class) fun decodePrivate(encoded: ByteArray?, keyType: String?): PrivateKey?</ID>
+    <ID>ThrowsCount:PubkeyUtils.kt$PubkeyUtils$@Throws(NoSuchAlgorithmException::class, InvalidKeySpecException::class) fun decodePublic(encoded: ByteArray?, keyType: String?): PublicKey</ID>
+    <ID>TooGenericExceptionCaught:AppViewModel.kt$AppViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupAgent.kt$BackupAgent$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BiometricKeyManager.kt$BiometricKeyManagerImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ColorSchemeManagerViewModel.kt$ColorSchemeManagerViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ColorsScreen.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ConsoleViewModel.kt$ConsoleViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DatabaseMigrator.kt$DatabaseMigrator$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GeneratePubkeyViewModel.kt$GeneratePubkeyViewModel$deleteError: Exception</ID>
+    <ID>TooGenericExceptionCaught:GeneratePubkeyViewModel.kt$GeneratePubkeyViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HostEditorViewModel.kt$HostEditorViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HostListScreen.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:HostListViewModel.kt$HostListViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LegacyPubkeyDatabaseReader.kt$LegacyPubkeyDatabaseReader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Local.kt$Local$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LocalFontProvider.kt$LocalFontProvider$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt$MainActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PaletteEditorViewModel.kt$PaletteEditorViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PortForwardListViewModel.kt$PortForwardListViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PubkeyEditorViewModel.kt$PubkeyEditorViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PubkeyListViewModel.kt$PubkeyListViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PubkeyUtils.kt$PubkeyUtils$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SSH.kt$SSH$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SSH.kt$SSH.HostKeyVerifier$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:SecurePasswordStorage.kt$SecurePasswordStorage$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StartupKeyLoader.kt$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:StreamSocket.kt$StreamSocket$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TerminalBridge.kt$TerminalBridge$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TerminalManager.kt$TerminalManager$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:PubkeyListViewModel.kt$PubkeyListViewModel$throw Exception("Could not open file for writing")</ID>
+    <ID>TooGenericExceptionThrown:PubkeyListViewModel.kt$PubkeyListViewModel$throw Exception("File too large (max 32KB)")</ID>
+    <ID>TooGenericExceptionThrown:PubkeyListViewModel.kt$PubkeyListViewModel$throw Exception("No private key data")</ID>
+    <ID>TooManyFunctions:AbsTransport.kt$AbsTransport</ID>
+    <ID>TooManyFunctions:AppViewModel.kt$AppViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:BiometricKeyManager.kt$BiometricKeyManager</ID>
+    <ID>TooManyFunctions:BiometricKeyManager.kt$BiometricKeyManagerImpl : BiometricKeyManager</ID>
+    <ID>TooManyFunctions:ColorSchemeDao.kt$ColorSchemeDao</ID>
+    <ID>TooManyFunctions:ColorSchemeRepository.kt$ColorSchemeRepository</ID>
+    <ID>TooManyFunctions:GeneratePubkeyViewModel.kt$GeneratePubkeyViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:HostDao.kt$HostDao</ID>
+    <ID>TooManyFunctions:HostEditorViewModel.kt$HostEditorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:HostListViewModel.kt$HostListViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:HostRepository.kt$HostRepository</ID>
+    <ID>TooManyFunctions:Local.kt$Local : AbsTransport</ID>
+    <ID>TooManyFunctions:PaletteEditorViewModel.kt$PaletteEditorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:ProfileDao.kt$ProfileDao</ID>
+    <ID>TooManyFunctions:ProfileEditorViewModel.kt$ProfileEditorViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:ProfileRepository.kt$ProfileRepository</ID>
+    <ID>TooManyFunctions:PubkeyDao.kt$PubkeyDao</ID>
+    <ID>TooManyFunctions:PubkeyListViewModel.kt$PubkeyListViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:PubkeyRepository.kt$PubkeyRepository</ID>
+    <ID>TooManyFunctions:SSH.kt$SSH : AbsTransportConnectionMonitorInteractiveCallbackAuthAgentCallback</ID>
+    <ID>TooManyFunctions:SettingsViewModel.kt$SettingsViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:StreamSocket.kt$StreamSocket : Socket</ID>
+    <ID>TooManyFunctions:Telnet.kt$Telnet : AbsTransport</ID>
+    <ID>TooManyFunctions:TerminalBridge.kt$TerminalBridge</ID>
+    <ID>TooManyFunctions:TerminalFontProvider.kt$TerminalFontProvider</ID>
+    <ID>TooManyFunctions:TerminalManager.kt$TerminalManager : ServiceBridgeDisconnectedListenerOnSharedPreferenceChangeListenerProviderLoaderListener</ID>
+    <ID>UnusedParameter:ColorsScreen.kt$modifier: Modifier = Modifier</ID>
+    <ID>UnusedParameter:DatabaseMigrator.kt$DatabaseMigrator$legacy: LegacyData</ID>
+    <ID>UnusedParameter:PubkeyListScreen.kt$onToggleLoad: ((Pubkey, (String) -&gt; Unit) -&gt; Unit) -&gt; Unit</ID>
+    <ID>UnusedParameter:RgbColorPickerDialog.kt$color: Color</ID>
+    <ID>UnusedParameter:SettingsScreen.kt$onRotationChange: (String) -&gt; Unit</ID>
+    <ID>UnusedParameter:SettingsScreen.kt$value: String</ID>
+    <ID>UnusedPrivateMember:AuthBannerDialog.kt$@Preview @Composable private fun AuthBannerDialogPreview()</ID>
+    <ID>UnusedPrivateMember:ColorsScreen.kt$@PreviewScreen @Composable private fun ColorsScreenEmptyPreview()</ID>
+    <ID>UnusedPrivateMember:ColorsScreen.kt$@PreviewScreen @Composable private fun ColorsScreenLoadingPreview()</ID>
+    <ID>UnusedPrivateMember:ColorsScreen.kt$@PreviewScreen @Composable private fun ColorsScreenPopulatedPreview()</ID>
+    <ID>UnusedPrivateMember:ContactScreen.kt$@PreviewScreen @Composable private fun ContactScreenPreview()</ID>
+    <ID>UnusedPrivateMember:EulaScreen.kt$@PreviewScreen @Composable private fun EulaScreenPreview()</ID>
+    <ID>UnusedPrivateMember:FontDownloadProgressDialog.kt$@Preview @Composable private fun FontDownloadProgressDialogPreview()</ID>
+    <ID>UnusedPrivateMember:GeneratePubkeyScreen.kt$@PreviewScreen @Composable private fun GeneratePubkeyScreenBiometricPreview()</ID>
+    <ID>UnusedPrivateMember:GeneratePubkeyScreen.kt$@PreviewScreen @Composable private fun GeneratePubkeyScreenEmptyPreview()</ID>
+    <ID>UnusedPrivateMember:GeneratePubkeyScreen.kt$@PreviewScreen @Composable private fun GeneratePubkeyScreenFilledPreview()</ID>
+    <ID>UnusedPrivateMember:GeneratePubkeyScreen.kt$@PreviewScreen @Composable private fun GeneratePubkeyScreenPasswordMismatchPreview()</ID>
+    <ID>UnusedPrivateMember:HelpScreen.kt$@Preview @Composable private fun KeyboardShortcutsDialogPreview()</ID>
+    <ID>UnusedPrivateMember:HelpScreen.kt$@PreviewScreen @Composable private fun HelpScreenPreview()</ID>
+    <ID>UnusedPrivateMember:HintsScreen.kt$@PreviewScreen @Composable private fun HintsScreenPreview()</ID>
+    <ID>UnusedPrivateMember:HostEditorScreen.kt$@Composable private fun FontSizeSelector( fontSize: Int, onFontSizeChange: (Int) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>UnusedPrivateMember:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ColorSchemeSelector( colorSchemeId: Long, availableSchemes: List&lt;ColorScheme&gt;, onColorSchemeSelect: (Long) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>UnusedPrivateMember:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun DelKeySelector( delKey: String, onDelKeySelect: (String) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>UnusedPrivateMember:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun EncodingSelector( encoding: String, onEncodingSelect: (String) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>UnusedPrivateMember:HostEditorScreen.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable private fun FontFamilySelector( fontFamily: String?, customFonts: List&lt;String&gt;, localFonts: List&lt;Pair&lt;String, String&gt;&gt;, onFontFamilySelect: (String?) -&gt; Unit, modifier: Modifier = Modifier, enabled: Boolean = true, )</ID>
+    <ID>UnusedPrivateMember:HostEditorScreen.kt$@PreviewScreen @Composable private fun HostEditorScreenPreview()</ID>
+    <ID>UnusedPrivateMember:HostListScreen.kt$@PreviewScreen @Composable private fun HostListScreenEmptyPreview()</ID>
+    <ID>UnusedPrivateMember:HostListScreen.kt$@PreviewScreen @Composable private fun HostListScreenErrorPreview()</ID>
+    <ID>UnusedPrivateMember:HostListScreen.kt$@PreviewScreen @Composable private fun HostListScreenLoadingPreview()</ID>
+    <ID>UnusedPrivateMember:HostListScreen.kt$@PreviewScreen @Composable private fun HostListScreenPopulatedPreview()</ID>
+    <ID>UnusedPrivateMember:InlinePrompt.kt$@Preview @Composable private fun HostKeyFingerprintPromptPreview()</ID>
+    <ID>UnusedPrivateMember:LegacyDatabasePreservationTest.kt$LegacyDatabasePreservationTest$private fun createLegacyDatabaseWithDuplicateNicknames(file: File)</ID>
+    <ID>UnusedPrivateMember:LegacyDatabasePreservationTest.kt$LegacyDatabasePreservationTest$private fun createLegacyDatabaseWithTestPubkeys(file: File)</ID>
+    <ID>UnusedPrivateMember:MigrationScreen.kt$@PreviewScreen @Composable private fun MigrationScreenCheckingPreview()</ID>
+    <ID>UnusedPrivateMember:MigrationScreen.kt$@PreviewScreen @Composable private fun MigrationScreenFailedPreview()</ID>
+    <ID>UnusedPrivateMember:MigrationScreen.kt$@PreviewScreen @Composable private fun MigrationScreenInProgressEmptyPreview()</ID>
+    <ID>UnusedPrivateMember:MigrationScreen.kt$@PreviewScreen @Composable private fun MigrationScreenInProgressPreview()</ID>
+    <ID>UnusedPrivateMember:PaletteEditorScreen.kt$@PreviewScreen @Composable private fun PaletteEditorScreenPreview()</ID>
+    <ID>UnusedPrivateMember:PortForwardListScreen.kt$@PreviewScreen @Composable private fun PortForwardListScreenEmptyPreview()</ID>
+    <ID>UnusedPrivateMember:PortForwardListScreen.kt$@PreviewScreen @Composable private fun PortForwardListScreenErrorPreview()</ID>
+    <ID>UnusedPrivateMember:PortForwardListScreen.kt$@PreviewScreen @Composable private fun PortForwardListScreenLoadingPreview()</ID>
+    <ID>UnusedPrivateMember:PortForwardListScreen.kt$@PreviewScreen @Composable private fun PortForwardListScreenPopulatedPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyEditorScreen.kt$@PreviewScreen @Composable private fun PubkeyEditorScreenEncryptedPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyEditorScreen.kt$@PreviewScreen @Composable private fun PubkeyEditorScreenErrorPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyEditorScreen.kt$@PreviewScreen @Composable private fun PubkeyEditorScreenLoadingPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyEditorScreen.kt$@PreviewScreen @Composable private fun PubkeyEditorScreenPasswordMismatchPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyEditorScreen.kt$@PreviewScreen @Composable private fun PubkeyEditorScreenUnencryptedPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyEditorScreen.kt$@PreviewScreen @Composable private fun PubkeyEditorScreenWrongPasswordPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyListScreen.kt$@PreviewScreen @Composable private fun PubkeyListScreenEmptyPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyListScreen.kt$@PreviewScreen @Composable private fun PubkeyListScreenLoadingPreview()</ID>
+    <ID>UnusedPrivateMember:PubkeyListScreen.kt$@PreviewScreen @Composable private fun PubkeyListScreenPopulatedPreview()</ID>
+    <ID>UnusedPrivateMember:SettingsScreen.kt$@Composable private fun ListPreferenceWithCustom( title: String, summary: String, value: String, entries: List&lt;Pair&lt;String, String&gt;&gt;, onValueChange: (String) -&gt; Unit, modifier: Modifier = Modifier, customLabel: String = "Custom...", )</ID>
+    <ID>UnusedPrivateMember:SettingsScreen.kt$@PreviewScreen @Composable private fun SettingsScreenPreview()</ID>
+    <ID>UnusedPrivateMember:TerminalBridge.kt$TerminalBridge$private suspend fun applyProfileChanges(newProfileId: Long?)</ID>
+    <ID>UnusedPrivateMember:TerminalKeyboard.kt$@Preview(name = "Terminal Keyboard - Ctrl Locked", showBackground = true) @Composable private fun TerminalKeyboardCtrlLockedPreview()</ID>
+    <ID>UnusedPrivateMember:TerminalKeyboard.kt$@Preview(name = "Terminal Keyboard - Ctrl Pressed", showBackground = true) @Composable private fun TerminalKeyboardCtrlPressedPreview()</ID>
+    <ID>UnusedPrivateMember:TerminalKeyboard.kt$@Preview(name = "Terminal Keyboard - Default State", showBackground = true) @Composable private fun TerminalKeyboardPreview()</ID>
+    <ID>UnusedPrivateMember:TerminalKeyboard.kt$@Preview(name = "Terminal Keyboard - IME Visible", showBackground = true) @Composable private fun TerminalKeyboardImeVisiblePreview()</ID>
+    <ID>UnusedPrivateProperty:AppViewModel.kt$AppViewModel$private val dispatchers: CoroutineDispatchers</ID>
+    <ID>UnusedPrivateProperty:BackupAgent.kt$BackupAgent.Companion$private const val TAG = "CB.BackupAgent"</ID>
+    <ID>UnusedPrivateProperty:BiometricKeyManager.kt$BiometricKeyManagerImpl.Companion$private const val TAG = "BiometricKeyManager"</ID>
+    <ID>UnusedPrivateProperty:BiometricPromptHelper.kt$private const val TAG = "BiometricPromptHelper"</ID>
+    <ID>UnusedPrivateProperty:ColorSchemeDaoTest.kt$ColorSchemeDaoTest$val id2 = colorSchemeDao.insert(scheme2)</ID>
+    <ID>UnusedPrivateProperty:ConsoleScreen.kt$var rotation by remember(hasHardwareKeyboard) { val prefValue = prefs.getString(PreferenceConstants.ROTATION, PreferenceConstants.ROTATION_DEFAULT) mutableStateOf( if (prefValue == PreferenceConstants.ROTATION_DEFAULT) { if (hasHardwareKeyboard) { PreferenceConstants.ROTATION_LANDSCAPE } else { PreferenceConstants.ROTATION_PORTRAIT } } else { prefValue }, ) }</ID>
+    <ID>UnusedPrivateProperty:Encryptor.kt$Encryptor$i</ID>
+    <ID>UnusedPrivateProperty:EntropyGatherer.kt$DragEntropyGenerator$i</ID>
+    <ID>UnusedPrivateProperty:LegacyDatabasePreservationTest.kt$LegacyDatabasePreservationTest$val result1 = migrator.migrate()</ID>
+    <ID>UnusedPrivateProperty:LegacyHostDatabaseReader.kt$LegacyHostDatabaseReader.Companion$private const val TAG = "LegacyHostDBReader"</ID>
+    <ID>UnusedPrivateProperty:PaletteEditorViewModel.kt$PaletteEditorViewModel$private val dispatchers: CoroutineDispatchers</ID>
+    <ID>UnusedPrivateProperty:PubkeyUtils.kt$PubkeyUtils$private const val TAG = "CB.PubkeyUtils"</ID>
+    <ID>UnusedPrivateProperty:Relay.kt$Relay.Companion$private const val TAG = "CB.Relay"</ID>
+    <ID>UnusedPrivateProperty:ShortcutIconGenerator.kt$ShortcutIconGenerator$private const val CIRCLE_OFFSET = (ADAPTIVE_ICON_SIZE - INNER_CIRCLE_SIZE) / 2f</ID>
+    <ID>UnusedPrivateProperty:TerminalBridge.kt$TerminalBridge$/** * Flag indicating if we should perform a full-screen redraw during our next * rendering pass. */ private var fullRedraw = false</ID>
+    <ID>UnusedPrivateProperty:TerminalFontProvider.kt$TerminalFontProvider.Companion$private const val TAG = "TerminalFontProvider"</ID>
+    <ID>UnusedPrivateProperty:TransportFactory.kt$TransportFactory$private const val TAG = "CB.TransportFactory"</ID>
+    <ID>UseCheckOrError:PubkeyListViewModel.kt$PubkeyListViewModel$throw IllegalStateException("Biometric key missing keystore alias")</ID>
+    <ID>UseCheckOrError:PubkeyListViewModel.kt$PubkeyListViewModel$throw IllegalStateException("Could not retrieve public key from keystore")</ID>
+    <ID>UseCheckOrError:TransportFactory.kt$TransportFactory$throw IllegalStateException("Failed to get needed selection arguments")</ID>
+    <ID>UseCheckOrError:TransportFactory.kt$TransportFactory$throw IllegalStateException("Unknown transport scheme: ${uri.scheme}")</ID>
+    <ID>UseRequire:ColorSchemeJson.kt$ColorSchemeJson.Companion$throw IllegalArgumentException("Color index out of range: $index")</ID>
+    <ID>UseRequire:ColorSchemeJson.kt$ColorSchemeJson.Companion$throw IllegalArgumentException("Invalid hex color at index $index: $hexColor")</ID>
+    <ID>UseRequire:PortForwardListViewModel.kt$PortForwardListViewModel$throw IllegalArgumentException("Destination must include a port (format: host:port)")</ID>
+    <ID>UseRequire:PortForwardListViewModel.kt$PortForwardListViewModel$throw IllegalArgumentException("Invalid $portType port: $port must be between 1 and 65535")</ID>
+    <ID>UseRequire:PubkeyListViewModel.kt$PubkeyListViewModel$throw IllegalArgumentException("Cannot export public key from imported key")</ID>
+    <ID>UseRequire:TerminalManager.kt$TerminalManager$throw IllegalArgumentException("Connection already open for that nickname")</ID>
+    <ID>UseRequire:UrlUtils.kt$UrlUtils$throw IllegalArgumentException("Unsupported scheme: $scheme")</ID>
+    <ID>VariableNaming:Local.kt$Local$private var `is`: FileInputStream? = null</ID>
+    <ID>VariableNaming:Telnet.kt$Telnet$private var `is`: InputStream? = null</ID>
+  </CurrentIssues>
+</SmellBaseline>
