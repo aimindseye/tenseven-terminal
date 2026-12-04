@@ -24,11 +24,12 @@ package org.connectbot.data
 object ColorSchemePresets {
 
     /**
-     * Default terminal colors.
+     * ConnectBot's original terminal colors. TenSeven lists it as "Classic"; the default
+     * scheme (id -1) is [tensevenDark]. Palette editing still starts from these colors.
      */
     val default = PresetScheme(
-        name = "Default",
-        description = "Default terminal colors",
+        name = "Classic",
+        description = "ConnectBot's original terminal colors",
         defaultFg = 7,
         defaultBg = 0,
         colors = intArrayOf(
@@ -253,10 +254,207 @@ object ColorSchemePresets {
     )
 
     /**
-     * List of all built-in color scheme presets.
+     * TenSeven: TenSeven Dark, the default: true black-ish background for OLED, TenSeven blue (#2E9BD6) for blue.
+     */
+    val tensevenDark = PresetScheme(
+        name = "TenSeven Dark",
+        description = "TenSeven default: near-black with the TenSeven blue accent",
+        defaultFg = 7,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff0b0d10.toInt(), // black
+            0xffe5534b.toInt(), // red
+            0xff57c785.toInt(), // green
+            0xffe3b341.toInt(), // yellow
+            0xff2e9bd6.toInt(), // blue
+            0xffc678dd.toInt(), // magenta
+            0xff39c5cf.toInt(), // cyan
+            0xffd8dee6.toInt(), // white
+            0xff4a5361.toInt(), // bright black
+            0xffff6b63.toInt(), // bright red
+            0xff7ee2a8.toInt(), // bright green
+            0xfff5cc5a.toInt(), // bright yellow
+            0xff5cb8ee.toInt(), // bright blue
+            0xffd99bf0.toInt(), // bright magenta
+            0xff6fdce4.toInt(), // bright cyan
+            0xffffffff.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * TenSeven: Amber monochrome on true black (OLED pixels off).
+     */
+    val oledAmber = PresetScheme(
+        name = "TenSeven OLED Amber",
+        description = "Amber on true black, easy on the eyes at night",
+        defaultFg = 7,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff000000.toInt(), // black
+            0xffcc5500.toInt(), // red
+            0xffe09b00.toInt(), // green
+            0xffffb000.toInt(), // yellow
+            0xffb37a00.toInt(), // blue
+            0xffd98200.toInt(), // magenta
+            0xffffc233.toInt(), // cyan
+            0xffffb000.toInt(), // white
+            0xff5c3d00.toInt(), // bright black
+            0xffff7a33.toInt(), // bright red
+            0xffffc94d.toInt(), // bright green
+            0xffffd166.toInt(), // bright yellow
+            0xffe6a100.toInt(), // bright blue
+            0xffff9f40.toInt(), // bright magenta
+            0xffffe08a.toInt(), // bright cyan
+            0xffffe8b0.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * TenSeven: Green phosphor monochrome on true black.
+     */
+    val greenPhosphor = PresetScheme(
+        name = "Green Phosphor",
+        description = "Classic green phosphor on true black",
+        defaultFg = 7,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff000000.toInt(), // black
+            0xff1f8f3a.toInt(), // red
+            0xff33ff66.toInt(), // green
+            0xff66ff33.toInt(), // yellow
+            0xff1a9950.toInt(), // blue
+            0xff2eb85c.toInt(), // magenta
+            0xff4dffa6.toInt(), // cyan
+            0xff33ff66.toInt(), // white
+            0xff0f4d1f.toInt(), // bright black
+            0xff4dcc66.toInt(), // bright red
+            0xff80ff9f.toInt(), // bright green
+            0xffa6ff80.toInt(), // bright yellow
+            0xff40cc80.toInt(), // bright blue
+            0xff5ce68a.toInt(), // bright magenta
+            0xff99ffcc.toInt(), // bright cyan
+            0xffccffd9.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * TenSeven: Catppuccin Mocha. Black is the base colour (#1E1E2E) so it can be the background; MIT licensed palette.
+     */
+    val catppuccinMocha = PresetScheme(
+        name = "Catppuccin Mocha",
+        description = "Soothing pastel theme (catppuccin.com)",
+        defaultFg = 15,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff1e1e2e.toInt(), // black
+            0xfff38ba8.toInt(), // red
+            0xffa6e3a1.toInt(), // green
+            0xfff9e2af.toInt(), // yellow
+            0xff89b4fa.toInt(), // blue
+            0xfff5c2e7.toInt(), // magenta
+            0xff94e2d5.toInt(), // cyan
+            0xffbac2de.toInt(), // white
+            0xff585b70.toInt(), // bright black
+            0xfff38ba8.toInt(), // bright red
+            0xffa6e3a1.toInt(), // bright green
+            0xfff9e2af.toInt(), // bright yellow
+            0xff89b4fa.toInt(), // bright blue
+            0xfff5c2e7.toInt(), // bright magenta
+            0xff94e2d5.toInt(), // bright cyan
+            0xffcdd6f4.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * TenSeven: Tokyo Night. Black is the background colour (#1A1B26).
+     */
+    val tokyoNight = PresetScheme(
+        name = "Tokyo Night",
+        description = "Dark theme inspired by Tokyo at night",
+        defaultFg = 15,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff1a1b26.toInt(), // black
+            0xfff7768e.toInt(), // red
+            0xff9ece6a.toInt(), // green
+            0xffe0af68.toInt(), // yellow
+            0xff7aa2f7.toInt(), // blue
+            0xffbb9af7.toInt(), // magenta
+            0xff7dcfff.toInt(), // cyan
+            0xffa9b1d6.toInt(), // white
+            0xff414868.toInt(), // bright black
+            0xfff7768e.toInt(), // bright red
+            0xff9ece6a.toInt(), // bright green
+            0xffe0af68.toInt(), // bright yellow
+            0xff7aa2f7.toInt(), // bright blue
+            0xffbb9af7.toInt(), // bright magenta
+            0xff7dcfff.toInt(), // bright cyan
+            0xffc0caf5.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * TenSeven: One Dark. Black is the background colour (#282C34).
+     */
+    val oneDark = PresetScheme(
+        name = "One Dark",
+        description = "Atom's One Dark",
+        defaultFg = 7,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff282c34.toInt(), // black
+            0xffe06c75.toInt(), // red
+            0xff98c379.toInt(), // green
+            0xffe5c07b.toInt(), // yellow
+            0xff61afef.toInt(), // blue
+            0xffc678dd.toInt(), // magenta
+            0xff56b6c2.toInt(), // cyan
+            0xffabb2bf.toInt(), // white
+            0xff5c6370.toInt(), // bright black
+            0xffe06c75.toInt(), // bright red
+            0xff98c379.toInt(), // bright green
+            0xffe5c07b.toInt(), // bright yellow
+            0xff61afef.toInt(), // bright blue
+            0xffc678dd.toInt(), // bright magenta
+            0xff56b6c2.toInt(), // bright cyan
+            0xffffffff.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * TenSeven: High contrast for bright sunlight and low vision.
+     */
+    val highContrast = PresetScheme(
+        name = "High Contrast",
+        description = "Pure white on black with bright, distinct colours",
+        defaultFg = 15,
+        defaultBg = 0,
+        colors = intArrayOf(
+            0xff000000.toInt(), // black
+            0xffff3b3b.toInt(), // red
+            0xff00ff66.toInt(), // green
+            0xffffff00.toInt(), // yellow
+            0xff4da6ff.toInt(), // blue
+            0xffff66ff.toInt(), // magenta
+            0xff00ffff.toInt(), // cyan
+            0xffffffff.toInt(), // white
+            0xff808080.toInt(), // bright black
+            0xffff7070.toInt(), // bright red
+            0xff66ff99.toInt(), // bright green
+            0xffffff80.toInt(), // bright yellow
+            0xff80c0ff.toInt(), // bright blue
+            0xffff99ff.toInt(), // bright magenta
+            0xff80ffff.toInt(), // bright cyan
+            0xffffffff.toInt(), // bright white
+        ),
+    )
+
+    /**
+     * List of all built-in color scheme presets. A preset's id is -(index + 1), so existing
+     * entries keep their place; new ones go at the end.
      */
     val builtInSchemes = listOf(
-        default,
+        tensevenDark, // id -1, the default scheme of every new profile
         solarizedDark,
         solarizedLight,
         dracula,
@@ -264,6 +462,13 @@ object ColorSchemePresets {
         gruvboxDark,
         monokai,
         tomorrowNight,
+        default, // ConnectBot's original colours, now "Classic"
+        oledAmber,
+        greenPhosphor,
+        catppuccinMocha,
+        tokyoNight,
+        oneDark,
+        highContrast,
     )
 
     /**

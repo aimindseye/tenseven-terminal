@@ -20,10 +20,16 @@ download against `SHA256SUMS`.
 ## What differs from ConnectBot
 
 - Works with TenSeven Keyboard's terminal mode (below).
-- Single `oss` build: no Google Play Services, no Play feature delivery. Downloadable fonts are therefore off.
-- Optional **Menu as Ctrl**, for keyboards with no Ctrl or Esc key: Menu is a sticky Ctrl (once, lock, release) and
-  Back with Ctrl on sends Esc. Off by default (preference `tenseven_menu_ctrl`; a settings screen for it is still to
-  come).
+- Single `oss` build: no Google Play Services, no Play feature delivery. Downloadable fonts are therefore off, and
+  the default font is **MesloLGS NF**, a Nerd Font bundled in the APK, so Powerlevel10k and Oh My Zsh icons render.
+- **TenSeven colour themes**: TenSeven Dark (the default), TenSeven OLED Amber, Green Phosphor, Catppuccin Mocha,
+  Tokyo Night, One Dark and High Contrast, next to ConnectBot's own (its old default is now "Classic").
+- Optional **Menu as Ctrl** (Settings, TenSeven), for keyboards with no Ctrl or Esc key: Menu is a sticky Ctrl (once,
+  lock, release) and Back with Ctrl on sends Esc. Off by default.
+- Optional **command history** per host (Settings, TenSeven, Remember commands; console menu, Command history). Off
+  by default and kept only on the phone. See [Command history](#command-history).
+- **Zsh setup** help page with a script for the hosts you connect to. See [Zsh, autosuggestions and
+  Powerlevel10k](#zsh-autosuggestions-and-powerlevel10k).
 - Signed release script and CI like the other TenSeven repos.
 
 ## Keyboard integration
@@ -41,6 +47,39 @@ follow TenSeven Keyboard's terminal contract:
 - with another keyboard, or none, hardware keys are handled as in ConnectBot.
 
 Changes to the vendored code are marked `TenSeven:`.
+
+## Zsh, autosuggestions and Powerlevel10k
+
+The prompt, grey autosuggestions, syntax colours and shell history all come from the shell on the machine you SSH
+into, so each Mac or Linux host needs them once; the app cannot add them over SSH. Help, Zsh setup shows a script with
+a Copy button. It is also in this repo at
+[`app/src/main/assets/zsh/tenseven-zsh-setup.sh`](app/src/main/assets/zsh/tenseven-zsh-setup.sh). Run it on the
+host as your normal user:
+
+```sh
+bash tenseven-zsh-setup.sh
+```
+
+It installs zsh and git if needed (Homebrew/Xcode tools on macOS, `apt-get` or `dnf` on Linux), clones Oh My Zsh,
+zsh-autosuggestions, zsh-syntax-highlighting and Powerlevel10k, writes a `~/.zshrc` (the old one is kept as
+`~/.zshrc.before-tenseven.*`) with a large shared history and Up/Down prefix search, and makes zsh the login shell.
+It is safe to run again. Reconnect and Powerlevel10k's wizard starts; the app already uses MesloLGS NF, so answer yes
+to the icon questions. oh-my-posh works as well, as a replacement for Powerlevel10k.
+
+For zsh on the phone itself, install Termux, run `pkg install openssh zsh git`, start `sshd`, and connect to
+`localhost` port 8022.
+
+## Command history
+
+Off by default. When on, the app keeps the command lines you type, per host, in its private storage on the phone
+(never backed up, never sent anywhere), newest first, up to 200 per host. Console menu, Command history: tap a command
+to put it on the command line, or the send button to run it. Settings, TenSeven, Clear command history removes all.
+
+The app sees keystrokes, not the shell, so it is careful: a line is kept only if it was typed plainly (no arrows,
+Tab, Esc or other control keys), shows on screen as typed (so text at a password prompt, which is not echoed, is
+skipped), does not follow a password, passphrase, PIN, token or code prompt, and does not start with a space. Anything
+you type visibly is still kept, so leave it off if you type secrets into commands. The shell's own history (Up arrow,
+Ctrl+R) works whether this is on or off.
 
 ## Status
 

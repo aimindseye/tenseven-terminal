@@ -6,7 +6,8 @@ This product includes software developed by the ConnectBot project
 licensed under the Apache License, Version 2.0. TenSeven Terminal is a modified version of it.
 
 It also includes a modified copy of ConnectBot's termlib (https://github.com/connectbot/termlib), Copyright Kenny
-Root, Apache License 2.0, which contains libvterm (MIT). Other third-party components are listed in
+Root, Apache License 2.0, which contains libvterm (MIT), and the
+MesloLGS NF font, Copyright 2009, 2010, 2013 André Berg, Apache License 2.0. Other third-party components are listed in
 THIRD_PARTY_NOTICES.md and keep their own licences.
 
 TenSeven Terminal is not affiliated with, endorsed by, or sponsored by the ConnectBot project, Unihertz, or any other

@@ -302,7 +302,7 @@ private fun FontFamilySelector(
             displayName to font.name
         }
     } else {
-        listOf(getLocalizedFontDisplayName(TerminalFont.SYSTEM_DEFAULT.name) to TerminalFont.SYSTEM_DEFAULT.name)
+        TerminalFont.offlineEntries.map { getLocalizedFontDisplayName(it.name) to it.name }
     }
     val customOptions = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
         customFonts.map { it to TerminalFont.createCustomFontValue(it) }

@@ -33,7 +33,7 @@ fun getLocalizedColorSchemeDescription(scheme: ColorScheme): String {
     }
 
     return when (scheme.name) {
-        "Default" -> stringResource(R.string.colorscheme_default_description)
+        "Classic" -> stringResource(R.string.colorscheme_default_description)
         "Solarized Dark" -> stringResource(R.string.colorscheme_solarized_dark_description)
         "Solarized Light" -> stringResource(R.string.colorscheme_solarized_light_description)
         "Dracula" -> stringResource(R.string.colorscheme_dracula_description)
