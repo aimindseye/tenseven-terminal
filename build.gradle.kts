@@ -1,4 +1,8 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
+//
+// Repositories: Google's official mirror of Maven Central comes before Maven Central itself, because Maven Central
+// answers HTTP 429 to busy CI runners (it broke the Robolectric and plugin downloads here). Same artifacts, same
+// checksums; Maven Central stays as the fallback.
 
 import io.gitlab.arturbosch.detekt.Detekt
 import org.jlleitschuh.gradle.ktlint.reporter.ReporterType
@@ -8,6 +12,7 @@ buildscript {
     extra.set("TRANSLATIONS_ONLY", System.getenv("TRANSLATIONS_ONLY")?.trim())
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralGoogleMirror" }
         mavenCentral()
     }
     dependencies {
@@ -29,6 +34,7 @@ subprojects {
     buildscript {
         repositories {
             google()
+            maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralGoogleMirror" }
             mavenCentral()
         }
     }
@@ -37,6 +43,7 @@ subprojects {
 allprojects {
     repositories {
         google()
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralGoogleMirror" }
         mavenCentral()
     }
 }
