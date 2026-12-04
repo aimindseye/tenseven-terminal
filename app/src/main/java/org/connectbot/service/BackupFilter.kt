@@ -139,12 +139,12 @@ class BackupFilter(
      * @param tempDbFile The temporary database file
      */
     fun cleanupTempDatabase(tempDbFile: File) {
-        if (tempDbFile.exists()) {
-            tempDbFile.delete()
-        }
         // Also delete temp database files (WAL, SHM)
-        File(tempDbFile.path + "-wal").delete()
-        File(tempDbFile.path + "-shm").delete()
+        listOf(tempDbFile, File(tempDbFile.path + "-wal"), File(tempDbFile.path + "-shm")).forEach { file ->
+            if (file.exists() && !file.delete()) {
+                Timber.w("Could not delete temporary database file %s", file.name)
+            }
+        }
         Timber.d("Deleted temporary database files")
     }
 }

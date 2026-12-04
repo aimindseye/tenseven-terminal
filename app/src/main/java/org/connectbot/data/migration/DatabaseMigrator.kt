@@ -762,12 +762,12 @@ class DatabaseMigrator @Inject constructor(
         val hostsDb = getLegacyDatabaseFile(LEGACY_HOSTS_DB)
         val pubkeysDb = getLegacyDatabaseFile(LEGACY_PUBKEYS_DB)
 
-        if (hostsDb.exists()) {
-            hostsDb.renameTo(getLegacyDatabaseFile("$LEGACY_HOSTS_DB$MIGRATED_SUFFIX"))
+        if (hostsDb.exists() && !hostsDb.renameTo(getLegacyDatabaseFile("$LEGACY_HOSTS_DB$MIGRATED_SUFFIX"))) {
+            Timber.w("Could not mark the legacy hosts database as migrated")
         }
 
-        if (pubkeysDb.exists()) {
-            pubkeysDb.renameTo(getLegacyDatabaseFile("$LEGACY_PUBKEYS_DB$MIGRATED_SUFFIX"))
+        if (pubkeysDb.exists() && !pubkeysDb.renameTo(getLegacyDatabaseFile("$LEGACY_PUBKEYS_DB$MIGRATED_SUFFIX"))) {
+            Timber.w("Could not mark the legacy pubkeys database as migrated")
         }
     }
 

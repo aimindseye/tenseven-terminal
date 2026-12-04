@@ -137,7 +137,7 @@ JNIEXPORT jobject JNICALL Java_com_google_ase_Exec_createSubprocess(
   char* arg0_8 = JNU_GetStringNativeChars(env, arg0);
   char* arg1_8 = JNU_GetStringNativeChars(env, arg1);
 
-  int procId;
+  int procId = -1;  // TenSeven: defined even if create_subprocess fails early
   int ptm = create_subprocess(cmd_8, arg0_8, arg1_8, &procId);
 
   if (processIdArray) {
