@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TenSeven Terminal strings. English only for now, so they are not offered for translation. -->
+<resources>
+	<string name="tenseven_settings_category" translatable="false">TenSeven</string>
+	<string name="tenseven_menu_ctrl_title" translatable="false">Menu key is Ctrl</string>
+	<string name="tenseven_menu_ctrl_summary" translatable="false">In the console, Menu is a sticky Ctrl (Menu then C sends Ctrl+C) and Back while Ctrl is on sends Esc</string>
+	<string name="tenseven_history_pref_title" translatable="false">Remember commands</string>
+	<string name="tenseven_history_pref_summary" translatable="false">Off by default. Keeps the commands you type, per host, only on this phone. Lines that are not echoed, follow a password, PIN or token prompt, or start with a space are skipped, but anything you type visibly is kept, so leave this off if you paste secrets into commands.</string>
+	<string name="tenseven_history_clear_all" translatable="false">Clear command history</string>
+	<plurals name="tenseven_history_saved_count" translatable="false">
+		<item quantity="one">%1$d command saved on this phone</item>
+		<item quantity="other">%1$d commands saved on this phone</item>
+	</plurals>
+	<string name="tenseven_history_cleared" translatable="false">Command history cleared</string>
+	<string name="tenseven_history_title" translatable="false">Command history</string>
+	<string name="tenseven_history_off" translatable="false">Command history is off. Turn on Settings, TenSeven, Remember commands. Your shell\'s own history (Up arrow, Ctrl+R) works either way.</string>
+	<string name="tenseven_history_empty" translatable="false">No commands saved for this host yet.</string>
+	<string name="tenseven_history_run" translatable="false">Run</string>
+	<string name="tenseven_history_clear_host" translatable="false">Clear</string>
+	<string name="tenseven_zsh_button" translatable="false">Zsh setup (autosuggestions, Powerlevel10k)</string>
+	<string name="tenseven_zsh_title" translatable="false">Zsh setup</string>
+	<string name="tenseven_zsh_intro" translatable="false">The prompt, autosuggestions, syntax colours and shell history come from the shell on the computer you connect to, so each Mac or Linux host needs this once. Copy the script, run it there with bash, then reconnect. It installs zsh, Oh My Zsh, zsh-autosuggestions, zsh-syntax-highlighting and Powerlevel10k, and backs up your old ~/.zshrc.</string>
+	<string name="tenseven_zsh_after" translatable="false">TenSeven Terminal already uses the MesloLGS NF font, so Powerlevel10k icons show without more setup. To use zsh on this phone itself, install Termux, run pkg install openssh zsh git, start sshd, and connect to localhost on port 8022.</string>
+	<string name="tenseven_zsh_copy" translatable="false">Copy script</string>
+	<string name="tenseven_zsh_copied" translatable="false">Script copied</string>
+	<string name="tenseven_console_history" translatable="false">Command history</string>
+</resources>

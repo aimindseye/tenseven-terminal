@@ -162,10 +162,16 @@ class TerminalFontProvider(
      * Returns the loaded typeface or Typeface.MONOSPACE on failure.
      */
     suspend fun loadFontSuspend(font: TerminalFont): Typeface {
-        if (font == TerminalFont.SYSTEM_DEFAULT) {
-            return Typeface.MONOSPACE
+        val assetPath = font.assetPath
+        return when {
+            assetPath != null -> withContext(ioDispatcher) {
+                BundledFonts.load(context, assetPath) ?: Typeface.MONOSPACE
+            }
+
+            font == TerminalFont.SYSTEM_DEFAULT -> Typeface.MONOSPACE
+
+            else -> loadFontByNameSuspend(font.googleFontName)
         }
-        return loadFontByNameSuspend(font.googleFontName)
     }
 
     /**
@@ -173,6 +179,10 @@ class TerminalFontProvider(
      * If the font is already cached, the callback is invoked immediately.
      */
     fun loadFont(font: TerminalFont, callback: (Typeface) -> Unit) {
+        font.assetPath?.let { path ->
+            callback(BundledFonts.load(context, path) ?: Typeface.MONOSPACE)
+            return
+        }
         // System default returns monospace immediately
         if (font == TerminalFont.SYSTEM_DEFAULT) {
             callback(Typeface.MONOSPACE)
@@ -187,8 +197,10 @@ class TerminalFontProvider(
      */
     suspend fun loadFontFromStoredValueSuspend(storedValue: String?): Typeface {
         val googleFontName = TerminalFont.getGoogleFontName(storedValue)
-        if (googleFontName.isBlank()) {
-            return Typeface.MONOSPACE
+        if (TerminalFont.getAssetPath(storedValue) != null || googleFontName.isBlank()) {
+            return withContext(ioDispatcher) {
+                BundledFonts.loadForStoredValue(context, storedValue) ?: Typeface.MONOSPACE
+            }
         }
         return loadFontByNameSuspend(googleFontName)
     }
@@ -197,6 +209,10 @@ class TerminalFontProvider(
      * Load a font from a stored value (either preset enum name or custom:FontName).
      */
     fun loadFontFromStoredValue(storedValue: String?, callback: (Typeface) -> Unit) {
+        if (TerminalFont.getAssetPath(storedValue) != null) {
+            callback(BundledFonts.loadForStoredValue(context, storedValue) ?: Typeface.MONOSPACE)
+            return
+        }
         val googleFontName = TerminalFont.getGoogleFontName(storedValue)
         if (googleFontName.isBlank()) {
             callback(Typeface.MONOSPACE)
@@ -230,11 +246,12 @@ class TerminalFontProvider(
      * Also triggers loading if not already cached.
      */
     fun getTypeface(font: TerminalFont, fallback: Typeface = Typeface.MONOSPACE): Typeface {
-        if (font == TerminalFont.SYSTEM_DEFAULT) {
-            return fallback
+        val assetPath = font.assetPath
+        return when {
+            assetPath != null -> BundledFonts.load(context, assetPath) ?: fallback
+            font == TerminalFont.SYSTEM_DEFAULT -> fallback
+            else -> getTypefaceByName(font.googleFontName, fallback)
         }
-
-        return getTypefaceByName(font.googleFontName, fallback)
     }
 
     /**
@@ -251,10 +268,12 @@ class TerminalFontProvider(
      * Get a cached typeface if available, null otherwise.
      */
     fun getCachedTypeface(font: TerminalFont): Typeface? {
-        if (font == TerminalFont.SYSTEM_DEFAULT) {
-            return Typeface.MONOSPACE
+        val assetPath = font.assetPath
+        return when {
+            assetPath != null -> BundledFonts.load(context, assetPath)
+            font == TerminalFont.SYSTEM_DEFAULT -> Typeface.MONOSPACE
+            else -> getCachedTypefaceByName(font.googleFontName)
         }
-        return getCachedTypefaceByName(font.googleFontName)
     }
 
     /**

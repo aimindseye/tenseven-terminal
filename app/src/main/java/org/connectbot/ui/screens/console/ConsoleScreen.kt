@@ -49,6 +49,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.MoreVert
@@ -123,6 +124,7 @@ import org.connectbot.data.entity.Host
 import org.connectbot.service.AuthBanner
 import org.connectbot.service.DisconnectReason
 import org.connectbot.service.PromptRequest
+import org.connectbot.tenseven.CommandHistoryDialog
 import org.connectbot.terminal.ProgressState
 import org.connectbot.terminal.SelectionController
 import org.connectbot.terminal.Terminal
@@ -271,6 +273,7 @@ fun ConsoleScreen(
     var showResizeDialog by remember { mutableStateOf(false) }
     var showDisconnectDialog by remember { mutableStateOf(false) }
     var showTextInputDialog by remember { mutableStateOf(false) }
+    var showCommandHistory by remember { mutableStateOf(false) }
     var showExtraKeyboard by remember { mutableStateOf(true) } // Start visible to show animation
     var hasPlayedKeyboardAnimation by remember { mutableStateOf(false) }
     var showTitleBar by remember { mutableStateOf(!titleBarHide) }
@@ -297,7 +300,8 @@ fun ConsoleScreen(
 
     // Check if any modal (menu or dialog) is currently active
     val anyModalActive = showMenu || showUrlScanDialog || showResizeDialog ||
-        showDisconnectDialog || showTextInputDialog || isBiometricPromptActive || currentAuthBanner != null
+        showDisconnectDialog || showTextInputDialog || showCommandHistory || isBiometricPromptActive ||
+        currentAuthBanner != null
 
     /**
      * Unified interaction handler for terminal and keyboard.
@@ -829,6 +833,21 @@ fun ConsoleScreen(
             )
         }
 
+        if (showCommandHistory && currentBridge != null) {
+            CommandHistoryDialog(
+                hostKey = currentBridge.commandHistoryKey,
+                onSend = { command, run ->
+                    currentBridge.sendFromHistory(command, run)
+                    showCommandHistory = false
+                    termFocusRequester.requestFocus()
+                },
+                onDismiss = {
+                    showCommandHistory = false
+                    termFocusRequester.requestFocus()
+                },
+            )
+        }
+
         // Overlay TopAppBar - always visible when titleBarHide is false,
         // or temporarily visible when titleBarHide is true and showTitleBar is true
         if (!titleBarHide || showTitleBar) {
@@ -947,6 +966,19 @@ fun ConsoleScreen(
                                 leadingIcon = {
                                     Icon(Icons.Default.LinkOff, null)
                                 },
+                            )
+
+                            // TenSeven: per-host command history (opt-in)
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.tenseven_console_history)) },
+                                onClick = {
+                                    showMenu = false
+                                    showCommandHistory = true
+                                },
+                                leadingIcon = {
+                                    Icon(Icons.Default.History, contentDescription = null)
+                                },
+                                enabled = sessionOpen,
                             )
 
                             // URL Scan

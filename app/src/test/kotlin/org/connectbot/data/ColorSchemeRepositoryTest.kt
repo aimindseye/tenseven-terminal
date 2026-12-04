@@ -77,7 +77,7 @@ class ColorSchemeRepositoryTest {
         // Check Default scheme exists
         val defaultScheme = schemes.find { it.id == -1L }
         assertNotNull("Should have Default scheme", defaultScheme)
-        assertEquals("Default", defaultScheme?.name)
+        assertEquals("TenSeven Dark", defaultScheme?.name)
         assertTrue("Default should be built-in", defaultScheme?.isBuiltIn == true)
 
         // Check some preset schemes exist
@@ -196,7 +196,7 @@ class ColorSchemeRepositoryTest {
 
     @Test
     fun schemeNameExists_ExistingBuiltIn_ReturnsTrue() = runBlocking {
-        val exists = repository.schemeNameExists("Default")
+        val exists = repository.schemeNameExists("TenSeven Dark")
 
         assertTrue("Should find Default scheme", exists)
     }

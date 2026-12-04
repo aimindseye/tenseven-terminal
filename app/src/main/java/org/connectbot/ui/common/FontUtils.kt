@@ -31,7 +31,7 @@ fun getLocalizedFontDisplayName(fontFamily: String?): String {
     val systemDefaultName = stringResource(R.string.font_system_default)
 
     if (fontFamily == null) {
-        return systemDefaultName
+        return TerminalFont.DEFAULT.displayName
     }
 
     val displayName = TerminalFont.getDisplayName(fontFamily)

@@ -24,7 +24,11 @@ package org.connectbot.util
 enum class TerminalFont(
     val displayName: String,
     val googleFontName: String,
+    /** TenSeven: path under assets/ for a font shipped inside the APK, or null. */
+    val assetPath: String? = null,
 ) {
+    /** TenSeven: bundled Nerd Font, so Powerlevel10k / Oh My Zsh glyphs render offline. */
+    MESLO_LGS_NF("MesloLGS NF (Nerd Font)", "", "fonts/MesloLGS_NF_Regular.ttf"),
     SYSTEM_DEFAULT("Default (Monospace)", ""),
     JETBRAINS_MONO("JetBrains Mono", "JetBrains Mono"),
     FIRA_CODE("Fira Code", "Fira Code"),
@@ -45,13 +49,26 @@ enum class TerminalFont(
          */
         const val CUSTOM_PREFIX = "custom:"
 
+        /** TenSeven: font used when a profile or host leaves the font unset. */
+        val DEFAULT: TerminalFont = MESLO_LGS_NF
+
+        /** Fonts that need no download: the bundled ones and the system monospace. */
+        val offlineEntries: List<TerminalFont>
+            get() = entries.filter { it.googleFontName.isBlank() }
+
+        /** Asset path of a bundled font for a stored value, or null when it is not bundled. */
+        fun getAssetPath(storedValue: String?): String? {
+            if (storedValue != null && storedValue.startsWith(LocalFontProvider.LOCAL_PREFIX)) return null
+            return fromName(storedValue)?.assetPath
+        }
+
         /**
          * Get a TerminalFont by its name (case-insensitive).
          * Returns null if the name represents a custom font (starts with "custom:").
-         * Returns SYSTEM_DEFAULT if not found and not a custom font.
+         * Returns DEFAULT for a blank name, SYSTEM_DEFAULT if not found and not a custom font.
          */
         fun fromName(name: String?): TerminalFont? {
-            if (name.isNullOrBlank()) return SYSTEM_DEFAULT
+            if (name.isNullOrBlank()) return DEFAULT
             if (name.startsWith(CUSTOM_PREFIX)) return null
             return entries.find {
                 it.name.equals(name, ignoreCase = true) ||
@@ -95,7 +112,7 @@ enum class TerminalFont(
          * Works for preset fonts, custom fonts, and local fonts.
          */
         fun getDisplayName(storedValue: String?): String {
-            if (storedValue.isNullOrBlank()) return SYSTEM_DEFAULT.displayName
+            if (storedValue.isNullOrBlank()) return DEFAULT.displayName
             if (storedValue.startsWith(CUSTOM_PREFIX)) {
                 return storedValue.removePrefix(CUSTOM_PREFIX)
             }

@@ -193,6 +193,12 @@ sealed interface TerminalEmulator {
      * While the alternate screen is active, primary scrollback is not scanned.
      */
     fun getUrls(scope: UrlScanScope = UrlScanScope.CurrentView): List<TerminalUrl>
+
+    /**
+     * TenSeven: text of the row the cursor is on, up to the cursor. Used to skip
+     * recording typed text at password prompts. Empty when unknown.
+     */
+    fun getTextBeforeCursorOnScreen(): String = ""
 }
 
 class TerminalEmulatorFactory {
@@ -460,6 +466,13 @@ internal class TerminalEmulatorImpl(
         val currentSnapshot = _snapshot.value
         val allLines = currentSnapshot.scrollback + currentSnapshot.lines
         return getLastCommandOutput(allLines)
+    }
+
+    // TenSeven: see TerminalEmulator.getTextBeforeCursorOnScreen
+    override fun getTextBeforeCursorOnScreen(): String {
+        val currentSnapshot = _snapshot.value
+        val line = currentSnapshot.lines.getOrNull(currentSnapshot.cursorRow) ?: return ""
+        return line.text.take(currentSnapshot.cursorCol.coerceAtLeast(0))
     }
 
     override fun getUrls(scope: UrlScanScope): List<TerminalUrl> {

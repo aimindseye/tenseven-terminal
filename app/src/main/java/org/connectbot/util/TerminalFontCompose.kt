@@ -25,7 +25,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 import kotlin.coroutines.resume
 
@@ -153,6 +155,15 @@ fun rememberTerminalTypefaceResultFromStoredValue(
                 typeface = fallback
                 loadFailed = true
             }
+            isLoading = false
+            return@LaunchedEffect
+        }
+
+        // TenSeven: fonts bundled in the APK (the default MesloLGS NF)
+        if (TerminalFont.getAssetPath(storedValue) != null) {
+            val bundled = withContext(Dispatchers.IO) { BundledFonts.loadForStoredValue(context, storedValue) }
+            typeface = bundled ?: fallback
+            loadFailed = bundled == null
             isLoading = false
             return@LaunchedEffect
         }

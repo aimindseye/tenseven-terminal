@@ -109,8 +109,9 @@ class ColorSchemePresetsTest {
     }
 
     @Test
-    fun builtInSchemes_Contains8Schemes() {
-        assertEquals("Should have 8 built-in schemes", 8, ColorSchemePresets.builtInSchemes.size)
+    fun builtInSchemesContainsFifteen() {
+        // TenSeven: ConnectBot's 8 plus 7 TenSeven themes
+        assertEquals("Should have 15 built-in schemes", 15, ColorSchemePresets.builtInSchemes.size)
     }
 
     @Test

@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import org.connectbot.BuildConfig
 import org.connectbot.R
+import org.connectbot.tenseven.ZshSetupDialog
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.theme.ConnectBotTheme
 
@@ -75,6 +76,7 @@ fun HelpScreen(
 ) {
     var showKeyboardShortcuts by remember { mutableStateOf(false) }
     var showLogViewer by remember { mutableStateOf(false) }
+    var showZshSetup by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -137,6 +139,17 @@ fun HelpScreen(
 
             item {
                 Button(
+                    onClick = { showZshSetup = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                ) {
+                    Text(stringResource(R.string.tenseven_zsh_button))
+                }
+            }
+
+            item {
+                Button(
                     onClick = onNavigateToEula,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -192,6 +205,10 @@ fun HelpScreen(
         KeyboardShortcutsDialog(
             onDismiss = { showKeyboardShortcuts = false },
         )
+    }
+
+    if (showZshSetup) {
+        ZshSetupDialog(onDismiss = { showZshSetup = false })
     }
 
     if (showLogViewer) {

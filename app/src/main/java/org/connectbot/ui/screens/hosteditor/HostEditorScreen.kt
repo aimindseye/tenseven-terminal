@@ -612,8 +612,8 @@ private fun FontFamilySelector(
     val presetOptions = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
         TerminalFont.entries.map { it.displayName to it.name }
     } else {
-        // In OSS builds, only show System Default (which doesn't require download)
-        listOf(TerminalFont.SYSTEM_DEFAULT.displayName to TerminalFont.SYSTEM_DEFAULT.name)
+        // TenSeven: offline fonts only (bundled MesloLGS NF and system monospace)
+        TerminalFont.offlineEntries.map { it.displayName to it.name }
     }
     val customOptions = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
         customFonts.map { it to TerminalFont.createCustomFontValue(it) }

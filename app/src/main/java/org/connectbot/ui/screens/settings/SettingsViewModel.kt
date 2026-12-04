@@ -75,7 +75,7 @@ data class SettingsUiState(
     val bellVolume: Float = 0.5f,
     val bellVibrate: Boolean = true,
     val bellNotification: Boolean = false,
-    val fontFamily: String = "SYSTEM_DEFAULT",
+    val fontFamily: String = PreferenceConstants.FONT_FAMILY_DEFAULT,
     val customFonts: List<String> = emptyList(),
     val customTerminalTypes: List<String> = emptyList(),
     val localFonts: List<Pair<String, String>> = emptyList(),
@@ -212,7 +212,8 @@ class SettingsViewModel @Inject constructor(
             bellVolume = prefs.getFloat("bellVolume", 0.5f),
             bellVibrate = prefs.getBoolean("bellVibrate", true),
             bellNotification = prefs.getBoolean("bellNotification", false),
-            fontFamily = prefs.getString("fontFamily", "SYSTEM_DEFAULT") ?: "SYSTEM_DEFAULT",
+            fontFamily = prefs.getString(PreferenceConstants.FONT_FAMILY, PreferenceConstants.FONT_FAMILY_DEFAULT)
+                ?: PreferenceConstants.FONT_FAMILY_DEFAULT,
             customFonts = customFonts,
             customTerminalTypes = customTerminalTypes,
             localFonts = localFonts,
@@ -474,7 +475,7 @@ class SettingsViewModel @Inject constructor(
 
                 // If the removed font was the selected font, reset to system default
                 if (_uiState.value.fontFamily == "custom:$fontName") {
-                    updateFontFamily("SYSTEM_DEFAULT")
+                    updateFontFamily(PreferenceConstants.FONT_FAMILY_DEFAULT)
                 }
             }
         }
@@ -522,7 +523,7 @@ class SettingsViewModel @Inject constructor(
 
                 // If the removed font was the selected font, reset to system default
                 if (_uiState.value.fontFamily == "${LocalFontProvider.LOCAL_PREFIX}$fileName") {
-                    updateFontFamily("SYSTEM_DEFAULT")
+                    updateFontFamily(PreferenceConstants.FONT_FAMILY_DEFAULT)
                 }
             }
         }

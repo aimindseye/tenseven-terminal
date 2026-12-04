@@ -48,6 +48,8 @@ import org.connectbot.data.entity.Host
 import org.connectbot.data.entity.PortForward
 import org.connectbot.data.entity.Profile
 import org.connectbot.di.CoroutineDispatchers
+import org.connectbot.tenseven.CommandHistoryStore
+import org.connectbot.tenseven.CommandLineTracker
 import org.connectbot.terminal.DelKeyMode
 import org.connectbot.terminal.ProgressState
 import org.connectbot.terminal.TerminalEmulator
@@ -312,6 +314,7 @@ class TerminalBridge {
             defaultBackground = Color(defaultBgColor),
             onKeyboardInput = { data ->
                 transportOperations.trySend(TransportOperation.WriteData(data))
+                recordCommandHistory(data)
             },
             onBell = {
                 scope.launch {
@@ -598,6 +601,36 @@ class TerminalBridge {
         transportOperations.trySend(
             TransportOperation.WriteData(string.toByteArray(charset(encoding))),
         )
+    }
+
+    /** TenSeven: key under which this host's command history is kept. */
+    val commandHistoryKey: String
+        get() = CommandHistoryStore.hostKey(host.id, host.nickname)
+
+    private val commandLineTracker by lazy {
+        CommandLineTracker { terminalEmulator.getTextBeforeCursorOnScreen() }
+    }
+
+    /** TenSeven: keep finished command lines when the user turned command history on (off by default). */
+    private fun recordCommandHistory(data: ByteArray) {
+        if (!manager.prefs.getBoolean(CommandHistoryStore.PREF_ENABLED, false)) return
+        val lines = commandLineTracker.feed(data)
+        if (lines.isEmpty()) return
+        val store = CommandHistoryStore(manager)
+        lines.forEach { store.add(commandHistoryKey, it) }
+    }
+
+    /**
+     * TenSeven: put a command from the history list on the host's command line, and press
+     * Enter when [run] is true. The terminal state is otherwise untouched.
+     */
+    fun sendFromHistory(command: String, run: Boolean) {
+        injectString(if (run) "$command\r" else command)
+        if (run) {
+            CommandHistoryStore(manager).add(commandHistoryKey, command)
+        } else {
+            commandLineTracker.prime(command)
+        }
     }
 
     /**

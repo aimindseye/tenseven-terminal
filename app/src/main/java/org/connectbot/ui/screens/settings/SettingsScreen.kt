@@ -77,6 +77,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.connectbot.BuildConfig
 import org.connectbot.R
+import org.connectbot.tenseven.tenSevenSettingsItems
 import org.connectbot.ui.ObservePermissionOnResume
 import org.connectbot.ui.PreviewScreen
 import org.connectbot.ui.common.getLocalizedFontDisplayName
@@ -367,8 +368,8 @@ fun SettingsScreenContent(
                 val presetEntries = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
                     TerminalFont.entries.map { it.displayName to it.name }
                 } else {
-                    // In OSS builds, only show System Default (which doesn't require download)
-                    listOf(TerminalFont.SYSTEM_DEFAULT.displayName to TerminalFont.SYSTEM_DEFAULT.name)
+                    // TenSeven: offline fonts only (bundled MesloLGS NF and system monospace)
+                    TerminalFont.offlineEntries.map { it.displayName to it.name }
                 }
                 val customEntries = if (BuildConfig.HAS_DOWNLOADABLE_FONTS) {
                     uiState.customFonts.map { it to TerminalFont.createCustomFontValue(it) }
@@ -650,6 +651,8 @@ fun SettingsScreenContent(
                     onCheckedChange = onBumpyArrowsChange,
                 )
             }
+
+            tenSevenSettingsItems()
 
             item {
                 PreferenceCategory(title = stringResource(R.string.pref_bell_category))
