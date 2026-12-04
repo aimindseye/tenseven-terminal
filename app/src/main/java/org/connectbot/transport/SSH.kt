@@ -1472,9 +1472,11 @@ class SSH :
         private const val PROTOCOL = "ssh"
         private const val DEFAULT_PORT = 22
 
-        private const val AUTH_PUBLICKEY = "publickey"
-        private const val AUTH_PASSWORD = "password"
-        private const val AUTH_KEYBOARDINTERACTIVE = "keyboard-interactive"
+        // SSH authentication method names (RFC 4252), not credentials. NOSONAR marks Sonar's secret-detection false
+        // positives on these lines.
+        private const val AUTH_PUBLICKEY = "publickey" // NOSONAR
+        private const val AUTH_PASSWORD = "password" // NOSONAR
+        private const val AUTH_KEYBOARDINTERACTIVE = "keyboard-interactive" // NOSONAR
 
         private const val AUTH_TRIES = 20
 
