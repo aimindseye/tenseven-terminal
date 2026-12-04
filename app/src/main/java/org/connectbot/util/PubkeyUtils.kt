@@ -32,7 +32,6 @@ import java.security.PublicKey
 import java.security.spec.InvalidKeySpecException
 import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
-import java.util.Arrays
 
 object PubkeyUtils {
     init {
@@ -44,12 +43,6 @@ object PubkeyUtils {
     const val PKCS8_START: String = "-----BEGIN PRIVATE KEY-----"
     const val PKCS8_END: String = "-----END PRIVATE KEY-----"
 
-    // Size in bytes of salt to use.
-    private const val SALT_SIZE = 8
-
-    // Number of iterations for password hashing. PKCS#5 recommends 1000
-    private const val ITERATIONS = 1000
-
     fun formatKey(key: Key): String {
         val algo = key.algorithm
         val fmt = key.format
@@ -58,34 +51,12 @@ object PubkeyUtils {
             ", bytes=" + encoded.size + "]"
     }
 
+    // TenSeven: AES-256-GCM with PBKDF2, see Encryptor.
     @Throws(Exception::class)
-    private fun encrypt(cleartext: ByteArray?, secret: String): ByteArray {
-        val salt = ByteArray(SALT_SIZE)
-
-        val ciphertext = Encryptor.encrypt(salt, ITERATIONS, secret, cleartext)
-            ?: throw IllegalArgumentException("Encryption failed: ciphertext is null")
-
-        val complete = ByteArray(salt.size + ciphertext.size)
-
-        System.arraycopy(salt, 0, complete, 0, salt.size)
-        System.arraycopy(ciphertext, 0, complete, salt.size, ciphertext.size)
-
-        Arrays.fill(salt, 0x00.toByte())
-        Arrays.fill(ciphertext, 0x00.toByte())
-
-        return complete
-    }
+    private fun encrypt(cleartext: ByteArray, secret: String): ByteArray = Encryptor.encrypt(secret, cleartext)
 
     @Throws(Exception::class)
-    private fun decrypt(saltAndCiphertext: ByteArray, secret: String): ByteArray? {
-        val salt = ByteArray(SALT_SIZE)
-        val ciphertext = ByteArray(saltAndCiphertext.size - salt.size)
-
-        System.arraycopy(saltAndCiphertext, 0, salt, 0, salt.size)
-        System.arraycopy(saltAndCiphertext, salt.size, ciphertext, 0, ciphertext.size)
-
-        return Encryptor.decrypt(salt, ITERATIONS, secret, ciphertext)
-    }
+    private fun decrypt(data: ByteArray, secret: String): ByteArray = Encryptor.decrypt(secret, data)
 
     @Throws(Exception::class)
     fun getEncodedPrivate(pk: PrivateKey, secret: String?): ByteArray {

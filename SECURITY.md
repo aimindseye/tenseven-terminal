@@ -16,7 +16,7 @@ the lock screen: private keys, host lists, known-host fingerprints and everythin
 - **Typed input.** The terminal field asks keyboards for no suggestions, no learning and no fullscreen editor, and asks
   TenSeven Keyboard for its terminal mode (see README). A third-party keyboard still sees what it is given to type.
 - **SSH keys.** Generated or imported private keys are stored in the app's private database. A key with a passphrase
-  is stored encrypted with it; a key without one is stored in clear inside the app sandbox. Biometric unlock gates
+  is stored encrypted with it (AES-256-GCM, key from PBKDF2-HMAC-SHA256, 210,000 rounds); a key without one is stored in clear inside the app sandbox. Biometric unlock gates
   use of a key in the UI. Keys never leave the app unless you export them.
 - **Hosts and known_hosts.** Stored in the app's private database. A changed host key is shown and must be accepted.
 - **Backups.** `allowBackup="false"`, and the backup and data-extraction rules exclude everything, so cloud backup and

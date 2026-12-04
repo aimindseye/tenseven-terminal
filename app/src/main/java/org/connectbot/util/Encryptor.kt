@@ -17,177 +17,95 @@
 
 package org.connectbot.util
 
-import java.security.MessageDigest
+import java.nio.ByteBuffer
+import java.security.GeneralSecurityException
 import java.security.SecureRandom
-import java.util.Arrays
 import javax.crypto.Cipher
-import javax.crypto.spec.IvParameterSpec
+import javax.crypto.Mac
+import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
-/*
- * This class is from:
- *
- * Encryptor.java
- * Copyright 2008 Zach Scrivena
- * zachscrivena@gmail.com
- * http://zs.freeshell.org/
- */
-
 /**
- * Perform AES-128 encryption.
+ * Passphrase encryption for stored private keys.
+ *
+ * TenSeven: replaces ConnectBot's AES-128-CBC with a key and IV from iterated SHA-256. The format is
+ * `MAGIC | salt (16) | nonce (12) | AES-256-GCM ciphertext and tag`, with the key derived by PBKDF2-HMAC-SHA256.
+ * GCM authenticates the data, so a wrong passphrase or a changed byte fails instead of decrypting to garbage. There
+ * is no reader for ConnectBot's old format: this app never had keys stored in it (backups are off, and imports go
+ * through PEM or OpenSSH files).
  */
 object Encryptor {
-    /** name of the character set to use for converting between characters and bytes  */
-    private const val CHARSET_NAME = "UTF-8"
+    private val MAGIC = byteArrayOf('T'.code.toByte(), '7'.code.toByte(), 'K'.code.toByte(), 1)
+    private const val SALT_BYTES = 16
+    private const val NONCE_BYTES = 12
+    private const val TAG_BITS = 128
+    private const val KEY_BYTES = 32
 
-    /** random number generator algorithm  */
-    private const val RNG_ALGORITHM = "SHA1PRNG"
+    /** PBKDF2 rounds: OWASP's 2023 floor for HMAC-SHA256 is 600k; this is a compromise for unlocking on a phone. */
+    const val ITERATIONS = 210_000
 
-    /** message digest algorithm (must be sufficiently long to provide the key and initialization vector)  */
-    private const val DIGEST_ALGORITHM = "SHA-256"
+    private const val HMAC = "HmacSHA256"
+    private const val CIPHER = "AES/GCM/NoPadding"
 
-    /** key algorithm (must be compatible with CIPHER_ALGORITHM)  */
-    private const val KEY_ALGORITHM = "AES"
+    private val random = SecureRandom()
 
-    /** cipher algorithm (must be compatible with KEY_ALGORITHM)  */
-    private const val CIPHER_ALGORITHM = "AES/CBC/PKCS5Padding"
-
-    /**
-     * Encrypt the specified cleartext using the given password.
-     * With the correct salt, number of iterations, and password, the decrypt() method reverses
-     * the effect of this method.
-     * This method generates and uses a random salt, and the user-specified number of iterations
-     * and password to create a 16-byte secret key and 16-byte initialization vector.
-     * The secret key and initialization vector are then used in the AES-128 cipher to encrypt
-     * the given cleartext.
-     *
-     * @param salt
-     * salt that was used in the encryption (to be populated)
-     * @param iterations
-     * number of iterations to use in salting
-     * @param password
-     * password to be used for encryption
-     * @param cleartext
-     * cleartext to be encrypted
-     * @return
-     * ciphertext
-     * @throws Exception
-     * on any error encountered in encryption
-     */
-    @Throws(Exception::class)
-    fun encrypt(
-        salt: ByteArray,
-        iterations: Int,
-        password: String,
-        cleartext: ByteArray?,
-    ): ByteArray? {
-        /* generate salt randomly */
-        SecureRandom.getInstance(RNG_ALGORITHM).nextBytes(salt)
-
-        /* compute key and initialization vector */
-        val shaDigest = MessageDigest.getInstance(DIGEST_ALGORITHM)
-        var pw = password.toByteArray(charset(CHARSET_NAME))
-
-        for (i in 0..<iterations) {
-            /* add salt */
-            val salted = ByteArray(pw.size + salt.size)
-            System.arraycopy(pw, 0, salted, 0, pw.size)
-            System.arraycopy(salt, 0, salted, pw.size, salt.size)
-            Arrays.fill(pw, 0x00.toByte())
-
-            /* compute SHA-256 digest */
-            shaDigest.reset()
-            pw = shaDigest.digest(salted)
-            Arrays.fill(salted, 0x00.toByte())
+    @Throws(GeneralSecurityException::class)
+    fun encrypt(password: String, cleartext: ByteArray): ByteArray {
+        val salt = ByteArray(SALT_BYTES).also(random::nextBytes)
+        val nonce = ByteArray(NONCE_BYTES).also(random::nextBytes)
+        val key = deriveKey(password, salt, ITERATIONS)
+        try {
+            val cipher = Cipher.getInstance(CIPHER)
+            cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(TAG_BITS, nonce))
+            cipher.updateAAD(MAGIC)
+            val sealed = cipher.doFinal(cleartext)
+            return ByteBuffer.allocate(MAGIC.size + SALT_BYTES + NONCE_BYTES + sealed.size)
+                .put(MAGIC)
+                .put(salt)
+                .put(nonce)
+                .put(sealed)
+                .array()
+        } finally {
+            key.fill(0)
         }
+    }
 
-        /* extract the 16-byte key and initialization vector from the SHA-256 digest */
-        val key = ByteArray(16)
-        val iv = ByteArray(16)
-        System.arraycopy(pw, 0, key, 0, 16)
-        System.arraycopy(pw, 16, iv, 0, 16)
-        Arrays.fill(pw, 0x00.toByte())
-
-        /* perform AES-128 encryption */
-        val cipher = Cipher.getInstance(CIPHER_ALGORITHM)
-
-        cipher.init(
-            Cipher.ENCRYPT_MODE,
-            SecretKeySpec(key, KEY_ALGORITHM),
-            IvParameterSpec(iv),
-        )
-
-        Arrays.fill(key, 0x00.toByte())
-        Arrays.fill(iv, 0x00.toByte())
-
-        return cipher.doFinal(cleartext)
+    @Throws(GeneralSecurityException::class)
+    fun decrypt(password: String, data: ByteArray): ByteArray {
+        val header = MAGIC.size + SALT_BYTES + NONCE_BYTES
+        if (data.size < header + TAG_BITS / Byte.SIZE_BITS || !data.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)) {
+            throw GeneralSecurityException("Not an encrypted TenSeven key")
+        }
+        val salt = data.copyOfRange(MAGIC.size, MAGIC.size + SALT_BYTES)
+        val nonce = data.copyOfRange(MAGIC.size + SALT_BYTES, header)
+        val key = deriveKey(password, salt, ITERATIONS)
+        try {
+            val cipher = Cipher.getInstance(CIPHER)
+            cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(TAG_BITS, nonce))
+            cipher.updateAAD(MAGIC)
+            return cipher.doFinal(data, header, data.size - header)
+        } finally {
+            key.fill(0)
+        }
     }
 
     /**
-     * Decrypt the specified ciphertext using the given password.
-     * With the correct salt, number of iterations, and password, this method reverses the effect
-     * of the encrypt() method.
-     * This method uses the user-specified salt, number of iterations, and password
-     * to recreate the 16-byte secret key and 16-byte initialization vector.
-     * The secret key and initialization vector are then used in the AES-128 cipher to decrypt
-     * the given ciphertext.
-     *
-     * @param salt
-     * salt to be used in decryption
-     * @param iterations
-     * number of iterations to use in salting
-     * @param password
-     * password to be used for decryption
-     * @param ciphertext
-     * ciphertext to be decrypted
-     * @return
-     * cleartext
-     * @throws Exception
-     * on any error encountered in decryption
+     * PBKDF2-HMAC-SHA256 (RFC 8018) for one 32-byte block. Written out because the platform's
+     * PBKDF2WithHmacSHA256 needs API 26 and this app supports API 24.
      */
-    @Throws(Exception::class)
-    fun decrypt(
-        salt: ByteArray,
-        iterations: Int,
-        password: String,
-        ciphertext: ByteArray?,
-    ): ByteArray? {
-        /* compute key and initialization vector */
-        val shaDigest = MessageDigest.getInstance(DIGEST_ALGORITHM)
-        var pw = password.toByteArray(charset(CHARSET_NAME))
-
-        for (i in 0..<iterations) {
-            /* add salt */
-            val salted = ByteArray(pw.size + salt.size)
-            System.arraycopy(pw, 0, salted, 0, pw.size)
-            System.arraycopy(salt, 0, salted, pw.size, salt.size)
-            Arrays.fill(pw, 0x00.toByte())
-
-            /* compute SHA-256 digest */
-            shaDigest.reset()
-            pw = shaDigest.digest(salted)
-            Arrays.fill(salted, 0x00.toByte())
+    internal fun deriveKey(password: String, salt: ByteArray, iterations: Int): ByteArray {
+        val mac = Mac.getInstance(HMAC)
+        val pw = password.toByteArray(Charsets.UTF_8)
+        mac.init(SecretKeySpec(if (pw.isEmpty()) ByteArray(1) else pw, HMAC))
+        pw.fill(0)
+        mac.update(salt)
+        mac.update(byteArrayOf(0, 0, 0, 1))
+        var u = mac.doFinal()
+        val out = u.copyOf()
+        repeat(iterations - 1) {
+            u = mac.doFinal(u)
+            for (i in out.indices) out[i] = (out[i].toInt() xor u[i].toInt()).toByte()
         }
-
-        /* extract the 16-byte key and initialization vector from the SHA-256 digest */
-        val key = ByteArray(16)
-        val iv = ByteArray(16)
-        System.arraycopy(pw, 0, key, 0, 16)
-        System.arraycopy(pw, 16, iv, 0, 16)
-        Arrays.fill(pw, 0x00.toByte())
-
-        /* perform AES-128 decryption */
-        val cipher = Cipher.getInstance(CIPHER_ALGORITHM)
-
-        cipher.init(
-            Cipher.DECRYPT_MODE,
-            SecretKeySpec(key, KEY_ALGORITHM),
-            IvParameterSpec(iv),
-        )
-
-        Arrays.fill(key, 0x00.toByte())
-        Arrays.fill(iv, 0x00.toByte())
-
-        return cipher.doFinal(ciphertext)
+        return out.copyOf(KEY_BYTES)
     }
 }
